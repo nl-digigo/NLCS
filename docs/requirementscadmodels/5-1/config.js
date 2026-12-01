@@ -1,6 +1,6 @@
 var respecConfig = {
   // => https://github.com/stichting-crow/respec/wiki
-  specStatus: "CR",
+  specStatus: "RESC",
   shortName: "NLCS/requirementscadmodels",
   specType: "technische documentatie", // vrije tekst, kleine letter
   imprint: "digigo",

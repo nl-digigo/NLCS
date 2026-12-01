@@ -1,7 +1,7 @@
 var respecConfig = {
   // => https://github.com/stichting-crow/respec/wiki
-  specStatus: "LD",
-  shortName: "NLCS/ontologyalignements/5-1",
+  specStatus: "DRAFT",
+  shortName: "NLCS/ontologyalignements/6-0",
   specType: "beheerdocumentatie", // vrije tekst, kleine letter
   imprint: "digigo",
   editors: [

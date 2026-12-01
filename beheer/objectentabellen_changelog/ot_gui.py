@@ -4285,8 +4285,10 @@ class DocsOverzichtTab(ttk.Frame):
                  "heet naar zijn HTML-<title> (of de bestandsnaam als die "
                  "ontbreekt). De mappen 'changelog' en 'archive' worden "
                  "overgeslagen. Kies de docs-map en het uitvoerbestand bij "
-                 "'Locaties'. Resultaat: een HTML-pagina én een Markdown-"
-                 "overzicht (.md naast de HTML).").pack(anchor="w")
+                 "'Locaties'; de links wijzen naar de online publicatie (de "
+                 "'Basis-URL (online publicatie)' bij 'Locaties', bijv. "
+                 "https://nl-digigo.github.io/NLCS/). Resultaat: een HTML-pagina "
+                 "én een Markdown-overzicht (.md naast de HTML).").pack(anchor="w")
 
         btns = ttk.Frame(self)
         btns.pack(fill="x", pady=8)
@@ -4326,10 +4328,15 @@ class DocsOverzichtTab(ttk.Frame):
         self.log.configure(state="normal")
         self.log.delete("1.0", "end")
         self.log.configure(state="disabled")
+        base_url = self.app.loc["base_url"].get().strip()
         self._logmsg(f"Scannen: {root}")
+        if base_url:
+            self._logmsg(f"Links -> online publicatie: {base_url}")
+        else:
+            self._logmsg("Geen basis-URL ingevuld; links worden lokaal/relatief.")
         self.update_idletasks()
         try:
-            res = docs_overview.generate(root, out)
+            res = docs_overview.generate(root, out, base_url=base_url)
         except Exception as e:  # noqa: BLE001
             self._logmsg(f"FOUT: {e}")
             messagebox.showerror("Genereren mislukt", str(e))

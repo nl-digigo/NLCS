@@ -155,17 +155,28 @@ def _doc_kind(fname: str) -> str:
     return "doc"
 
 
-def _doc_entry(full: str, root: str, out_dir: str, status_cache: dict) -> dict:
-    """Eén document-record met titel, status, versie en relatieve links."""
+def _doc_entry(full: str, root: str, out_dir: str, status_cache: dict,
+               base_url: str = "") -> dict:
+    """Eén document-record met titel, status, versie en link.
+
+    `base_url` = de online publicatie-URL die hoort bij de wortel-map (de docs
+    worden als GitHub Pages gepubliceerd, bijv. https://nl-digigo.github.io/NLCS/).
+    Is die gezet, dan wijst `href` naar de gepubliceerde pagina (basis-URL + het
+    pad relatief aan de wortel); anders naar een lokaal relatief pad t.o.v. het
+    uitvoerbestand."""
     fname = os.path.basename(full)
     title = extract_title(full) or os.path.splitext(fname)[0]
     rel = os.path.relpath(full, root).replace("\\", "/")
+    if base_url:
+        href = base_url.rstrip("/") + "/" + rel
+    else:
+        href = os.path.relpath(full, out_dir).replace("\\", "/")
     code = extract_status(os.path.dirname(full), status_cache)
     label, color = STATUS_MAP.get(code, ("", ""))
     return {
         "title": title,
         "filename": fname,
-        "href": os.path.relpath(full, out_dir).replace("\\", "/"),
+        "href": href,
         "rel": rel,
         "version": detect_version(rel),
         "kind": _doc_kind(fname),
@@ -183,7 +194,8 @@ def _doc_sort_key(d: dict):
     return (kind_order, d["rel"].lower(), is_index, d["title"].lower())
 
 
-def scan(root: str, out_dir: str, exclude=None) -> dict:
+def scan(root: str, out_dir: str, exclude=None, base_url: str = "",
+         skip_path: str = "") -> dict:
     """Scan `root` recursief en groepeer de documenten per versie (uit de
     mapnaam) plus één blok 'Handleidingen' voor documenten zonder versie.
 
@@ -191,11 +203,15 @@ def scan(root: str, out_dir: str, exclude=None) -> dict:
     behalve het publicatie-overzicht en de release notes per versie: die staan
     in de changelog-map maar horen wél in het overzicht.
 
+    `base_url` = online publicatie-URL bij de wortel-map (zie _doc_entry): is die
+    gezet, dan wijzen de links naar de gepubliceerde pagina's.
+
     Geeft terug: {"versions": [(label, [docs]), ...] (nieuw->oud),
                   "handleidingen": [docs], "total": n, "source": naam}."""
     exclude = {e.lower() for e in (exclude if exclude is not None else DEFAULT_EXCLUDE)}
     root = os.path.abspath(root)
     out_dir = os.path.abspath(out_dir)
+    skip_path = os.path.abspath(skip_path) if skip_path else ""
     status_cache: dict = {}
 
     docs: list[dict] = []
@@ -210,8 +226,10 @@ def scan(root: str, out_dir: str, exclude=None) -> dict:
                 continue
             if in_excluded and not _is_special(fn, dirpath):
                 continue
-            docs.append(_doc_entry(os.path.join(dirpath, fn), root, out_dir,
-                                   status_cache))
+            full = os.path.join(dirpath, fn)
+            if skip_path and os.path.abspath(full) == skip_path:
+                continue  # het overzicht zelf niet opnemen
+            docs.append(_doc_entry(full, root, out_dir, status_cache, base_url))
         # submappen die zelf uitgesloten zijn niet verder aflopen, tenzij ze
         # mogelijk speciale pagina's bevatten (changelog bevat releasenotes/).
         # We lopen ze wél af (goedkoop) zodat releasenotes-<v>.html gevonden
@@ -375,12 +393,15 @@ def build_markdown(data: dict, title: str = "Documentenoverzicht NLCS") -> str:
 # ---------------------------------------------------------------------------
 # Alles-in-één
 # ---------------------------------------------------------------------------
-def generate(root: str, out_html: str, exclude=None,
+def generate(root: str, out_html: str, exclude=None, base_url: str = "",
              title: str = "Documentenoverzicht NLCS") -> dict:
     """Scan `root` en schrijf <out_html> + hetzelfde pad met .md-extensie.
+    `base_url` zet de links naar de gepubliceerde pagina's (zie _doc_entry).
     Geeft {"html", "md", "count", "versions"} terug."""
-    out_dir = os.path.dirname(os.path.abspath(out_html)) or "."
-    data = scan(root, out_dir, exclude=exclude)
+    out_html_abs = os.path.abspath(out_html)
+    out_dir = os.path.dirname(out_html_abs) or "."
+    data = scan(root, out_dir, exclude=exclude, base_url=base_url,
+                skip_path=out_html_abs)
 
     os.makedirs(out_dir, exist_ok=True)
     with open(out_html, "w", encoding="utf-8") as f:
