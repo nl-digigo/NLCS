@@ -28,7 +28,6 @@ Voor gebruikers die zelf hun CAD applicatie inrichten, is de publicatie van NLCS
 ## Voor softwareleveranciers en ontwikkelaars
 * Linked data publicatie: https://hub.laces.tech/digitalbuildingdata/nlcs/acceptance/nlcs-acceptatie/versions/5-2/sparql
 * [Documentatie Informatiemodel NLCS Tekenstandaard 5.2](https://nl-digigo.github.io/NLCS/code_documentation/5-2/index.html) — vastgesteld (DEF) 
-* [Uitwisselafspraken bij NLCS 5.2](https://nl-digigo.github.io/NLCS/representations/5-2/index.html) — vastgesteld (DEF) 
 * [Eisen aan software-implementatie versie 5.2](https://nl-digigo.github.io/NLCS/requirementssoftware/5-2/index.html) — vastgesteld (DEF) 
 
 
@@ -36,8 +35,7 @@ Voor gebruikers die zelf hun CAD applicatie inrichten, is de publicatie van NLCS
 
 
 ## Relaties tot andere datasets
-* [Uitwisselafspraken 5.1](https://nl-digigo.github.io/NLCS/representations/5-1): Documentatie van hoe binnen NLCS wordt gewerkt met Uitwisseling van 3D objectinformatie; Hoe de uitwisseling tussen NLCS tekeningen en GIS kaarten op basis van IMGeo is geregeld; De openstaande onderzoeksvragen beschreven rondom NLCS en uitwisseling van tekeningen en modellen.
-
+* [Uitwisselafspraken bij NLCS 5.2](https://nl-digigo.github.io/NLCS/representations/5-2/index.html) — vastgesteld (DEF) 
 
 ### Symbolen, lijntypes, arceringen, font
 De symbolen, lijntypes en arceringen die in de software kunnen worden ingeladen:
