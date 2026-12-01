@@ -11,6 +11,8 @@ Voor wijzigingen en release notes zie:
 
 > Op dit moment zijn de symbolen, lijntypes en arceringen alleen nog maar beschikbaar voor AutoCAD; de conversie naar Microstation wordt binnen twee weken toegevoegd.
 
+> De linked-data publicatie staat twee maanden op Acceptance; daarna wordt het ook live gepubliceerd. Pas op dat moment kunnen de BGT- en de GWSW mapping geüpdated worden met live links naar de nieuwe publicatie. 
+
 Iedereen die de afgelopen jaren heeft meegewerkt aan de totstandkoming van deze versie wordt van harte bedankt.
 
 ## Voor ontwerpers en tekenaars
