@@ -2,7 +2,7 @@
 
 Versie 5.1 is in november 2024 gepubliceerd voor een openbare consultatie. Na verwerken van feedback uit deze publicatie, is gebleken dat de hoeveelheid wijzigingen die werd voorgesteld een te grote impact heeft op bestaande software en individuele aanvullingen op de standaard. Daarom is 5.1 teruggetrokken, en zijn alleen de wijzigingen met lage impact op gebruikers meegenomen in een versie 5.2.
 
-Versie 5.2 wordt binnenkort vrijgegeven als acceptatie-versie, waarbij een periode van drie maanden in acht wordt genomen voor implementatie in software. Na drie maanden zal 5.2 worden vrijgegeven als actuele versie van de standaard.
+Versie 5.2 wordt op 2 december vrijgegeven als acceptatie-versie, waarbij een periode van drie maanden in acht wordt genomen voor implementatie in software. Na drie maanden zal 5.2 worden vrijgegeven als actuele versie van de standaard.
 
 Voor wijzigingen en release notes zie:
 
@@ -16,7 +16,7 @@ Voor wijzigingen en release notes zie:
 Iedereen die de afgelopen jaren heeft meegewerkt aan de totstandkoming van deze versie wordt van harte bedankt.
 
 ## Voor ontwerpers en tekenaars
-* [Functionele specificatie NLCS 5.2](https://nl-digigo.github.io/NLCS/functionalspecification/5-2/index.html) — vastgesteld (DEF) · `functionalspecification/5-2/index.html`
+* [Functionele specificatie NLCS 5.2](https://nl-digigo.github.io/NLCS/functionalspecification/5-2/index.html) — vastgesteld (DEF) 
 * De [Formele Beschrijving 5.0](https://github.com/nl-digigo/NLCS/tree/acceptance/docs/Formele_beschrijving_NLCS_versie_5_0_V1_0.pdf) blijft gelden voor releae 5.2.
 * [Voorbeeldtekeningen](https://github.com/nl-digigo/NLCS/tree/main/docs/voorbeeldtekeningen)
 
@@ -27,9 +27,9 @@ Voor gebruikers die zelf hun CAD applicatie inrichten, is de publicatie van NLCS
 
 ## Voor softwareleveranciers en ontwikkelaars
 * Linked data publicatie: https://hub.laces.tech/digitalbuildingdata/nlcs/acceptance/nlcs-acceptatie/versions/5-2/sparql
-* [Documentatie Informatiemodel NLCS Tekenstandaard 5.2](https://nl-digigo.github.io/NLCS/code_documentation/5-2/index.html) — vastgesteld (DEF) · `code_documentation/5-2/index.html`
-* [Uitwisselafspraken bij NLCS 5.2](https://nl-digigo.github.io/NLCS/representations/5-2/index.html) — vastgesteld (DEF) · `representations/5-2/index.html`
-* [Eisen aan software-implementatie versie 5.2](https://nl-digigo.github.io/NLCS/requirementssoftware/5-2/index.html) — vastgesteld (DEF) · `requirementssoftware/5-2/index.html`
+* [Documentatie Informatiemodel NLCS Tekenstandaard 5.2](https://nl-digigo.github.io/NLCS/code_documentation/5-2/index.html) — vastgesteld (DEF) 
+* [Uitwisselafspraken bij NLCS 5.2](https://nl-digigo.github.io/NLCS/representations/5-2/index.html) — vastgesteld (DEF) 
+* [Eisen aan software-implementatie versie 5.2](https://nl-digigo.github.io/NLCS/requirementssoftware/5-2/index.html) — vastgesteld (DEF) 
 
 
 * [Toelichting gebruik sparql-endpoint en query's](https://nl-digigo.github.io/NLCS/howtoquery/): Een gebruikershandleiding voor gebruik van de linked data publicatie, met toelichting op de code van het informatiemodel, query's en beschikbare datasets.
