@@ -6,8 +6,8 @@ Versie 5.2 wordt op 2 december vrijgegeven als acceptatie-versie, waarbij een pe
 
 Voor wijzigingen en release notes zie:
 
-* [NLCS publicatie-overzicht 5.2](https://nl-digigo.github.io/NLCS/changelog/publicatieoverzicht-nlcs-5-2.html) · `changelog/publicatieoverzicht-nlcs-5-2.html` 
-* [NLCS Release Notes](https://nl-digigo.github.io/NLCS/changelog/releasenotes/releasenotes-5-2.html) · `changelog/releasenotes/releasenotes-5-2.html`
+* [NLCS publicatie-overzicht 5.2](https://nl-digigo.github.io/NLCS/changelog/publicatieoverzicht-nlcs-5-2.html) 
+* [NLCS Release Notes](https://nl-digigo.github.io/NLCS/changelog/releasenotes/releasenotes-5-2.html) · 
 
 > Op dit moment zijn de symbolen, lijntypes en arceringen alleen nog maar beschikbaar voor AutoCAD; de conversie naar Microstation wordt binnen twee weken toegevoegd.
 
