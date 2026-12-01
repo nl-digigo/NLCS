@@ -1,0 +1,1335 @@
+<!DOCTYPE html><html lang="nl" data-lastpass-safe-prompts-active=""><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta charset="utf-8">
+<meta name="generator" content="ReSpec 32.3.0">
+<style>
+dfn{cursor:pointer}
+.dfn-panel{position:absolute;z-index:35;min-width:300px;max-width:500px;padding:.5em .75em;margin-top:.6em;font-family:MuseoSans,"Museo Sans",Museo,sans-serif;font-size:small;background:#fff;color:#000;box-shadow:0 1em 3em -.4em rgba(0,0,0,.3),0 0 1px 1px rgba(0,0,0,.05);border-radius:2px}
+.dfn-panel:not(.docked)>.caret{position:absolute;top:-9px}
+.dfn-panel:not(.docked)>.caret::after,.dfn-panel:not(.docked)>.caret::before{content:"";position:absolute;border:10px solid transparent;border-top:0;border-bottom:10px solid #fff;top:0}
+.dfn-panel:not(.docked)>.caret::before{border-bottom:9px solid #a2a9b1}
+.dfn-panel *{margin:0}
+.dfn-panel b{display:block;color:#000;margin-top:.25em}
+.dfn-panel ul a[href]{color:#333}
+.dfn-panel>div{display:flex}
+.dfn-panel a.self-link{font-weight:700;margin-right:auto}
+.dfn-panel .marker{padding:.1em;margin-left:.5em;border-radius:.2em;text-align:center;white-space:nowrap;font-size:90%;color:#040b1c}
+.dfn-panel .marker.dfn-exported{background:#d1edfd;box-shadow:0 0 0 .125em #1ca5f940}
+.dfn-panel .marker.idl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel a:not(:hover){text-decoration:none!important;border-bottom:none!important}
+.dfn-panel a[href]:hover{border-bottom-width:1px}
+.dfn-panel ul{padding:0}
+.dfn-panel li{margin-left:1em}
+.dfn-panel.docked{position:fixed;left:.5em;top:unset;bottom:2em;margin:0 auto;max-width:calc(100vw - .75em * 2 - .5em - .2em * 2);max-height:30vh;overflow:auto}
+</style>
+<link rel="stylesheet" href="https://docs.crow.nl/webfonts/webfonts.css">
+<link rel="stylesheet" href="https://docs.crow.nl/respec-design/stichting-crow/base.min.css">
+<link rel="stylesheet" media="(prefers-color-scheme: dark)" href="https://docs.crow.nl/respec-design/stichting-crow/dark.min.css">
+  
+  
+  
+  
+<title>Documentatie Informatiemodel NLCS Tekenstandaard 5.2</title>
+  
+  
+
+<style id="respec-mainstyle">
+@keyframes pop{
+0%{transform:scale(1,1)}
+25%{transform:scale(1.25,1.25);opacity:.75}
+100%{transform:scale(1,1)}
+}
+:is(h1,h2,h3,h4,h5,h6,a) abbr{border:none}
+dfn{font-weight:700}
+a.internalDFN{color:inherit;border-bottom:1px solid #99c;text-decoration:none}
+a.externalDFN{color:inherit;border-bottom:1px dotted #ccc;text-decoration:none}
+a.bibref{text-decoration:none}
+.respec-offending-element:target{animation:pop .25s ease-in-out 0s 1}
+.respec-offending-element,a[href].respec-offending-element{text-decoration:red wavy underline}
+@supports not (text-decoration:red wavy underline){
+.respec-offending-element:not(pre){display:inline-block}
+.respec-offending-element{background:url(data:image/gif;base64,R0lGODdhBAADAPEAANv///8AAP///wAAACwAAAAABAADAEACBZQjmIAFADs=) bottom repeat-x}
+}
+#references :target{background:#eaf3ff;animation:pop .4s ease-in-out 0s 1}
+cite .bibref{font-style:normal}
+a[href].orcid{padding-left:4px;padding-right:4px}
+a[href].orcid>svg{margin-bottom:-2px}
+.toc a,.tof a{text-decoration:none}
+a .figno,a .secno{color:#000;color:var(--toclink-text)}
+ol.tof,ul.tof{list-style:none outside none}
+.caption{margin-top:.5em;font-style:italic}
+table.simple{border-spacing:0;border-collapse:collapse;border-bottom:3px solid #005a9c}
+.simple th{background:#005a9c;color:#fff;padding:3px 5px;text-align:left}
+.simple th a{color:#fff;padding:3px 5px;text-align:left}
+.simple th[scope=row]{background:inherit;color:inherit;border-top:1px solid #ddd}
+.simple td{padding:3px 10px;border-top:1px solid #ddd}
+.simple tr:nth-child(even){background:#f0f6ff}
+.section dd>p:first-child{margin-top:0}
+.section dd>p:last-child{margin-bottom:0}
+.section dd{margin-bottom:1em}
+.section dl.attrs dd,.section dl.eldef dd{margin-bottom:0}
+#issue-summary>ul{column-count:2}
+#issue-summary li{list-style:none;display:inline-block}
+details.respec-tests-details{margin-left:1em;display:inline-block;vertical-align:top}
+details.respec-tests-details>*{padding-right:2em}
+details.respec-tests-details[open]{z-index:999999;position:absolute;border:thin solid #cad3e2;border-radius:.3em;background-color:#fff;padding-bottom:.5em}
+details.respec-tests-details[open]>summary{border-bottom:thin solid #cad3e2;padding-left:1em;margin-bottom:1em;line-height:2em}
+details.respec-tests-details>ul{width:100%;margin-top:-.3em}
+details.respec-tests-details>li{padding-left:1em}
+.self-link:hover{opacity:1;text-decoration:none;background-color:transparent}
+aside.example .marker>a.self-link{color:inherit}
+.header-wrapper{display:flex;align-items:baseline}
+:is(h2,h3,h4,h5,h6):not(#toc>h2,#abstract>h2,#sotd>h2,.head>h2){position:relative;left:-.5em}
+:is(h2,h3,h4,h5,h6):not(#toch2)+a.self-link{color:inherit;order:-1;position:relative;left:-1.1em;font-size:1rem;opacity:.5}
+:is(h2,h3,h4,h5,h6)+a.self-link::before{content:"§";text-decoration:none;color:var(--heading-text)}
+:is(h2,h3)+a.self-link{top:-.2em}
+:is(h4,h5,h6)+a.self-link::before{color:#000}
+@media (max-width:767px){
+dd{margin-left:0}
+}
+@media print{
+.removeOnSave{display:none}
+}
+</style>
+<link rel="icon" href="https://www.digigo.nu/files/uploads/2023/11/cropped-fav-32x32.png">
+<style>
+ul.index{columns:30ch;column-gap:1.5em}
+ul.index li{list-style:inherit}
+ul.index li span{color:inherit;cursor:pointer;white-space:normal}
+#index-defined-here ul.index li{font-size:.9rem}
+ul.index code{color:inherit}
+#index-defined-here .print-only{display:none}
+@media print{
+#index-defined-here .print-only{display:initial}
+}
+</style>
+<style>
+var{position:relative;cursor:pointer}
+var[data-type]::after,var[data-type]::before{position:absolute;left:50%;top:-6px;opacity:0;transition:opacity .4s;pointer-events:none}
+var[data-type]::before{content:"";transform:translateX(-50%);border-width:4px 6px 0 6px;border-style:solid;border-color:transparent;border-top-color:#000}
+var[data-type]::after{content:attr(data-type);transform:translateX(-50%) translateY(-100%);background:#000;text-align:center;font-family:"Dank Mono","Fira Code",monospace;font-style:normal;padding:6px;border-radius:3px;color:#daca88;text-indent:0;font-weight:400}
+var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
+</style>
+<script id="initialUserConfig" type="application/json">{
+  "specStatus": "DEF",
+  "shortName": "NLCS/code_documentation/5-1",
+  "specType": "technische documentatie",
+  "imprint": "digigo",
+  "editors": [
+    {
+      "name": "Elisabeth de Vries",
+      "company": "DigiGO"
+    }
+  ],
+  "authors": [
+    {
+      "name": "Elisabeth de Vries",
+      "company": "DigiGO"
+    }
+  ],
+  "github": "https://github.com/nl-digigo/NLCS",
+  "license": "cc-by",
+  "lint": {
+    "no-unused-dfns": false
+  },
+  "localBiblio": {
+    "NEN_2660_2_2022": {
+      "title": "NEN 2660-2 Regels voor informatiemodellering van de gebouwde omgeving - Deel 2: Praktische configuratie, extensie en implementatie van NEN 2660-1",
+      "href": "https://www.nen.nl/en/nen-2660-2-2022-nl-291667",
+      "status": "Actueel",
+      "publisher": "NEN",
+      "id": "nen_2660_2_2022"
+    },
+    "NEN_2660_1_2022": {
+      "title": "NEN 2660-1 Rules for information modelling of the built environment - Part 1: Conceptual models",
+      "href": "https://www.nen.nl/en/nen-2660-1-2022-nl-291666",
+      "status": "Actueel",
+      "publisher": "NEN"
+    }
+  },
+  "publishISODate": "2026-11-26T00:00:00.000Z",
+  "generatedSubtitle": "digiGO technische documentatie, vastgesteld 26 november 2026"
+}</script></head>
+
+<body class="h-entry" style="background-image: url(&quot;https://docs.crow.nl/respec-design/stichting-crow/status-nl/DEF.svg&quot;);"><div class="head">
+    <p class="logos"><a class="logo" href="https://www.digigo.nu"><img crossorigin="" alt="digiGO" height="75" src="https://docs.crow.nl/respec-design/stichting-crow/logo/digigo.svg" width="150">
+  </a></p>
+    <h1 id="title" class="title">Documentatie Informatiemodel NLCS Tekenstandaard 5.2</h1> 
+    <p id="w3c-state">digiGO technische documentatie,
+  vastgesteld <time style="white-space: pre;" class="dt-published" datetime="2026-11-26">26 november 2026</time></p>
+    <details open="">
+      <summary>Meer informatie over dit document</summary>
+      <dl>
+        
+        
+        
+        <dt>Laatste werkversie:</dt><dd><a href="https://nl-digigo.github.io/NLCS/code_documentation/5-1">https://nl-digigo.github.io/NLCS/code_documentation/5-1</a></dd>
+        <dt>Geschiedenis:</dt><dd>
+                    <a href="https://github.com/nl-digigo/NLCS/commits/">Wijzigingsgeschiedenis</a>
+                  </dd>
+        
+        
+        
+        <dt>Redacteur:</dt><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Elisabeth de Vries</span> (<span class="p-org org h-org">DigiGO</span>)
+  </dd>
+        
+        <dt>Auteur:</dt><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Elisabeth de Vries</span> (<span class="p-org org h-org">DigiGO</span>)
+  </dd>
+        <dt>Feedback:</dt><dd>
+        <a href="https://github.com/nl-digigo/NLCS/">GitHub nl-digigo/NLCS</a>
+        (<a href="https://github.com/nl-digigo/NLCS/pulls/">wijzigingsverzoeken</a>,
+        <a href="https://github.com/nl-digigo/NLCS/issues/new/choose">nieuw issue</a>,
+        <a href="https://github.com/nl-digigo/NLCS/issues/">openstaande issues</a>)
+      </dd>
+        
+        
+      </dl>
+    </details>
+    
+    <p class="copyright">
+    Copyright ©
+    2026
+    
+    <a href="https://www.digigo.nu">digiGO</a>.
+    digiGO
+    <a href="https://www.digigo.nu/disclaimer">disclaimer</a>
+      van toepassing en gedistribueerd onder
+      <a rel="license" href="https://creativecommons.org/licenses/by/4.0/" title="Creative Commons Naamsvermelding">CC BY 4.0</a>
+  </p>
+    <hr title="Separator for header">
+  </div>
+  
+  <section id="abstract" class="introductory"><h2>Samenvatting</h2><table>
+  <tbody><tr>
+    <td><figure class="respec-offending-element" title="Found a `&lt;figure&gt;` without a `&lt;figcaption&gt;`." id="respec-offender-found-a-figure-without-a-figcaption">
+<img src="../../media/NLCSlogoklein.png" alt="NLCS logo" width="50%">
+</figure></td>
+    <td>Dit document beschrijft het informatiemodel van NLCS en de distributievormen. NLCS is als linked data gepubliceerd, conform de NEN 2660-2. De laagnamen, symbolen en arceringen die gebruikt worden in NLCS, worden beschouwd als nen2660-2-InformatieObject.</td>
+  </tr>
+</tbody></table></section>
+  <section id="sotd" class="introductory"><h2>Status van dit document</h2><p><em>Deze paragraaf
+      beschrijft de status van dit document ten tijde van publicatie. Het is
+      mogelijk dat er actuelere versies van dit document bestaan. Bekijk de
+      lijst van digiGO technische standaarden op
+      <a href="https://www.digigo.nu/">www.digigo.nu</a>
+      en alle digiGO-publicaties via
+      <a href="https://www.digigo.nu">www.digigo.nu</a>.</em></p><p>
+      Dit document is vastgesteld door digiGO,
+          na voorlegging van een digiGO-werkgroep en
+          consultatierondes.
+      digiGO beveelt het brede gebruik van deze
+          vastgestelde standaardspecificatie aan.
+    </p><p>
+      <a href="https://github.com/nl-digigo/NLCS/issues/">GitHub Issues</a> wordt gebruikt voor de discussie
+      van dit document. Eén issue per onderwerp vereenvoudigt de verwerking.
+    </p></section><nav id="toc"><h2 class="introductory" id="inhoudsopgave">Inhoudsopgave</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Samenvatting</a></li><li class="tocline"><a class="tocxref" href="#sotd">Status van dit document</a></li><li class="tocline"><a class="tocxref" href="#inleiding"><bdi class="secno">1. </bdi>Inleiding</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#doel-documentatie"><bdi class="secno">1.1 </bdi>Doel documentatie</a></li><li class="tocline"><a class="tocxref" href="#semantiek"><bdi class="secno">1.2 </bdi>Semantiek</a></li><li class="tocline"><a class="tocxref" href="#leeswijzer"><bdi class="secno">1.3 </bdi>Leeswijzer</a></li></ol></li><li class="tocline"><a class="tocxref" href="#modellen"><bdi class="secno">2. </bdi>Modellen</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#mim"><bdi class="secno">2.1 </bdi><abbr title="metamodel voor informatiemodellering">MIM</abbr></a><ol class="toc"><li class="tocline"><a class="tocxref" href="#model-van-begrippen"><bdi class="secno">2.1.1 </bdi>Model van begrippen</a></li><li class="tocline"><a class="tocxref" href="#logisch-informatiemodel"><bdi class="secno">2.1.2 </bdi>Logisch informatiemodel</a></li><li class="tocline"><a class="tocxref" href="#fysiek-datamodel"><bdi class="secno">2.1.3 </bdi>Fysiek datamodel</a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#thesaurus"><bdi class="secno">3. </bdi>Thesaurus</a></li><li class="tocline"><a class="tocxref" href="#taxonomie"><bdi class="secno">4. </bdi>Taxonomie</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#informatieobject"><bdi class="secno">4.1 </bdi>InformatieObject</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#harmonicamodel"><bdi class="secno">4.1.1 </bdi><span>Harmonicamodel</span></a></li></ol></li></ol></li><li class="tocline"><a class="tocxref" href="#attributen-en-relaties"><bdi class="secno">5. </bdi>Attributen en relaties</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#arceringsbibliotheek"><bdi class="secno">5.1 </bdi>Arceringsbibliotheek</a></li><li class="tocline"><a class="tocxref" href="#arcering"><bdi class="secno">5.2 </bdi>Arcering</a></li><li class="tocline"><a class="tocxref" href="#discipline"><bdi class="secno">5.3 </bdi>Discipline</a></li><li class="tocline"><a class="tocxref" href="#hoofdgroep"><bdi class="secno">5.4 </bdi>Hoofdgroep</a></li><li class="tocline"><a class="tocxref" href="#lijntype"><bdi class="secno">5.5 </bdi>Lijntype</a></li><li class="tocline"><a class="tocxref" href="#lijnkleur"><bdi class="secno">5.6 </bdi>Lijnkleur</a></li><li class="tocline"><a class="tocxref" href="#lijnweight"><bdi class="secno">5.7 </bdi>Lijnweight</a></li><li class="tocline"><a class="tocxref" href="#nlcsobject"><bdi class="secno">5.8 </bdi>NLCSObject</a></li><li class="tocline"><a class="tocxref" href="#sbibliotheek"><bdi class="secno">5.9 </bdi>Sbibliotheek</a></li><li class="tocline"><a class="tocxref" href="#status"><bdi class="secno">5.10 </bdi>Status</a></li><li class="tocline"><a class="tocxref" href="#symbool"><bdi class="secno">5.11 </bdi>Symbool</a></li></ol></li><li class="tocline"><a class="tocxref" href="#distibutie"><bdi class="secno">6. </bdi>Distibutie</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#sparql-endpoint"><bdi class="secno">6.1 </bdi>SPARQL-endpoint</a></li><li class="tocline"><a class="tocxref" href="#turtle"><bdi class="secno">6.2 </bdi>Turtle</a></li><li class="tocline"><a class="tocxref" href="#tabellen"><bdi class="secno">6.3 </bdi>Tabellen</a></li></ol></li><li class="tocline"><a class="tocxref" href="#conformance"><bdi class="secno">7. </bdi>Conformiteit</a></li><li class="tocline"><a class="tocxref" href="#index"><bdi class="secno">A. </bdi>Index</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#index-defined-here"><bdi class="secno">A.1 </bdi>Termen gedefinieerd door deze specificatie</a></li><li class="tocline"><a class="tocxref" href="#index-defined-elsewhere"><bdi class="secno">A.2 </bdi>Termen gedefinieerd door referentie</a></li></ol></li><li class="tocline"><a class="tocxref" href="#references"><bdi class="secno">B. </bdi>Referenties</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#informatieve-referenties"><bdi class="secno">B.1 </bdi>Informatieve referenties</a></li></ol></li></ol></nav>
+  <section class="informative" id="inleiding"><div class="header-wrapper"><h2 id="x1-inleiding"><bdi class="secno">1. </bdi>Inleiding</h2><a class="self-link" href="#inleiding" aria-label="Permalink for Section 1."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<section id="doel-documentatie"><div class="header-wrapper"><h3 id="x1-1-doel-documentatie"><bdi class="secno">1.1 </bdi>Doel documentatie</h3><a class="self-link" href="#doel-documentatie" aria-label="Permalink for Section 1.1"></a></div>
+<p>Dit document beschrijft het informatiemodel van de NLCS Tekenstandaard en de distributievormen. </p>
+</section><section id="semantiek"><div class="header-wrapper"><h3 id="x1-2-semantiek"><bdi class="secno">1.2 </bdi>Semantiek</h3><a class="self-link" href="#semantiek" aria-label="Permalink for Section 1.2"></a></div>
+<p>Het informatiemodel is gebaserd op het conceptuele model van [<cite><a class="bibref" data-link-type="biblio" href="#bib-nen_2660_2_2022" title="NEN 2660-2 Regels voor informatiemodellering van de gebouwde omgeving - Deel 2: Praktische configuratie, extensie en implementatie van NEN 2660-1">NEN_2660_2_2022</a></cite>] - Regels voor informatiemodellering van de gebouwde omgeving. Deze NEN-norm wordt gebruikt als primaire standaard en verwijst in zichzelf ook naar andere standaarden zoals [<cite><a class="bibref" data-link-type="biblio" href="#bib-skos-reference" title="SKOS Simple Knowledge Organization System Reference">skos-reference</a></cite>], [<cite><a class="bibref" data-link-type="biblio" href="#bib-rdf-schema" title="RDF Schema 1.1">rdf-schema</a></cite>]-[<cite><a class="bibref" data-link-type="biblio" href="#bib-owl2-syntax" title="OWL 2 Web Ontology Language Structural Specification and Functional-Style Syntax (Second Edition)">owl2-syntax</a></cite>] en [<cite><a class="bibref" data-link-type="biblio" href="#bib-shacl" title="Shapes Constraint Language (SHACL)">SHACL</a></cite>]. De laagnamen, symbolen en arceringen die gebruikt worden in NLCS, worden beschouwd als nen2660-2-InformatieObject.</p>
+</section><section id="leeswijzer"><div class="header-wrapper"><h3 id="x1-3-leeswijzer"><bdi class="secno">1.3 </bdi>Leeswijzer</h3><a class="self-link" href="#leeswijzer" aria-label="Permalink for Section 1.3"></a></div>
+<ul>
+<li>In <strong>hoofdstuk 2</strong> worden de modellen beschreven in het informatiemodel van de NLCS Tekenstandaard.</li>
+<li>In <strong>hoofdstuk 3</strong> wordt de thesaurus beschreven.</li>
+<li>In <strong>hoofdstuk 4</strong> wordt de taxonomie beschreven. </li>
+<li>In <strong>hoofdstuk 5</strong> worden de attributen en relaties van objecten, symbolen en arceringen beschreven en worden deze gerelateerd aan de tabellen die met query's uit de linked data publicatie worden gehaald. </li>
+<li>In <strong>hoofdstuk 6</strong> worden de distributievormen beschreven.</li>
+<li>In <strong>Bijlag 1</strong> staat een lijst met afwijkende lijnstijlen die niet in de database zijn opgenomen.</li>
+</ul>
+</section></section>
+  <section class="informative" id="modellen"><div class="header-wrapper"><h2 id="x2-modellen"><bdi class="secno">2. </bdi>Modellen</h2><a class="self-link" href="#modellen" aria-label="Permalink for Section 2."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<section id="mim"><div class="header-wrapper"><h3 id="x2-1-mim"><bdi class="secno">2.1 </bdi><abbr title="metamodel voor informatiemodellering">MIM</abbr></h3><a class="self-link" href="#mim" aria-label="Permalink for Section 2.1"></a></div>
+<p>NLCS sluit nog niet volledig aan op het <a href="https://docs.geostandaarden.nl/mim/def-st-mim-20201023/#typen-informatiemodellen">metamodel voor informatiemodellering</a> (<abbr title="metamodel voor informatiemodellering">MIM</abbr>). We zijn voornemens hier in de toekomst op aan te sluiten en gebruik te maken van de principes van het <abbr title="metamodel voor informatiemodellering">MIM</abbr>. </p>
+<p>Hierin worden vier 'lagen' van modellen gedefinieerd:</p>
+<p><a href="https://docs.geostandaarden.nl/mim/def-st-mim-20201023/#niveau-1-model-van-begrippen"><abbr title="metamodel voor informatiemodellering">MIM</abbr> Niveau 1</a>: Model van begrippen, beschrijft de belangrijkste begrippen die binnen de context van NLCS gebruikt worden. 
+<a href="https://docs.geostandaarden.nl/mim/def-st-mim-20201023/#niveau-2-conceptueel-informatiemodel"><abbr title="metamodel voor informatiemodellering">MIM</abbr> Niveau 2</a>: Conceptueel informatiemodel
+<a href="https://docs.geostandaarden.nl/mim/def-st-mim-20201023/#niveau-3-logisch-informatie-of-gegevensmodel"><abbr title="metamodel voor informatiemodellering">MIM</abbr> Niveau 3</a>: Logisch informatiemodel
+<a href="https://docs.geostandaarden.nl/mim/def-st-mim-20201023/#niveau-4-fysiek-of-technisch-gegevens-of-datamodel"><abbr title="metamodel voor informatiemodellering">MIM</abbr> Niveau 4</a>: Fysiek datamodel</p>
+<p>NLCS wil acteren in niveau 1 en niveau 3. Niveau 2 wordt voor NLCS over geslagen en bestaat alleen impliciet. Niveau 4 beschrijft NLCS in het kader van de distributie. Dit is dus geen uitleg hoe NLCS geïmplementeerd moet worden in een ontwerp. Maar een uitleg hoe de onderdelen van NLCS uitgedrukt worden in de LinkedData distributie.</p>
+<section id="model-van-begrippen"><div class="header-wrapper"><h4 id="x2-1-1-model-van-begrippen"><bdi class="secno">2.1.1 </bdi>Model van begrippen</h4><a class="self-link" href="#model-van-begrippen" aria-label="Permalink for Section 2.1.1"></a></div>
+<p>De NLCS publicatie kent op dit moment geen begrippen. Om NLCS te kunnen relateren aan andere standaarden moet er een model van begrippen gepubliceerd worden. Deze wordt in de documentatie "thesaurus" genoemd. De thesaurus van NLCS zal worden opgenomen bij de NLCS Objectgericht. </p>
+<p><dfn id="dfn-thesaurus" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">thesaurus</dfn>: Een set van termen en definities, met eventueel relaties tussen deze termen uit [<cite><a class="bibref" data-link-type="biblio" href="#bib-skos-reference" title="SKOS Simple Knowledge Organization System Reference">skos-reference</a></cite>].
+
+</p></section><section id="logisch-informatiemodel"><div class="header-wrapper"><h4 id="x2-1-2-logisch-informatiemodel"><bdi class="secno">2.1.2 </bdi>Logisch informatiemodel</h4><a class="self-link" href="#logisch-informatiemodel" aria-label="Permalink for Section 2.1.2"></a></div>
+<p>Binnen NLCS gaan we uit van het bestaande vocabulaire uit de [<cite><a class="bibref" data-link-type="biblio" href="#bib-nen_2660_2_2022" title="NEN 2660-2 Regels voor informatiemodellering van de gebouwde omgeving - Deel 2: Praktische configuratie, extensie en implementatie van NEN 2660-1">NEN_2660_2_2022</a></cite>]. Binnen het logische informatiemodel wordt een ontologie onderscheiden. In deze ontologie maken we voornamelijk gebruik van het "NEN2660-2 Praktisch toplevelmodel". Alle concepten binnen de NLCS ontologie worden beschreven binnen de context van de NEN2660-2. Hiermee sluiten we aan bij de ordeningsregels en uiteindelijk ook de taalbinding die in de NEN2660-2 beschreven worden. Hiermee is het "NEN2660-2 praktisch toplevelmodel" ook de top van de NLCS. Het logische informatiemodel beschrijft alle concepten, attributen en relaties binnen NLCS.</p>
+<p>In het logisch informatiemodel van NLCS komt een taxonomie voor. </p>
+<p><dfn id="dfn-taxonomie" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">taxonomie</dfn>: Een hiërarchie, waarin onderliggende concepten specifieker zijn dan het bovenlggende concept. 
+
+</p></section><section id="fysiek-datamodel"><div class="header-wrapper"><h4 id="x2-1-3-fysiek-datamodel"><bdi class="secno">2.1.3 </bdi>Fysiek datamodel</h4><a class="self-link" href="#fysiek-datamodel" aria-label="Permalink for Section 2.1.3"></a></div>
+<p>Omdat NLCS gedistribueerd wordt in LinkedData en als tabellen is het fysieke datamodel een beschrijving van hoe de NLCS onderdelen uitgedrukt worden in de tabellen. Dit betekent geenszins dat NLCS ook dit fysieke datamodel voorschrijft bij implementatie. Het geeft wel een goed inzicht in hoe de relaties lopen en welke verschillende (normatieve) onderdelen NLCS kent. </p>
+<p>De tabellen worden <a href="#tabellen">hier</a> beschreven.</p>
+<p>Het fysieke datamodel in LinkedData kan gelijk worden gesteld aan de 'serialisatie'. In het geval van NLCS is dit [turtle].</p>
+</section></section></section>
+  <section class="informative" id="thesaurus"><div class="header-wrapper"><h2 id="x3-thesaurus"><bdi class="secno">3. </bdi>Thesaurus</h2><a class="self-link" href="#thesaurus" aria-label="Permalink for Section 3."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<p>NLCS 5.0 publiceert bij de Tekenstandaard nog geen expliciete begrippen. In de laagnamen wordt gebruik gemaakt van impliciete termen.</p>
+</section>
+  <section class="informative" id="taxonomie"><div class="header-wrapper"><h2 id="x4-taxonomie"><bdi class="secno">4. </bdi>Taxonomie</h2><a class="self-link" href="#taxonomie" aria-label="Permalink for Section 4."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<section id="informatieobject"><div class="header-wrapper"><h3 id="x4-1-informatieobject"><bdi class="secno">4.1 </bdi>InformatieObject</h3><a class="self-link" href="#informatieobject" aria-label="Permalink for Section 4.1"></a></div>
+<p>NLCS heeft als doel, de geometrische weergave van objecten in CAD modellen te ordenen en de visuele weergave van de objecten te standaardiseren. NLCS bestaat daarmee uit <a href="https://w3id.org/nen2660/def#InformationObject">nen2660:InformatieObject</a>.</p>
+<p>Het informatiemodel van NLCS kent een <a data-link-type="dfn" href="#dfn-taxonomie" class="internalDFN" id="ref-for-dfn-taxonomie-1">taxonomie</a> van InformatieObjecten, die begint bij <a href="https://w3id.org/nen2660/def#InformationObject">nen2660:InformatieObject</a>. Daaronder vallen in NLCS deze soorten informatieobjecten:</p>
+<ol>
+<li>Arceringsbibliotheek</li>
+<li>Arcering</li>
+<li>Discipline</li>
+<li>Hoofdgroep</li>
+<li>Lijnkleur</li>
+<li>Lijntype</li>
+<li>Lijnweigth</li>
+<li>NLCSObject</li>
+<li>Sbibliotheek</li>
+<li>Status</li>
+<li>Symbool</li>
+</ol>
+<section id="harmonicamodel"><div class="header-wrapper"><h4 id="x4-1-1-harmonicamodel"><bdi class="secno">4.1.1 </bdi><dfn id="dfn-harmonicamodel" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Harmonicamodel</dfn></h4><a class="self-link" href="#harmonicamodel" aria-label="Permalink for Section 4.1.1"></a></div>
+<p>Binnen de taxonomie van NLCS is de relatie tussen bovenliggende en onderliggende NLCSObjecten: <a href="https://www.w3.org/2000/01/rdf-schema#subClassOf">rdfs:subClassof</a>. Deze relatie betekent ook, dat informatie over een concept overerft op het onderliggende concept.</p>
+</section></section></section>
+  <section class="informative" id="attributen-en-relaties"><div class="header-wrapper"><h2 id="x5-attributen-en-relaties"><bdi class="secno">5. </bdi>Attributen en relaties</h2><a class="self-link" href="#attributen-en-relaties" aria-label="Permalink for Section 5."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<section id="arceringsbibliotheek"><div class="header-wrapper"><h3 id="x5-1-arceringsbibliotheek"><bdi class="secno">5.1 </bdi>Arceringsbibliotheek</h3><a class="self-link" href="#arceringsbibliotheek" aria-label="Permalink for Section 5.1"></a></div>
+<p>Bij NLCS hoort een basisset van arceringen die worden aangeboden in arceringenbibliotheken. Hiermee wordt aangegeven bij welke hoofdgroep deze arceringen gebruikt mogen worden.</p>
+<p>De attributen van de arceringsbibliotheken en de relaties met andere concepten worden in de tabulaire distributievorm in onderstaande volgorde weergegeven. </p>
+<table>
+  <tbody><tr>
+    <th>Kolomnummer</th>
+    <th>Naam</th>
+    <th>Definitie</th>
+    <th>Voorbeeld</th>
+  </tr>
+  <tr>
+    <td>A</td>
+    <td>abibliotheekURI</td>
+    <td>De URI die naar de arceringsbibliotheek verwijst</td>
+    <td>https://www.example.org/nlcs/def/02ffcdec-87e9-4ea3-8aa6-7ae6d32470c4</td>
+  </tr>
+  <tr>
+    <td>B</td>
+    <td>id</td>
+    <td>Het unieke identificatienummer uit de oude sql-database</td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>C</td>
+    <td>abibliotheek</td>
+    <td>De afkorting van de bibliotheek</td>
+    <td>ACO</td>
+  </tr>
+  <tr>
+    <td>D</td>
+    <td>omschrijving</td>
+    <td>De volledig uitgeschreven naam van de bibliotheek</td>
+    <td>Constructies</td>
+  </tr>
+</tbody></table>
+
+</section><section id="arcering"><div class="header-wrapper"><h3 id="x5-2-arcering"><bdi class="secno">5.2 </bdi>Arcering</h3><a class="self-link" href="#arcering" aria-label="Permalink for Section 5.2"></a></div>
+<p>De attributen van de arceringarceringen en de relaties met andere concepten worden in de tabulaire distributievorm in onderstaande volgorde weergegeven. </p>
+<table>
+  <tbody><tr>
+    <th>Kolomnummer</th>
+    <th>Naam</th>
+    <th>Definitie</th>
+    <th>Voorbeeld</th>
+  </tr>
+  <tr>
+    <td>A</td>
+    <td>arceringURI</td>
+    <td>URI voor arceringspatroon</td>
+    <td>https://www.example.org/nlcs/def/55c1f87b-535c-4532-ace8-9e62694488db</td>
+  </tr>
+  <tr>
+    <td>B</td>
+    <td>id</td>
+    <td>Uniek identificatienummerHet unieke identificatienummer uit de oude sql-database</td>
+    <td>19</td>
+  </tr>
+  <tr>
+    <td>C</td>
+    <td>abibliotheekURI</td>
+    <td>URI voor arceringsbibliotheek waarin de arcering voorkomt</td>
+    <td>https://www.example.org/nlcs/def/55c1f87b-535c-4532-ace8-9e62694488db1</td>
+  </tr>
+  <tr>
+    <td>D</td>
+    <td>abibliotheek</td>
+    <td>Naam van de arceringsbibliotheek waarin de arcering voorkomt</td>
+    <td>ACO</td>
+  </tr>
+  <tr>
+    <td>E</td>
+    <td>fase</td>
+    <td>De status van het object, zoals beschreven in de [Eisen aan tekeningen en modellen](https://nl-digigo.github.io/NLCS/requirementscadmodels/#status) </td>
+    <td>B</td>
+  </tr>
+  <tr>
+    <td>F</td>
+    <td>arcering</td>
+    <td>Naam van arceringspatroon</td>
+    <td>ACO-HOUT_02-SODMM</td>
+  </tr>
+  <tr>
+    <td>G</td>
+    <td>optie</td>
+    <td>Informatie over de weergave van de arcering zoals beschreven in de [Eisen aan tekeningen en modellen](https://nl-digigo.github.io/NLCS/requirementscadmodels/#arceringen-0)</td>
+    <td>SODMM</td>
+  </tr>
+  <tr>
+    <td>H</td>
+    <td>schaal</td>
+    <td>Plotschaal waarin de arcering gebruikt kan worden </td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>I</td>
+    <td>vrkl_kort</td>
+    <td>Korte beschrijving</td>
+    <td>hout02</td>
+  </tr>
+  <tr>
+    <td>J</td>
+    <td>vrkl_lang</td>
+    <td>Arceringspatroon zoals dat in AutoCAD wordt gedefinieerd met een code</td>
+    <td>45,0,0,0,0.2</td>
+  </tr>
+</tbody></table>
+
+
+</section><section id="discipline"><div class="header-wrapper"><h3 id="x5-3-discipline"><bdi class="secno">5.3 </bdi>Discipline</h3><a class="self-link" href="#discipline" aria-label="Permalink for Section 5.3"></a></div>
+<p>Bij NLCS hoort een basisset van disciplines die tijdens het ontwerpen naar vrij inzicht worden toegevoegd aan de laagnaam.</p>
+<p>De attributen van de disciplines en de relaties met andere concepten worden in de tabulaire distributievorm in onderstaande volgorde weergegeven. </p>
+<table>
+  <tbody><tr>
+    <th>Kolomnummer</th>
+    <th>Naam</th>
+    <th>Definitie</th>
+    <th>Voorbeeld</th>
+  </tr>
+  <tr>
+    <td>A</td>
+    <td>disciplineURI</td>
+    <td>De URI van de discipline</td>
+    <td>http://www.example.com/nlcs/def/ee93e1e8-186f-416d-a8f3-7f5856d3c22e</td>
+  </tr>
+  <tr>
+    <td>B</td>
+    <td>id</td>
+    <td>Het unieke identificatienummer uit de oude sql-database</td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>C</td>
+    <td>code</td>
+    <td>Een afkorting voor de discipline</td>
+    <td>WE</td>
+  </tr>
+  <tr>
+    <td>D</td>
+    <td>verklaring</td>
+    <td>De naam van de discipline</td>
+    <td>Wegen</td>
+  </tr>
+  <tr>
+    <td>E</td>
+    <td>omschrijving</td>
+    <td>Een uitgebreide beschrijving van de discipline</td>
+    <td>Vormgeving van wegen en kunstwerken, bestaande situatie inclusief te verwijderen en toekomstige situatie met daarin opgenomen wegmeubilair, markering en geleideconstructies. Situatie-, dwars- en lengteprofielen en detailtekeningen</td>
+  </tr>
+</tbody></table>
+
+</section><section id="hoofdgroep"><div class="header-wrapper"><h3 id="x5-4-hoofdgroep"><bdi class="secno">5.4 </bdi>Hoofdgroep</h3><a class="self-link" href="#hoofdgroep" aria-label="Permalink for Section 5.4"></a></div>
+<p>De hoofdgroepen vormen groepen waarin de NLCSObjecten worden ingedeeld ten behoeve van navigatie. De objecten voor een specifiek soort tekening of model kunnen daarmee bij elkaar worden gepresenteerds in een applicatie.</p>
+<p>De attributen van de hoofdgroepen en de relaties met andere concepten worden in de tabulaire distributievorm in onderstaande volgorde weergegeven. </p>
+<table>
+  <tbody><tr>
+    <th>Kolomnummer</th>
+    <th>Naam</th>
+    <th>Definitie</th>
+    <th>Voorbeeld</th>
+  </tr>
+  <tr>
+    <td>A</td>
+    <td>hoofdgroepURI</td>
+    <td>De URI van de hoofdgroep verwijst</td>
+    <td>http://www.example.com/nlcs/def/5b0d986a-88d3-4bb4-bc6f-fe940836c242</td>
+  </tr>
+  <tr>
+    <td>B</td>
+    <td>id</td>
+    <td>Het unieke identificatienummer uit de oude sql-database</td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>C</td>
+    <td>hoofdgroep</td>
+    <td>De naam van de hoofdgroep</td>
+    <td>Voor alle hoofdgroepen</td>
+  </tr>
+  <tr>
+    <td>D</td>
+    <td>afkorting</td>
+    <td>De afkorting van de hoofdgroep </td>
+    <td>ZZ</td>
+  </tr>
+</tbody></table>
+
+
+</section><section id="lijntype"><div class="header-wrapper"><h3 id="x5-5-lijntype"><bdi class="secno">5.5 </bdi>Lijntype</h3><a class="self-link" href="#lijntype" aria-label="Permalink for Section 5.5"></a></div>
+<p>De attributen van de lijntypen en de relaties met andere concepten worden in de tabulaire distributievorm in onderstaande volgorde weergegeven. </p>
+<table>
+  <tbody><tr>
+    <th>Kolomnummer</th>
+    <th>Naam</th>
+    <th>Definitie</th>
+    <th>Voorbeeld</th>
+  </tr>
+  <tr>
+    <td>A</td>
+    <td>lijntypeURI</td>
+    <td>De URI van het lijntype </td>
+    <td><a href="http://www.example.com/nlcs/def/e6abd6a9-f196-4cb6-8a31-21176939ff74">http://www.example.com/nlcs/def/e6abd6a9-f196-4cb6-8a31-21176939ff74</a></td>
+  </tr>
+  <tr>
+    <td>B</td>
+    <td>id</td>
+    <td>Het unieke identificatienummer uit de oude sql-database</td>
+    <td>116</td>
+  </tr>
+  <tr>
+    <td>C</td>
+    <td>hoofdgroep</td>
+    <td>De afkorting van de hoofdgroep</td>
+    <td>KG</td>
+  </tr>
+  <tr>
+    <td>D</td>
+    <td>omschrijving</td>
+    <td>De laagnaam-string waar het lijntype wordt toegepast</td>
+    <td>V-KG-KADASTRAAL-SO</td>
+  </tr>
+  <tr>
+    <td>E</td>
+    <td>fase</td>
+    <td>De status waarvoor het lijntype wordt gebruikt</td>
+    <td>V</td>
+  </tr>
+  <tr>
+    <td>F</td>
+    <td>optie</td>
+    <td>Opties beschikbaar voor het lijntype zoals beschreven in [eisen aan tekeningen en modellen](https://nl-digigo.github.io/NLCS/requirementscadmodels/#lijntype-linetype)</td>
+    <td>SO</td>
+  </tr>
+  <tr>
+    <td>G</td>
+    <td>autocaddef</td>
+    <td>Beschrijving van de lijn zoals dat in AutoCAD wordt gedefinieerd met een code</td>
+    <td>A,5.5,[VERWIJDEREN2,NLCS.SHX,x=-2.75,s=0.6],-2,[K,standard,U=0.0,y=-.9,s=1.8],-2,5.5,[VERWIJDEREN2,NLCS.SHX,x=-2.75,s=0.6],-2,[KRUISJE,NLCS.SHX,s=0.75],-2</td>
+  </tr>
+  <tr>
+    <td>H</td>
+    <td>fileURL</td>
+    <td>De URL naar het bestand, indien beschikbaar</td>
+    <td></td>
+  </tr>
+</tbody></table>
+
+
+</section><section id="lijnkleur"><div class="header-wrapper"><h3 id="x5-6-lijnkleur"><bdi class="secno">5.6 </bdi>Lijnkleur</h3><a class="self-link" href="#lijnkleur" aria-label="Permalink for Section 5.6"></a></div>
+<p>De attributen van de lijnkleuren en de relaties met andere concepten worden in de tabulaire distributievorm in onderstaande volgorde weergegeven. </p>
+<p>Merk op dat niet alle kleuren in de NLCS standaard voorkomen in deze tabel; in feite geeft deze tabel de codes van kleuren, die bij het plotten in zwart wordne afgedrukt; als een RGB code wordt opgegeven bij het NLCS object, moet deze als rgb-kleur worden afgedrukt.</p>
+<table>
+  <tbody><tr>
+    <th>Kolomnummer</th>
+    <th>Naam</th>
+    <th>Definitie</th>
+    <th>Voorbeeld</th>
+  </tr>
+  <tr>
+    <td>A</td>
+    <td>lijnkleurURI</td>
+    <td>De URI van de lijnkleur</td>
+    <td>http://www.example.com/nlcs/def/40a13afa-d228-461a-981f-87e23784a038</td>
+  </tr>
+  <tr>
+    <td>B</td>
+    <td>id</td>
+    <td>Het unieke identificatienummer uit de oude sql-database</td>
+    <td>100</td>
+  </tr>
+  <tr>
+    <td>C</td>
+    <td>fase</td>
+    <td>De status waarvoor de lijnkleur wordt gebruikt</td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td>D</td>
+    <td>nummer</td>
+    <td>Het nummer van de kleur</td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td>E</td>
+    <td>hex</td>
+    <td>De hexadecimale waarde van de kleur zoals deze gebruikt wordt in html.</td>
+    <td>#000000</td>
+  </tr></tbody></table>
+
+
+</section><section id="lijnweight"><div class="header-wrapper"><h3 id="x5-7-lijnweight"><bdi class="secno">5.7 </bdi>Lijnweight</h3><a class="self-link" href="#lijnweight" aria-label="Permalink for Section 5.7"></a></div>
+<p>De attributen van de lijnweight (lijndikte) en de relaties met andere concepten worden in de tabulaire distributievorm in onderstaande volgorde weergegeven.</p>
+<table>
+  <tbody><tr>
+    <th>Kolomnummer</th>
+    <th>Naam</th>
+    <th>Definitie</th>
+    <th>Voorbeeld</th>
+  </tr>
+  <tr>
+    <td>A</td>
+    <td>lijnweightURI</td>
+    <td>De URI van de lijndikte</td>
+    <td>http://www.example.com/nlcs/def/4ac13ce8-5524-44d2-8ed4-de62452a9027</td>
+  </tr>
+  <tr>
+    <td>B</td>
+    <td>id</td>
+    <td>Het unieke identificatienummer uit de oude sql-database</td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>C</td>
+    <td>omschrijving</td>
+    <td>De lijndikte in millimeters</td>
+    <td>0.18</td>
+  </tr>
+  <tr>
+    <td>D</td>
+    <td>lijngroep35</td>
+    <td>Een aanduiding of de lijndikte onderdeel is van lijngroep 35 uit de (ingetrokken norm) NEN_ISO_128_23:1999</td>
+    <td>X</td>
+  </tr>
+  <tr>
+    <td>E</td>
+    <td>dunner</td>
+    <td>De dunnere lijndikte variant in millimeters</td>
+    <td>0.13</td>
+  </tr>
+  <tr>
+    <td>F</td>
+    <td>dikker</td>
+    <td>De dikkere lijndikte variant in millimeters</td>
+    <td>0.25</td>
+  </tr>
+</tbody></table>
+
+
+
+</section><section id="nlcsobject"><div class="header-wrapper"><h3 id="x5-8-nlcsobject"><bdi class="secno">5.8 </bdi>NLCSObject</h3><a class="self-link" href="#nlcsobject" aria-label="Permalink for Section 5.8"></a></div>
+<p>NLCSObjecten bevatten laagnamen voor geometrische representaties van objecten in de vorm van punten, lijnen en vlakken.</p>
+<p>In de laagnaam wordt aangegeven dat in de laag geometrische objecten voorkomen met de code -G. Deze geometrische objecten (lijnen, punten, vlakken) representeren een fysiek object, waarvan NLCS nog geen expliciete definitie kent.
+<br><br>
+De attributen van NLCSObjecten en de relaties met andere concepten worden in de tabulaire distributievorm in onderstaande volgorde weergegeven. </p>
+<table>
+  <tbody><tr>
+    <th>Kolomnummer</th>
+    <th>Naam</th>
+    <th>Definitie</th>
+    <th>Voorbeeld</th>
+  </tr>
+  <tr>
+    <td>A</td>
+    <td>hoofdgroep</td>
+    <td>De hoofdgroep waarin het NLCSObject voorkomt</td>
+    <td>FV</td>
+  </tr>
+  <tr>
+    <td>B</td>
+    <td>id_nummer</td>
+    <td>Het ID van het NLCSObject uit de oude database</td>
+    <td>238</td>
+  </tr>
+  <tr>
+    <td>C</td>
+    <td>omschrijving</td>
+    <td>De laagnaam, met OBJECTEN en (waar van toepassing) SUBOBJECTEN, per niveau gescheiden door een underscore "_"</td>
+    <td>ECOLOGISCHEVERBINDINGSZONE_CORRIDOR</td>
+  </tr>
+  <tr>
+    <td>D</td>
+    <td>kind_van</td>
+    <td>De ID van het bovenliggende NLCSObject uit de oude SQL-database. In het informatiemodel is deze relatie zoals beschreven bij de taxonomie.</td>
+    <td>234</td>
+  </tr>
+  <tr>
+    <td>E</td>
+    <td>status</td>
+    <td>De status van het object, zoals beschreven in de [Eisen aan tekeningen en modellen](https://nl-digigo.github.io/NLCS/requirementscadmodels/#status). Bij het tekenen moet de status worden ingevuld in de laagnaam, in de objectentabellen aangeduid met een asterisk ("*").</td>
+    <td>*</td>
+  </tr>
+  <tr>
+    <td>F</td>
+    <td>discipline</td>
+    <td>Discipline waarin het NLCSObject wordt getekend. Bij het tekenen moet een discipline worden ingevuld in de laagnaam, aangeduid met dubbele asterisken ("**").</td>
+    <td>**</td>
+  </tr>
+  <tr>
+    <td>G</td>
+    <td>lw_b</td>
+    <td>Specificatie van laageigenschappen voor STATUS B: lineweight (lijndikte)</td>
+    <td>0.18</td>
+  </tr>
+  <tr>
+    <td>H</td>
+    <td>kl_b</td>
+    <td>Specificatie van laageigenschappen voor STATUS B: lijnkleur</td>
+    <td>80</td>
+  </tr>
+  <tr>
+    <td>I</td>
+    <td>kl_b_a</td>
+    <td>Specificatie van laageigenschappen voor STATUS B: kleur arcering</td>
+    <td>82</td>
+  </tr>
+  <tr>
+    <td>J</td>
+    <td>kl_b_gd</td>
+    <td>Specificatie van laageigenschappen voor STATUS B: kleur geometrie in doorsnede</td>
+    <td>80</td>
+  </tr>
+  <tr>
+    <td>K</td>
+    <td>kl_b_gn</td>
+    <td>Specificatie van laageigenschappen voor STATUS B: kleur geometrie niet zichtbaar</td>
+    <td>80</td>
+  </tr>
+  <tr>
+    <td>L</td>
+    <td>kl_b_v</td>
+    <td>Specificatie van laageigenschappen voor STATUS B: kleur vlakvulling</td>
+    <td>80</td>
+  </tr>
+  <tr>
+    <td>M</td>
+    <td>lt_b</td>
+    <td>Specificatie van laageigenschappen voor status B: lijntype</td>
+    <td>253</td>
+  </tr>
+  <tr>
+    <td>N</td>
+    <td>lw_n</td>
+    <td>Specificatie van laageigenschappen voor STATUS N: lineweight (lijndikte)</td>
+    <td>CONTINUOUS</td>
+  </tr>
+  <tr>
+    <td>O</td>
+    <td>kl_n</td>
+    <td>Specificatie van laageigenschappen voor STATUS N: lijnkleur</td>
+    <td>0.35</td>
+  </tr>
+  <tr>
+    <td>P</td>
+    <td>kl_n_a</td>
+    <td>Specificatie van laageigenschappen voor STATUS N: kleur arcering</td>
+    <td>80</td>
+  </tr>
+  <tr>
+    <td>Q</td>
+    <td>kl_n_gd</td>
+    <td>Specificatie van laageigenschappen voor STATUS N: kleur geometrie in doorsnede</td>
+    <td>82</td>
+  </tr>
+  <tr>
+    <td>R</td>
+    <td>kl_n_gn</td>
+    <td>Specificatie van laageigenschappen voor STATUS N: kleur geometrie niet zichtbaar</td>
+    <td>80</td>
+  </tr>
+  <tr>
+    <td>S</td>
+    <td>kl_n_v</td>
+    <td>Specificatie van laageigenschappen voor STATUS N: kleur vlakvulling</td>
+    <td>80</td>
+  </tr>
+  <tr>
+    <td>T</td>
+    <td>lt_n</td>
+    <td>Specificatie van laageigenschappen voor STATUS N: lijntype</td>
+    <td>253</td>
+  </tr>
+  <tr>
+    <td>U</td>
+    <td>lw_t</td>
+    <td>Specificatie van laageigenschappen voor STATUS T: lineweight (lijndikte)</td>
+    <td>0.25</td>
+  </tr>
+  <tr>
+    <td>V</td>
+    <td>kl_t</td>
+    <td>Specificatie van laageigenschappen voor STATUS T: lijnkleur</td>
+    <td>80</td>
+  </tr>
+  <tr>
+    <td>W</td>
+    <td>kl_t_a</td>
+    <td>Specificatie van laageigenschappen voor STATUS T: kleur arcering</td>
+    <td>82</td>
+  </tr>
+  <tr>
+    <td>X</td>
+    <td>kl_t_gd</td>
+    <td>Specificatie van laageigenschappen voor STATUS T: kleur geometrie in doorsnede</td>
+    <td>80</td>
+  </tr>
+  <tr>
+    <td>Y</td>
+    <td>kl_t_gn</td>
+    <td>Specificatie van laageigenschappen voor STATUS T: kleur geometrie niet zichtbaar</td>
+    <td>80</td>
+  </tr>
+  <tr>
+    <td>Z</td>
+    <td>kl_t_v</td>
+    <td>Specificatie van laageigenschappen voor STATUS T: kleur vlakvulling</td>
+    <td>80</td>
+  </tr>
+  <tr>
+    <td>AA</td>
+    <td>lt_t</td>
+    <td>Specificatie van laageigenschappen voor STATUS T: lijntype</td>
+    <td>253</td>
+  </tr>
+  <tr>
+    <td>AB</td>
+    <td>lw_v</td>
+    <td>Specificatie van laageigenschappen voor STATUS V: lineweight (lijndikte)</td>
+    <td>0.35</td>
+  </tr>
+  <tr>
+    <td>AC</td>
+    <td>kl_v</td>
+    <td>Specificatie van laageigenschappen voor STATUS V: lijnkleur</td>
+    <td>80</td>
+  </tr>
+  <tr>
+    <td>AD</td>
+    <td>kl_v_a</td>
+    <td>Specificatie van laageigenschappen voor STATUS V: kleur arcering</td>
+    <td>82</td>
+  </tr>
+  <tr>
+    <td>AE</td>
+    <td>kl_v_gd</td>
+    <td>Specificatie van laageigenschappen voor STATUS V: kleur geometrie in doorsnede</td>
+    <td>80</td>
+  </tr>
+  <tr>
+    <td>AF</td>
+    <td>kl_v_gn</td>
+    <td>Specificatie van laageigenschappen voor STATUS V: kleur geometrie niet zichtbaar</td>
+    <td>80</td>
+  </tr>
+  <tr>
+    <td>AG</td>
+    <td>kl_v_v</td>
+    <td>Specificatie van laageigenschappen voor STATUS V: kleur vlakvulling</td>
+    <td>80</td>
+  </tr>
+  <tr>
+    <td>AH</td>
+    <td>lt_v</td>
+    <td>Specificatie van laageigenschappen voor STATUS V: lijntype</td>
+    <td>253</td>
+  </tr>
+  <tr>
+    <td>AI</td>
+    <td>element</td>
+    <td>ELEMENT (default waarde is G)</td>
+    <td>V-CONTINUOUS-SO</td>
+  </tr>
+  <tr>
+    <td>AJ</td>
+    <td>vrkl_kort</td>
+    <td>Korte uitleg of afkorting van een object</td>
+    <td>G</td>
+  </tr>
+</tbody></table>
+
+
+
+
+</section><section id="sbibliotheek"><div class="header-wrapper"><h3 id="x5-9-sbibliotheek"><bdi class="secno">5.9 </bdi>Sbibliotheek</h3><a class="self-link" href="#sbibliotheek" aria-label="Permalink for Section 5.9"></a></div>
+<p>Bij NLCS hoort een basisset van symbolen die worden aangeboden in symbolenbibliotheken. Hiermee wordt aangegeven bij welke hoofdgroep deze symbolen gebruikt mogen worden. </p>
+<p>De attributen van de symbolenbibliotheken en de relaties met andere concepten worden in de tabulaire distributievorm in onderstaande volgorde weergegeven.</p>
+<table>
+  <tbody><tr>
+    <th>Kolomnummer</th>
+    <th>Naam</th>
+    <th>Definitie</th>
+    <th>Voorbeeld</th>
+  </tr>
+  <tr>
+    <td>A</td>
+    <td>sbibliotheekURI</td>
+    <td>De URI van de symbolenbibliotheek</td>
+    <td>http://www.example.com/nlcs/def/1e02896a-657e-4b98-8558-746485c91f82</td>
+  </tr>
+  <tr>
+    <td>B</td>
+    <td>id</td>
+    <td>Het unieke identificatienummer uit de oude sql-database</td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>C</td>
+    <td>sbibliotheek</td>
+    <td>De afkorting van de symbolenbibliotheek</td>
+    <td>SAL</td>
+  </tr>
+  <tr>
+    <td>D</td>
+    <td>omschrijving</td>
+    <td>De naam van de symbolenbibliotheek</td>
+    <td>Algemeen</td>
+  </tr>
+</tbody></table>
+
+
+
+</section><section id="status"><div class="header-wrapper"><h3 id="x5-10-status"><bdi class="secno">5.10 </bdi>Status</h3><a class="self-link" href="#status" aria-label="Permalink for Section 5.10"></a></div>
+<p>Bij NLCS hoort een basisset van statussen die tijdens het ontwerpen volgens in de standaard vastgelegde principes worden toegevoegd aan de laagnaam.</p>
+<p>De attributen van de status en de relaties met andere concepten worden in de tabulaire distributievorm in onderstaande volgorde weergegeven.</p>
+<table>
+  <tbody><tr>
+    <th>Kolomnummer</th>
+    <th>Naam</th>
+    <th>Definitie</th>
+    <th>Voorbeeld</th>
+  </tr>
+  <tr>
+    <td>A</td>
+    <td>statusURI</td>
+    <td>De URI van de status</td>
+    <td>http://www.example.com/nlcs/def/1530e0da-0d59-4846-87fe-6e0462d7e914</td>
+  </tr>
+  <tr>
+    <td>B</td>
+    <td>id</td>
+    <td>Het unieke identificatienummer uit de oude sql-database</td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>C</td>
+    <td>status</td>
+    <td>De afkorting van de status </td>
+    <td>N</td>
+  </tr>
+  <tr>
+    <td>D</td>
+    <td>omschrijving</td>
+    <td>De naam van de status</td>
+    <td>nieuw werk</td>
+  </tr>
+  <tr>
+    <td>E</td>
+    <td>weergave_als</td>
+    <td>Hoe de status wordt weergegeven of benoemd in documentatie of op tekeningen, gelijk aan de hier benoemde status</td>
+    <td>N</td>
+  </tr>
+</tbody></table>
+
+
+</section><section id="symbool"><div class="header-wrapper"><h3 id="x5-11-symbool"><bdi class="secno">5.11 </bdi>Symbool</h3><a class="self-link" href="#symbool" aria-label="Permalink for Section 5.11"></a></div>
+<p>De attributen van de symbolen en de relaties met andere concepten worden in de tabulaire distributievorm in onderstaande volgorde weergegeven.</p>
+<table>
+  <tbody><tr>
+    <th>Kolomnummer</th>
+    <th>Naam</th>
+    <th>Definitie</th>
+    <th>Voorbeeld</th>
+  </tr>
+  <tr>
+    <td>A</td>
+    <td>symboolURI</td>
+    <td>De URI van het symbool als concept</td>
+    <td>http://www.example.com/nlcs/def/a4b7a2b0-2cd5-4d84-b93c-ecf62b110aa3</td>
+  </tr>
+  <tr>
+    <td>B</td>
+    <td>id</td>
+    <td>Het unieke identificatienummer uit de oude sql-database</td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>C</td>
+    <td>sbibliotheek</td>
+    <td>De afkorting van de symbolenbibliotheek waar het symbool in thuishoort</td>
+    <td>SAL</td>
+  </tr>
+  <tr>
+    <td>D</td>
+    <td>sbibliotheekURI</td>
+    <td>De URI van de symbolenbibliotheek waar het symbool in thuishoort</td>
+    <td>http://www.example.com/nlcs/def/1e02896a-657e-4b98-8558-746485c91f82</td>
+  </tr>
+  <tr>
+    <td>E</td>
+    <td>fase</td>
+    <td>De status waarvoor het symbool gebruikt wordt</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>F</td>
+    <td>symbool</td>
+    <td>De naam van het bestand waarin het symbool getekend is</td>
+    <td>SAL-TEKENBLAD_A0-SO</td>
+  </tr>
+  <tr>
+    <td>G</td>
+    <td>optie</td>
+    <td>De opties van het symbool zoals beschreven in [Eisen aan tekeningen en modellen](https://nl-digigo.github.io/NLCS/requirementscadmodels/#symbolen)</td>
+    <td>SO</td>
+  </tr>
+</tbody></table></section></section>
+  <section class="informative" id="distibutie"><div class="header-wrapper"><h2 id="x6-distibutie"><bdi class="secno">6. </bdi>Distibutie</h2><a class="self-link" href="#distibutie" aria-label="Permalink for Section 6."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<section id="sparql-endpoint"><div class="header-wrapper"><h3 id="x6-1-sparql-endpoint"><bdi class="secno">6.1 </bdi>SPARQL-endpoint</h3><a class="self-link" href="#sparql-endpoint" aria-label="Permalink for Section 6.1"></a></div>
+<p>NLCS wordt gepubliceerd op een SPARQL-endpoint. Hierop is een acceptatie-omgeving beschikbaar en een live omgeving waar de actuele versie van NLCS kan worden opgevraagd.</p>
+<p>Zie hierover ook de documentatie bij W3C via <a href="https://www.w3.org/TR/sparql11-overview/">dit overzicht</a></p>
+<p>Op <a href="https://docs.laces.tech/ldp/12.0.0/">deze externe pagina</a> kun je lezen over het specifieke sparql-endpoint van DigiGO.</p>
+</section><section id="turtle"><div class="header-wrapper"><h3 id="x6-2-turtle"><bdi class="secno">6.2 </bdi>Turtle</h3><a class="self-link" href="#turtle" aria-label="Permalink for Section 6.2"></a></div>
+<p>Op <a href="https://hub.laces.tech/digitalbuildingdata/nlcs">https://hub.laces.tech/digitalbuildingdata/nlcs</a> kunnen de NLCS publicaties in linked data met een gratis account bekeken worden. Elke gepubliceerde versie kan worden gedownload als turtle.  </p>
+</section><section id="tabellen"><div class="header-wrapper"><h3 id="x6-3-tabellen"><bdi class="secno">6.3 </bdi>Tabellen</h3><a class="self-link" href="#tabellen" aria-label="Permalink for Section 6.3"></a></div>
+<p>De tabellen die in hoofdstuk 5 beschreven zijn worden als csv en als excel meegeleverd bij de publicatie van concepten en definitieve versies van de standaard..</p>
+</section></section>
+  <section id="conformance"><div class="header-wrapper"><h2 id="x7-conformiteit"><bdi class="secno">7. </bdi>Conformiteit</h2><a class="self-link" href="#conformance" aria-label="Permalink for Section 7."></a></div><p>Naast onderdelen die als niet normatief gemarkeerd zijn,
+      zijn ook alle diagrammen, voorbeelden, en noten in dit document niet
+      normatief. Verder is alles in dit document normatief.</p></section>
+  <section id="index" class="appendix"><div class="header-wrapper"><h2 id="a-index"><bdi class="secno">A. </bdi>Index</h2><a class="self-link" href="#index" aria-label="Permalink for Appendix A."></a></div><section id="index-defined-here"><div class="header-wrapper"><h3 id="a-1-termen-gedefinieerd-door-deze-specificatie"><bdi class="secno">A.1 </bdi>Termen gedefinieerd door deze specificatie</h3><a class="self-link" href="#index-defined-here" aria-label="Permalink for Appendix A.1"></a></div>
+    
+    <ul class="index">
+    <li>
+      <a class="index-term" href="#dfn-harmonicamodel">Harmonicamodel</a> 
+    <span class="print-only">§4.1.1</span></li><li>
+      <a class="index-term" href="#dfn-taxonomie">taxonomie</a> 
+    <span class="print-only">§2.1.2</span></li><li>
+      <a class="index-term" href="#dfn-thesaurus">thesaurus</a> 
+    <span class="print-only">§2.1.1</span></li>
+  </ul>
+  </section><section id="index-defined-elsewhere"><div class="header-wrapper"><h3 id="a-2-termen-gedefinieerd-door-referentie"><bdi class="secno">A.2 </bdi>Termen gedefinieerd door referentie</h3><a class="self-link" href="#index-defined-elsewhere" aria-label="Permalink for Appendix A.2"></a></div>
+    
+    <ul class="index">
+    
+  </ul>
+  </section></section>
+  <section class="appendix respec-offending-element" id="issue-summary" title="Alle secties moeten beginnen met een `h2-6` element."></section>
+
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+
+<section id="references" class="appendix"><div class="header-wrapper"><h2 id="b-referenties"><bdi class="secno">B. </bdi>Referenties</h2><a class="self-link" href="#references" aria-label="Permalink for Appendix B."></a></div><section id="informatieve-referenties"><div class="header-wrapper"><h3 id="b-1-informatieve-referenties"><bdi class="secno">B.1 </bdi>Informatieve referenties</h3><a class="self-link" href="#informatieve-referenties" aria-label="Permalink for Appendix B.1"></a></div>
+    
+    <dl class="bibliography"><dt id="bib-nen_2660_2_2022">[NEN_2660_2_2022]</dt><dd>
+      <a href="https://www.nen.nl/en/nen-2660-2-2022-nl-291667"><cite>NEN 2660-2 Regels voor informatiemodellering van de gebouwde omgeving - Deel 2: Praktische configuratie, extensie en implementatie van NEN 2660-1</cite></a>.  NEN. Actueel. URL: <a href="https://www.nen.nl/en/nen-2660-2-2022-nl-291667">https://www.nen.nl/en/nen-2660-2-2022-nl-291667</a>
+    </dd><dt id="bib-owl2-syntax">[owl2-syntax]</dt><dd>
+      <a href="https://www.w3.org/TR/owl2-syntax/"><cite>OWL 2 Web Ontology Language Structural Specification and Functional-Style Syntax (Second Edition)</cite></a>. Boris Motik; Peter Patel-Schneider; Bijan Parsia.  W3C. 11 December 2012. W3C Recommendation. URL: <a href="https://www.w3.org/TR/owl2-syntax/">https://www.w3.org/TR/owl2-syntax/</a>
+    </dd><dt id="bib-rdf-schema">[rdf-schema]</dt><dd>
+      <a href="https://www.w3.org/TR/rdf-schema/"><cite>RDF Schema 1.1</cite></a>. Dan Brickley; Ramanathan Guha.  W3C. 25 February 2014. W3C Recommendation. URL: <a href="https://www.w3.org/TR/rdf-schema/">https://www.w3.org/TR/rdf-schema/</a>
+    </dd><dt id="bib-shacl">[SHACL]</dt><dd>
+      <a href="https://www.w3.org/TR/shacl/"><cite>Shapes Constraint Language (SHACL)</cite></a>. Holger Knublauch; Dimitris Kontokostas.  W3C. 20 July 2017. W3C Recommendation. URL: <a href="https://www.w3.org/TR/shacl/">https://www.w3.org/TR/shacl/</a>
+    </dd><dt id="bib-skos-reference">[skos-reference]</dt><dd>
+      <a href="https://www.w3.org/TR/skos-reference/"><cite>SKOS Simple Knowledge Organization System Reference</cite></a>. Alistair Miles; Sean Bechhofer.  W3C. 18 August 2009. W3C Recommendation. URL: <a href="https://www.w3.org/TR/skos-reference/">https://www.w3.org/TR/skos-reference/</a>
+    </dd></dl>
+  </section></section><p role="navigation" id="back-to-top">
+    <a href="#title"><abbr title="Back to Top">↑</abbr></a>
+  </p><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-thesaurus" aria-label="Links in this document to definition: thesaurus">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-thesaurus" aria-label="Permalink for definition: thesaurus. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+      <li>Not referenced in this document.</li>
+    </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-taxonomie" aria-label="Links in this document to definition: taxonomie">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-taxonomie" aria-label="Permalink for definition: taxonomie. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+    <a href="#ref-for-dfn-taxonomie-1" title="§ 4.1 InformatieObject">§ 4.1 InformatieObject</a> 
+  </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-harmonicamodel" aria-label="Links in this document to definition: Harmonicamodel">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-harmonicamodel" aria-label="Permalink for definition: Harmonicamodel. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+      <li>Not referenced in this document.</li>
+    </ul>
+    </div><script id="respec-dfn-panel">(() => {
+// @ts-check
+if (document.respec) {
+  document.respec.ready.then(setupPanel);
+} else {
+  setupPanel();
+}
+
+function setupPanel() {
+  const listener = panelListener();
+  document.body.addEventListener("keydown", listener);
+  document.body.addEventListener("click", listener);
+}
+
+function panelListener() {
+  /** @type {HTMLElement} */
+  let panel = null;
+  return event => {
+    const { target, type } = event;
+
+    if (!(target instanceof HTMLElement)) return;
+
+    // For keys, we only care about Enter key to activate the panel
+    // otherwise it's activated via a click.
+    if (type === "keydown" && event.key !== "Enter") return;
+
+    const action = deriveAction(event);
+
+    switch (action) {
+      case "show": {
+        hidePanel(panel);
+        /** @type {HTMLElement} */
+        const dfn = target.closest("dfn, .index-term");
+        panel = document.getElementById(`dfn-panel-for-${dfn.id}`);
+        const coords = deriveCoordinates(event);
+        displayPanel(dfn, panel, coords);
+        break;
+      }
+      case "dock": {
+        panel.style.left = null;
+        panel.style.top = null;
+        panel.classList.add("docked");
+        break;
+      }
+      case "hide": {
+        hidePanel(panel);
+        panel = null;
+        break;
+      }
+    }
+  };
+}
+
+/**
+ * @param {MouseEvent|KeyboardEvent} event
+ */
+function deriveCoordinates(event) {
+  const target = /** @type HTMLElement */ (event.target);
+
+  // We prevent synthetic AT clicks from putting
+  // the dialog in a weird place. The AT events sometimes
+  // lack coordinates, so they have clientX/Y = 0
+  const rect = target.getBoundingClientRect();
+  if (
+    event instanceof MouseEvent &&
+    event.clientX >= rect.left &&
+    event.clientY >= rect.top
+  ) {
+    // The event probably happened inside the bounding rect...
+    return { x: event.clientX, y: event.clientY };
+  }
+
+  // Offset to the middle of the element
+  const x = rect.x + rect.width / 2;
+  // Placed at the bottom of the element
+  const y = rect.y + rect.height;
+  return { x, y };
+}
+
+/**
+ * @param {Event} event
+ */
+function deriveAction(event) {
+  const target = /** @type {HTMLElement} */ (event.target);
+  const hitALink = !!target.closest("a");
+  if (target.closest("dfn:not([data-cite]), .index-term")) {
+    return hitALink ? "none" : "show";
+  }
+  if (target.closest(".dfn-panel")) {
+    if (hitALink) {
+      return target.classList.contains("self-link") ? "hide" : "dock";
+    }
+    const panel = target.closest(".dfn-panel");
+    return panel.classList.contains("docked") ? "hide" : "none";
+  }
+  if (document.querySelector(".dfn-panel:not([hidden])")) {
+    return "hide";
+  }
+  return "none";
+}
+
+/**
+ * @param {HTMLElement} dfn
+ * @param {HTMLElement} panel
+ * @param {{ x: number, y: number }} clickPosition
+ */
+function displayPanel(dfn, panel, { x, y }) {
+  panel.hidden = false;
+  // distance (px) between edge of panel and the pointing triangle (caret)
+  const MARGIN = 20;
+
+  const dfnRects = dfn.getClientRects();
+  // Find the `top` offset when the `dfn` can be spread across multiple lines
+  let closestTop = 0;
+  let minDiff = Infinity;
+  for (const rect of dfnRects) {
+    const { top, bottom } = rect;
+    const diffFromClickY = Math.abs((top + bottom) / 2 - y);
+    if (diffFromClickY < minDiff) {
+      minDiff = diffFromClickY;
+      closestTop = top;
+    }
+  }
+
+  const top = window.scrollY + closestTop + dfnRects[0].height;
+  const left = x - MARGIN;
+  panel.style.left = `${left}px`;
+  panel.style.top = `${top}px`;
+
+  // Find if the panel is flowing out of the window
+  const panelRect = panel.getBoundingClientRect();
+  const SCREEN_WIDTH = Math.min(window.innerWidth, window.screen.width);
+  if (panelRect.right > SCREEN_WIDTH) {
+    const newLeft = Math.max(MARGIN, x + MARGIN - panelRect.width);
+    const newCaretOffset = left - newLeft;
+    panel.style.left = `${newLeft}px`;
+    /** @type {HTMLElement} */
+    const caret = panel.querySelector(".caret");
+    caret.style.left = `${newCaretOffset}px`;
+  }
+
+  // As it's a dialog, we trap focus.
+  // TODO: when <dialog> becomes a implemented, we should really
+  // use that.
+  trapFocus(panel, dfn);
+}
+
+/**
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function trapFocus(panel, dfn) {
+  /** @type NodeListOf<HTMLAnchorElement> elements */
+  const anchors = panel.querySelectorAll("a[href]");
+  // No need to trap focus
+  if (!anchors.length) return;
+
+  // Move focus to first anchor element
+  const first = anchors.item(0);
+  first.focus();
+
+  const trapListener = createTrapListener(anchors, panel, dfn);
+  panel.addEventListener("keydown", trapListener);
+
+  // Hiding the panel releases the trap
+  const mo = new MutationObserver(records => {
+    const [record] = records;
+    const target = /** @type HTMLElement */ (record.target);
+    if (target.hidden) {
+      panel.removeEventListener("keydown", trapListener);
+      mo.disconnect();
+    }
+  });
+  mo.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+}
+
+/**
+ *
+ * @param {NodeListOf<HTMLAnchorElement>} anchors
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function createTrapListener(anchors, panel, dfn) {
+  const lastIndex = anchors.length - 1;
+  let currentIndex = 0;
+  return event => {
+    switch (event.key) {
+      // Hitting "Tab" traps us in a nice loop around elements.
+      case "Tab": {
+        event.preventDefault();
+        currentIndex += event.shiftKey ? -1 : +1;
+        if (currentIndex < 0) {
+          currentIndex = lastIndex;
+        } else if (currentIndex > lastIndex) {
+          currentIndex = 0;
+        }
+        anchors.item(currentIndex).focus();
+        break;
+      }
+
+      // Hitting "Enter" on an anchor releases the trap.
+      case "Enter":
+        hidePanel(panel);
+        break;
+
+      // Hitting "Escape" returns focus to dfn.
+      case "Escape":
+        hidePanel(panel);
+        dfn.focus();
+        return;
+    }
+  };
+}
+
+/** @param {HTMLElement} panel */
+function hidePanel(panel) {
+  if (!panel) return;
+  panel.hidden = true;
+  panel.classList.remove("docked");
+}
+})()</script><script src="https://docs.crow.nl/respec-design/fixup.js"></script></body></html>

@@ -4,12 +4,17 @@ Versie 5.1 is in november 2024 gepubliceerd voor een openbare consultatie. Na ve
 
 Versie 5.2 wordt binnenkort vrijgegeven als acceptatie-versie, waarbij een periode van drie maanden in acht wordt genomen voor implementatie in software. Na drie maanden zal 5.2 worden vrijgegeven als actuele versie van de standaard.
 
-Zie het [publicatieoverzicht](https://nl-digigo.github.io/NLCS/changelog/publicatieoverzicht-nlcs-5-2.html) voor een overview van de publicatie, releasenotes en de wijzigigen ten opzichte van 5.0.
+Voor wijzigingen en release notes zie:
 
+* [NLCS publicatie-overzicht 5.2](https://nl-digigo.github.io/NLCS/changelog/publicatieoverzicht-nlcs-5-2.html) · `changelog/publicatieoverzicht-nlcs-5-2.html` 
+* [NLCS Release Notes](https://nl-digigo.github.io/NLCS/changelog/releasenotes/releasenotes-5-2.html) · `changelog/releasenotes/releasenotes-5-2.html`
+
+> Op dit moment zijn de symbolen, lijntypes en arceringen alleen nog maar beschikbaar voor AutoCAD; de conversie naar Microstation wordt binnen twee weken toegevoegd.
 
 Iedereen die de afgelopen jaren heeft meegewerkt aan de totstandkoming van deze versie wordt van harte bedankt.
 
 ## Voor ontwerpers en tekenaars
+* [Functionele specificatie NLCS 5.2](https://nl-digigo.github.io/NLCS/functionalspecification/5-2/index.html) — vastgesteld (DEF) · `functionalspecification/5-2/index.html`
 * De [Formele Beschrijving 5.0](https://github.com/nl-digigo/NLCS/tree/acceptance/docs/Formele_beschrijving_NLCS_versie_5_0_V1_0.pdf) blijft gelden voor releae 5.2.
 * [Voorbeeldtekeningen](https://github.com/nl-digigo/NLCS/tree/main/docs/voorbeeldtekeningen)
 
@@ -19,19 +24,17 @@ Voor gebruikers die zelf hun CAD applicatie inrichten, is de publicatie van NLCS
 
 
 ## Voor softwareleveranciers en ontwikkelaars
-* De [Eisen aan de software-implementatie van NLCS 5.2](https://nl-digigo.github.io/NLCS/requirementssoftware/5-2) zijn gelijk aan de eisen voor 5.0
-* [Toelichting informatiemodel 5.1](https://nl-digigo.github.io/NLCS/code_documentation/5-1): De toelichting op de uitgangspunten en modelleringswijze van het  informatiemodel in linked data
+* Linked data publicatie: https://hub.laces.tech/digitalbuildingdata/nlcs/acceptance/nlcs-acceptatie/versions/5-2/sparql
+* [Documentatie Informatiemodel NLCS Tekenstandaard 5.2](https://nl-digigo.github.io/NLCS/code_documentation/5-2/index.html) — vastgesteld (DEF) · `code_documentation/5-2/index.html`
+* [Uitwisselafspraken bij NLCS 5.2](https://nl-digigo.github.io/NLCS/representations/5-2/index.html) — vastgesteld (DEF) · `representations/5-2/index.html`
+* [Eisen aan software-implementatie versie 5.2](https://nl-digigo.github.io/NLCS/requirementssoftware/5-2/index.html) — vastgesteld (DEF) · `requirementssoftware/5-2/index.html`
+
+
 * [Toelichting gebruik sparql-endpoint en query's](https://nl-digigo.github.io/NLCS/howtoquery/): Een gebruikershandleiding voor gebruik van de linked data publicatie, met toelichting op de code van het informatiemodel, query's en beschikbare datasets.
 
 
-## Relaties tot andere standaarden
-* [Relaties tot andere standaarden 5.1](https://nl-digigo.github.io/NLCS/ontologyalignments/5-1): documentatie van de ontology alignments (mappings waar een computer mee kan redeneren) of voorbereidingen daartoe met andere standaarden, waaronder IMGeo (voor BGT kaartinformatie) en het GWSW (Gemeentelijk woordenboek stedelijk water)
+## Relaties tot andere datasets
 * [Uitwisselafspraken 5.1](https://nl-digigo.github.io/NLCS/representations/5-1): Documentatie van hoe binnen NLCS wordt gewerkt met Uitwisseling van 3D objectinformatie; Hoe de uitwisseling tussen NLCS tekeningen en GIS kaarten op basis van IMGeo is geregeld; De openstaande onderzoeksvragen beschreven rondom NLCS en uitwisseling van tekeningen en modellen.
-
-
-### Database NLCS
-Deze link verwijst naar de linked data hub, voor developers wordt in [Toelichting gebruik sparql-endpoint en query's](https://nl-digigo.github.io/NLCS/howtoquery/) uitgelegd hoe het sparql-endpoint rechtstreeks benaderd kan worden. 
-http://hub.laces.tech/digitalbuildingdata/nlcs/acceptance/nlcs-acceptatie
 
 
 ### Symbolen, lijntypes, arceringen, font
