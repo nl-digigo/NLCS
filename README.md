@@ -1,4 +1,4 @@
-# NLCS 5.2: Accpetatieversie voor implementatie door softwareleveranciers. 
+# NLCS 5.2: Acceptatieversie voor implementatie door softwareleveranciers. 
 
 Versie 5.1 is in november 2024 gepubliceerd voor een openbare consultatie. Na verwerken van feedback uit deze publicatie, is gebleken dat de hoeveelheid wijzigingen die werd voorgesteld een te grote impact heeft op bestaande software en individuele aanvullingen op de standaard. Daarom is 5.1 teruggetrokken, en zijn alleen de wijzigingen met lage impact op gebruikers meegenomen in een versie 5.2.
 
