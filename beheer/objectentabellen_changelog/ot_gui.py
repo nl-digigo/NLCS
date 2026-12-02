@@ -2177,11 +2177,18 @@ class IndexTab(ttk.Frame):
 # publicatie en horen niet bij de eigen ID-reeks -> buiten de ID-analyse laten.
 _LIJN_ID_EXCLUDE = {"match_col": "omschrijving",
                     "values": {"CONTINUOUS", "V-CONTINUOUS-SO"}}
+# Laatste twee velden: scope_col + scope_strip — waaruit de hoofdgroep per rij
+# wordt afgeleid als de bestandsnaam er geen bevat (één gecombineerd bestand,
+# bijv. symbolen-5-2.csv). Symbolen: 'sbibliotheek' (SGR -> strip S -> GR);
+# arceringen: 'abibliotheek' (AGR -> strip A -> GR); lijntypes/objecten hebben de
+# kolom 'hoofdgroep' met de code al letterlijk (geen strip). Zo rollen ook
+# dubbele-ID-fouten uit een combinatiebestand op naar de juiste hoofdgroep (en
+# naar het publicatie-overzicht).
 _ID_PROFILES = [
-    ("obj",  "Objecten",   "obj_new",  "obj_old",  "id_nummer", "objectURI",   "objecten",  None,            "omschrijving"),
-    ("sym",  "Symbolen",   "sym_new",  "sym_old",  "id",        "symboolURI",  "symbolen",  None,            "symbool"),
-    ("arc",  "Arceringen", "arc_new",  "arc_old",  "id",        "arceringURI", "arceringen", None,            "arcering"),
-    ("lijn", "Lijntypes",  "lijn_new", "lijn_old", "id",        "lijntypeURI", "lijntypes", _LIJN_ID_EXCLUDE, "omschrijving"),
+    ("obj",  "Objecten",   "obj_new",  "obj_old",  "id_nummer", "objectURI",   "objecten",  None,            "omschrijving", "hoofdgroep",   False),
+    ("sym",  "Symbolen",   "sym_new",  "sym_old",  "id",        "symboolURI",  "symbolen",  None,            "symbool",      "sbibliotheek", True),
+    ("arc",  "Arceringen", "arc_new",  "arc_old",  "id",        "arceringURI", "arceringen", None,            "arcering",     "abibliotheek", True),
+    ("lijn", "Lijntypes",  "lijn_new", "lijn_old", "id",        "lijntypeURI", "lijntypes", _LIJN_ID_EXCLUDE, "omschrijving", "hoofdgroep",   False),
 ]
 
 # Naam ↔ URI-controle: dubbele namen (binnen een hoofdgroep) die aan >1 URI hangen,
@@ -2282,7 +2289,7 @@ class IdTab(ttk.Frame):
         sections = []
         any_source = False
         for (key, label, new_key, old_key, id_col, uri_col, woord, exclude,
-             name_col) in _ID_PROFILES:
+             name_col, scope_col, scope_strip) in _ID_PROFILES:
             new_src = self.app.table_src(new_key)
             old_src = self.app.table_src(old_key)
             if not self._valid(new_src) and not self._valid(old_src):
@@ -2292,7 +2299,9 @@ class IdTab(ttk.Frame):
                 continue
             any_source = True
             res = ot_compare.analyze_ids(new_src, old_src, id_col, uri_col,
-                                         exclude=exclude, name_col=name_col)
+                                         exclude=exclude, name_col=name_col,
+                                         scope_col=scope_col,
+                                         scope_strip=scope_strip)
             self.next_vars[key].set(str(res["next_free"]))
             sections.append({"key": key, "label": label, "id_col": id_col,
                              "woord": woord, "skipped": False, "res": res})

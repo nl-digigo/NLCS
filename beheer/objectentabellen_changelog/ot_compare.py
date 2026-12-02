@@ -871,7 +871,8 @@ def compare_mapping(new_path: str, old_path: str) -> dict:
 def _collect_id_records(source_path: str, source: str,
                         id_col: str = "id_nummer",
                         uri_col: str = KEY, exclude: dict = None,
-                        name_col: str = "") -> list[dict]:
+                        name_col: str = "", scope_col: str = "",
+                        scope_strip: bool = False) -> list[dict]:
     """Lees per rij het ID en de URI uit `source_path`.
 
     `source_path` mag een MAP zijn (dan worden alle *.csv erin gelezen, bijv. de
@@ -888,10 +889,22 @@ def _collect_id_records(source_path: str, source: str,
                  'symbool', 'arcering'); komt als "name" in elk record (leeg als
                  de kolom ontbreekt). Handig omdat de URI slecht leesbaar is.
 
+    `scope_col` : optionele kolom waaruit de hoofdgroep-code wordt afgeleid als
+                 die NIET uit de bestandsnaam te halen is (bij één gecombineerd
+                 bestand, bijv. symbolen-5-2.csv). Bij symbolen is dat
+                 'sbibliotheek' (SGR) en bij arceringen 'abibliotheek' (AGR):
+                 `scope_strip=True` haalt de leidende type-letter eraf (SGR->GR,
+                 AGR->GR). Bij lijntypes/objecten bevat de kolom 'hoofdgroep' de
+                 code al letterlijk -> `scope_strip=False`.
+
     Geeft een lijst dicts terug:
       {"uri": <URI>, "id": <ID, ruwe string>, "name": <mensleesbare naam>,
-       "file": <bestandsnaam>, "row": <rijnummer in het bestand, 1-based
-                incl. kop>, "source": <source-label>}
+       "hoofdgroep": <code of "">, "file": <bestandsnaam>,
+       "row": <rijnummer in het bestand, 1-based incl. kop>,
+       "source": <source-label>}
+    De hoofdgroep komt uit de bestandsnaam (per-hoofdgroep-bestanden) of, als die
+    leeg is, uit `scope_col` — zo rollen ook findings uit één gecombineerd bestand
+    op naar de juiste hoofdgroep in het controle-overzicht.
     Rijen zonder ID hebben "id": "" (nieuwe objecten die nog een nummer nodig
     hebben). Bestaat de bron niet, dan een lege lijst."""
     out: list[dict] = []
@@ -913,15 +926,24 @@ def _collect_id_records(source_path: str, source: str,
         ui = headers.index(uri_col) if uri_col in headers else -1
         xi = headers.index(ex_col) if ex_col and ex_col in headers else -1
         mi = headers.index(name_col) if name_col and name_col in headers else -1
+        si = headers.index(scope_col) if scope_col and scope_col in headers else -1
         name = os.path.basename(path)
+        # Hoofdgroep uit de bestandsnaam (per-hoofdgroep-bestanden); leeg bij een
+        # gecombineerd bestand -> dan per rij uit scope_col afleiden.
+        file_code = hoofdgroep_code(path)
         for n, r in enumerate(rows, start=2):   # +1 kop, +1 want 1-based
             if 0 <= xi < len(r) and r[xi].strip().upper() in ex_vals:
                 continue
             idv = r[ci].strip() if ci < len(r) else ""
             uri = r[ui].strip() if 0 <= ui < len(r) else ""
             nm = r[mi].strip() if 0 <= mi < len(r) else ""
-            out.append({"uri": uri, "id": idv, "name": nm, "file": name,
-                        "row": n, "source": source})
+            hg = file_code
+            if not hg and 0 <= si < len(r):
+                sval = r[si].strip().upper()
+                if sval:
+                    hg = sval[1:] if (scope_strip and len(sval) > 1) else sval
+            out.append({"uri": uri, "id": idv, "name": nm, "hoofdgroep": hg,
+                        "file": name, "row": n, "source": source})
     return out
 
 
@@ -932,7 +954,8 @@ def _is_int_id(value: str) -> bool:
 
 def analyze_ids(new_src: str, old_src: str,
                 id_col: str = "id_nummer", uri_col: str = KEY,
-                exclude: dict = None, name_col: str = "") -> dict:
+                exclude: dict = None, name_col: str = "",
+                scope_col: str = "", scope_strip: bool = False) -> dict:
     """Analyseer de ID's (kolom `id_col`) uit de nieuwe en de vorige publicatie.
 
     `new_src`/`old_src` mogen een MAP (CSV's per hoofdgroep) of één CSV-BESTAND
@@ -957,8 +980,10 @@ def analyze_ids(new_src: str, old_src: str,
       blanks_new / blanks_old : records zonder ID (nieuwe objecten zonder nummer)
       noninteger        : records met een niet-geheel ID (uitgesloten van 'highest')
     """
-    new_recs = _collect_id_records(new_src, "nieuw", id_col, uri_col, exclude, name_col)
-    old_recs = _collect_id_records(old_src, "vorig", id_col, uri_col, exclude, name_col)
+    new_recs = _collect_id_records(new_src, "nieuw", id_col, uri_col, exclude,
+                                   name_col, scope_col, scope_strip)
+    old_recs = _collect_id_records(old_src, "vorig", id_col, uri_col, exclude,
+                                   name_col, scope_col, scope_strip)
     all_recs = new_recs + old_recs
 
     # Hoogste gehele ID -> eerstvolgende vrije nummer.
