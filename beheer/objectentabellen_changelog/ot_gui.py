@@ -3811,6 +3811,8 @@ class ControlesTab(ttk.Frame):
         return {
             "tree": app.objecttree_tab._run(),
             "fasevis": app.fasevis_tab._run(),
+            "lwfill": ot_compare.check_lineweight_filled(
+                app.table_src("obj_new")),
             "elemlink": app.elemlink_tab._run(),
             "elemfill": ot_compare.check_element_filled(
                 app.table_src("obj_new")),

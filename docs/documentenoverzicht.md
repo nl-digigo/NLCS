@@ -1,6 +1,6 @@
 # Documentenoverzicht NLCS
 
-_Gegenereerd op 2026-12-01 · 18 documenten uit `docs`, gegroepeerd per versie._
+_Gegenereerd op 2026-12-03 · 18 documenten uit `docs`, gegroepeerd per versie._
 
 ## Versie 6.0 (3 documenten)
 

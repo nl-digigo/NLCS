@@ -3014,6 +3014,30 @@ def _c_fasevis(result) -> str:
     return "\n".join(c)
 
 
+def _c_lineweight(result) -> str:
+    if not result:
+        return _skip_card("Lijndikte gevuld")
+    missing = result.get("missing", [])
+    total, ok = result.get("total", 0), result.get("ok", 0)
+    kpi = _kpi_boxes(
+        (total, "objecten", ""),
+        (ok, "lijndikte compleet", "free" if ok == total else ""),
+        (len(missing), "lijndikte ontbreekt", "bad" if missing else "free"))
+    c = [f'<div class="card"><h2>Lijndikte gevuld</h2>{kpi}']
+    if not missing:
+        c.append('<p class="ok">✓ Elk object heeft voor elke aanwezige fase een '
+                 'lijndikte (lw).</p>')
+    else:
+        c.append(f'<p class="warn">⚠ {len(missing)} object(en) met een aanwezige '
+                 'fase (kleur/lijntype) zonder lijndikte:</p>')
+        c.append(_hg_table(
+            '<th>object</th><th>fase(n) zonder lijndikte</th>', missing,
+            [lambda m: f'<td>{_esc(m.get("name",""))}</td>',
+             lambda m: f'<td>{_esc(", ".join(m.get("missing", [])))}</td>']))
+    c.append('</div>')
+    return "\n".join(c)
+
+
 def _c_element_link(result) -> str:
     if not result:
         return _skip_card("Element-koppeling")
@@ -3618,6 +3642,12 @@ _D_FASEVIS = (
     "Controleer of elk object voor alle NLCS-statussen (Bestaand, Nieuw, "
     "Vervallen, Tijdelijk) een visualisatie heeft; AL en ZZ hebben alleen een "
     "visualisatie voor de bestaande situatie.")
+_D_LWFILL = (
+    "Lijndikte gevuld: voor elke fase (Bestaand, Nieuw, Vervallen, Tijdelijk) die "
+    "een visualisatie heeft, moet de lijndikte <code>lw_&lt;fase&gt;</code> zijn "
+    "ingevuld. Gemeld wordt een fase die wél een kleur of lijntype draagt maar "
+    "géén lijndikte (bv. een object met <code>lt_t</code> maar zonder "
+    "<code>lw_t</code>).")
 _D_ID = ("Controleer (in de outputtabellen) of alles een ID heeft &amp; geen "
          "dubbele ID.")
 _D_DUP = ("<code>identiekenamen</code> — controleer of er dubbele namen "
@@ -3893,6 +3923,7 @@ def build_all_checks_html(data: dict, version_new: str = "") -> str:
            'managementhandleiding.</p>',
            _desc(_c_object_tree(data.get("tree")), _D_OBJECTENBOOM),
            _desc(_c_fasevis(data.get("fasevis")), _D_FASEVIS),
+           _desc(_c_lineweight(data.get("lwfill")), _D_LWFILL),
            _desc(_c_id(idd.get("obj")), _D_ID),
            _desc(_c_duplicate(dup.get("objecten")), _D_DUP),
            _desc(_c_name_uri(nu.get("obj")), _D_NAMEURI),

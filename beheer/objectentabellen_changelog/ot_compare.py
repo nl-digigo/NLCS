@@ -2234,6 +2234,93 @@ def check_fase_visualisatie(src: str, name_col: str = "omschrijving",
             "missing": missing, "unexpected": unexpected}
 
 
+def check_lineweight_filled(src: str, name_col: str = "omschrijving",
+                            hoofdgroep_col: str = "hoofdgroep",
+                            exclude_names=FASE_VIS_UITZONDERINGEN) -> dict:
+    """Controleer of elk object voor elke AANWEZIGE fase een lijndikte (lw) heeft.
+
+    Een fase (B=bestaand, N=nieuw, V=vervallen, T=tijdelijk) is 'aanwezig' als
+    minstens één van de fase-velden (`FASE_VELDEN`: lijngewicht `lw`, kleuren
+    `kl*`, lijntype `lt`) gevuld is — dezelfde definitie als
+    check_fase_visualisatie. Voor elke aanwezige fase hoort de lijndikte-kolom
+    `lw_<fase>` gevuld te zijn. Gemeld worden objecten waar een fase wél een
+    visualisatie heeft (bijvoorbeeld een kleur of lijntype) maar de lijndikte
+    `lw_<fase>` leeg is.
+
+    Omdat alleen AANWEZIGE fasen worden geëist, blijven objecten die een fase
+    helemaal niet visualiseren buiten schot: een AL-object (alleen fase B, `lw_b`
+    gevuld) is in orde, terwijl bv. CONSTRUCTIEVE AFSCHEIDING_SCHUTTING (fase T
+    heeft wél `lt_t` maar géén `lw_t`) wordt gemeld. `src` mag een MAP met CSV's
+    of één CSV-bestand zijn.
+
+    Geeft een dict terug (zelfde vorm als check_fase_visualisatie, zodat
+    ot_html._c_lineweight hem kan renderen):
+      {
+        "total":   aantal gecontroleerde objecten,
+        "ok":      aantal objecten met alle aanwezige fasen van een lijndikte,
+        "missing": [ {name, hoofdgroep, file, missing:[fase-labels]} ],
+      }
+    """
+    empty = {"total": 0, "ok": 0, "missing": []}
+    if not src:
+        return empty
+    if os.path.isdir(src):
+        paths = sorted(glob.glob(os.path.join(src, "*.csv")))
+    elif os.path.isfile(src):
+        paths = [src]
+    else:
+        return empty
+
+    excl = {(n or "").strip().casefold() for n in exclude_names}
+    total = 0
+    ok = 0
+    missing: list[dict] = []
+    for path in paths:
+        headers, rows = read_table(path)
+        if name_col not in headers:
+            continue
+        ni = headers.index(name_col)
+        hi = headers.index(hoofdgroep_col) if hoofdgroep_col in headers else -1
+        fase_idx = {
+            fase: [headers.index(c) for c in cols if c in headers]
+            for fase, cols in FASE_VELDEN.items()
+        }
+        # De lijndikte-kolom per fase is het eerste veld in FASE_VELDEN (lw_*).
+        lw_idx = {
+            fase: (headers.index(cols[0]) if cols[0] in headers else -1)
+            for fase, cols in FASE_VELDEN.items()
+        }
+        code_fn = hoofdgroep_code(path)
+        fn = os.path.basename(path)
+        for r in rows:
+            name = (r[ni] if ni < len(r) else "").strip()
+            if not name:
+                continue
+            if name.casefold() in excl:
+                continue
+            total += 1
+            code = ((r[hi] if hi >= 0 and hi < len(r) else "").strip()
+                    or code_fn).upper()
+            miss = []
+            for fase in FASE_VOLGORDE:
+                present = any((r[i] if i < len(r) else "").strip()
+                              for i in fase_idx.get(fase, ()))
+                if not present:
+                    continue
+                li = lw_idx.get(fase, -1)
+                lw = (r[li] if 0 <= li < len(r) else "").strip()
+                if not lw:
+                    miss.append(FASE_LABELS[fase])
+            if miss:
+                missing.append({"name": name, "hoofdgroep": code, "file": fn,
+                                "missing": miss})
+            else:
+                ok += 1
+
+    missing.sort(key=lambda d: (d["hoofdgroep"], d["name"].casefold()))
+    return {"total": total, "ok": ok, "missing": missing}
+
+
 _HG_KOLOMMEN = ("hoofdgroep", "sbibliotheek", "abibliotheek")
 
 
