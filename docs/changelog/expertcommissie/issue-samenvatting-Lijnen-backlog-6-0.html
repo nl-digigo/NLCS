@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issue-samenvatting Lijnen — milestones 6.0 + Inhoudelijke backlog</title><style>
+:root{--yellow:#FFE103;--black:#000;--ink:#1D1D1B;--blue:#009DDB;--red:#FF404B;
+      --green:#3FA534;--orange:#EC641A;--grey:#DCDCDC;--grey2:#818181;}
+*{box-sizing:border-box;}
+body{font-family:Calibri,"Segoe UI",sans-serif;margin:0;background:#f4f5f6;color:var(--ink);}
+.site-header{background:var(--black);border-bottom:6px solid var(--yellow);
+    padding:16px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.site-header .mark{color:var(--yellow);font-weight:800;font-size:1.2rem;letter-spacing:.5px;}
+.site-header h1{color:#fff;font-size:1.25rem;font-weight:600;margin:0;}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 28px 48px;}
+.info{color:var(--grey2);margin:0 0 6px;font-size:.95rem;}
+.sel{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;}
+.chip{display:inline-block;background:#fff;border:1px solid var(--grey);border-radius:999px;
+    padding:3px 12px;font-size:.82rem;}
+.chip b{color:var(--ink);}
+.chip.label{border-color:var(--blue);background:#eaf7fd;}
+.ms-head{margin:26px 0 10px;font-size:1.05rem;border-left:5px solid var(--blue);
+    padding-left:10px;}
+.issue{background:#fff;border:1px solid var(--grey);border-radius:5px;
+    padding:14px 18px;margin:0 0 14px;}
+.issue h3{margin:0 0 4px;font-size:1rem;}
+.issue h3 a{color:var(--ink);text-decoration:none;}
+.issue h3 a:hover{text-decoration:underline;}
+.issue .meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font-size:.78rem;
+    color:var(--grey2);align-items:center;}
+.badge{display:inline-block;border-radius:3px;padding:1px 8px;font-size:.72rem;
+    font-weight:700;color:#fff;}
+.badge.open{background:var(--green);}
+.badge.closed{background:var(--grey2);}
+.num{font-family:Consolas,monospace;color:var(--blue);font-weight:700;}
+.issue .sum{margin:0 0 6px;}
+.issue .sum:last-of-type{margin-bottom:0;}
+.issue .sum p{margin:4px 0;font-size:.9rem;line-height:1.45;}
+.lbl{display:inline-block;font-size:.68rem;font-weight:700;color:#fff;border-radius:3px;
+    padding:1px 7px;margin-right:6px;vertical-align:1px;white-space:nowrap;}
+.lbl.prob{background:var(--red);}
+.lbl.opl{background:var(--green);}
+.issue .nosum{color:var(--grey2);font-style:italic;font-size:.88rem;}
+.site-footer{border-top:4px solid var(--yellow);background:var(--black);color:#cfcfcf;
+    padding:12px 28px;font-size:.82rem;}
+.site-footer b{color:var(--yellow);}
+</style></head><body>
+<header class="site-header"><span class="mark">digiGO</span><h1>Issue-samenvatting Lijnen — milestones 6.0 + Inhoudelijke backlog</h1></header>
+<div class="wrap">
+<p class="info">Gegenereerd op 2026-12-03 · nl-digigo/NLCS · per issue het probleem en de gewenste oplossing (elk 1–2 zinnen; meerdere paren als er meerdere problemen spelen).</p>
+<div class="sel"><span class="chip"><b>Milestone:</b> Technische issues release 6.0</span><span class="chip"><b>Milestone:</b> Inhoudelijke backlog</span><span class="chip label"><b>Label:</b> Lijnen</span><span class="chip"><b>Status:</b> OPEN</span><span class="chip"><b>Issues:</b> 4</span></div>
+<h2 class="ms-head">Milestone: Inhoudelijke backlog <span style="color:var(--grey2);font-weight:400;font-size:.8rem">(4 issue(s))</span></h2>
+<div class="issue"><h3><a href="https://github.com/nl-digigo/NLCS/issues/237" target="_blank" rel="noopener"><span class="num">#237</span> Symbolen, lijnstijlen en arceringen als block beschikbaar?</a></h3><div class="meta"><span class="badge open">open</span><span>milestone: <b>Inhoudelijke backlog</b></span><span>labels: Bespreken EC · Symbolen · Lijnen · Arceringen</span></div><div class="sum"><p><span class="lbl prob">Probleem 1</span> Een softwareleverancier wil de NLCS-symbolen leveren, maar ze zijn alleen beschikbaar als losse tekeningen opgebouwd uit punten en lijnen, niet als block. Gevraagd wordt of er een DWG/DWT bestaat met alle symbolen, lijnstijlen en arceringen als block, lijnstijl en hatch.</p><p><span class="lbl opl">Gewenste oplossing 1</span> Overweeg de symbolen (geautomatiseerd per release) als blocks mét centerpoint aan te bieden, of ze in één verzamel-DWG te leveren; de beheerlast en conversierisico&#x27;s daarvan moeten eerst worden afgewogen.</p></div><div class="sum"><p><span class="lbl prob">Probleem 2</span> In andere software dan Autodesk en Bentley moet bij het plaatsen van een symbool ook zelf een centerpoint worden aangemaakt, wat het gebruik bemoeilijkt.</p><p><span class="lbl opl">Gewenste oplossing 2</span> Symbolen aanbieden met een vast insertion-/centerpoint (het 0,0-punt van de DWG), zodat ze in alle pakketten correct te plaatsen zijn.</p></div><div class="sum"><p><span class="lbl prob">Probleem 3</span> Het DWG/DGN-formaat sluit niet goed aan op andere software, waardoor uitwisseling en hergebruik lastig zijn.</p><p><span class="lbl opl">Gewenste oplossing 3</span> Onderzoek of de symbolen in een open formaat (IFC, SVG of DXF) beheerd en geleverd kunnen worden om de beheerlast te verlagen en bredere ondersteuning te bieden.</p></div></div>
+<div class="issue"><h3><a href="https://github.com/nl-digigo/NLCS/issues/278" target="_blank" rel="noopener"><span class="num">#278</span> NLCS.SHX inhoud i.r.t. linetypes</a></h3><div class="meta"><span class="badge open">open</span><span>milestone: <b>Inhoudelijke backlog</b></span><span>labels: Bespreken EC · Lijnen</span></div><div class="sum"><p><span class="lbl prob">Probleem 1</span> In de NLCS.SHX staan veel SHAPES die niet in de NLCS.LIN worden gebruikt, en meerdere vrijwel identieke shapes hebben verschillende namen (vooral varianten van de cirkel).</p><p><span class="lbl opl">Gewenste oplossing 1</span> Een opschoonactie uitvoeren en shapes generiekere namen geven, zodat ze eenduidig en ook voor maatwerk-lijntypes bruikbaar worden.</p></div><div class="sum"><p><span class="lbl prob">Probleem 2</span> Gebruikers missen standaardvormen om eigen lijntypes mee te maken die probleemloos in andere software uitwisselbaar zijn.</p><p><span class="lbl opl">Gewenste oplossing 2</span> Standaardvormen als rondje, vierkant, rechthoek en ruit aan de NLCS.SHP/SHX toevoegen als basisbibliotheek voor eigen lijntypes.</p></div><div class="sum"><p><span class="lbl prob">Probleem 3</span> De SHP/SHX-bronbestanden zijn erg oud, niemand weet zeker wie het bronbestand heeft, en documentatie over werking en publicatie ontbreekt.</p><p><span class="lbl opl">Gewenste oplossing 3</span> Een nieuw, beheerbaar SHP-bronbestand maken (via COMPILE/DUMPSHX) en de herkomst, werking en publicatiestappen vastleggen in de documentatie; het issue staat als backlog.</p></div></div>
+<div class="issue"><h3><a href="https://github.com/nl-digigo/NLCS/issues/444" target="_blank" rel="noopener"><span class="num">#444</span> Lijntype element GD opnemen in database, om te kunnen varieren</a></h3><div class="meta"><span class="badge open">open</span><span>milestone: <b>Inhoudelijke backlog</b></span><span>labels: Lijnen · eisen aan NLCS applicaties · gemak gebruiker</span></div><div class="sum"><p><span class="lbl prob">Probleem</span> Voor niet-fysieke objecten in discipline GD (zoals een afbreeklijn, NAP-lijn of &#x27;bestaand&#x27; maaiveld) is het standaard lijntype &#x27;continuous&#x27; niet logisch.</p><p><span class="lbl opl">Gewenste oplossing</span> In de database en de NLCS-publicatie aanduiden welke objecten een afwijkend lijntype moeten krijgen, en een eis aan applicaties stellen dat zij dit automatisch toepassen.</p></div></div>
+<div class="issue"><h3><a href="https://github.com/nl-digigo/NLCS/issues/463" target="_blank" rel="noopener"><span class="num">#463</span> BESCHOEIING1,2,3 of banden verharding: keuzelijst met te gebruiken lijnstijlen combineren met attributen om aantal objecten te beperken</a></h3><div class="meta"><span class="badge open">open</span><span>milestone: <b>Inhoudelijke backlog</b></span><span>labels: Lijnen · objectattributen</span></div><div class="sum"><p><span class="lbl prob">Probleem</span> Bij objecten als beschoeiingen en kantopsluitingen komen vaak meerdere maten op één tekening voor; dat met veel lijnstijlen of veel laagnamen-met-afmetingen aangeven verslechtert de presentatie en leidt tot wildgroei.</p><p><span class="lbl opl">Gewenste oplossing</span> Minder laagnamen gebruiken, de afmeting via een attribuut opgeven en kiezen uit enkele duidelijk verschillende lijnstijlen, zodat met een legenda en attributen zichtbaar is welke maat bedoeld wordt.</p></div></div>
+</div>
+<footer class="site-footer"><b>digiGO</b> · NLCS issue-samenvatting</footer></body></html>
