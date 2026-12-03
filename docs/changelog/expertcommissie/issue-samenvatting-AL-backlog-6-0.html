@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issue-samenvatting AL - Algemeen — Inhoudelijke backlog + release 6.0</title><style>
+:root{--yellow:#FFE103;--black:#000;--ink:#1D1D1B;--blue:#009DDB;--red:#FF404B;
+      --green:#3FA534;--orange:#EC641A;--grey:#DCDCDC;--grey2:#818181;}
+*{box-sizing:border-box;}
+body{font-family:Calibri,"Segoe UI",sans-serif;margin:0;background:#f4f5f6;color:var(--ink);}
+.site-header{background:var(--black);border-bottom:6px solid var(--yellow);
+    padding:16px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.site-header .mark{color:var(--yellow);font-weight:800;font-size:1.2rem;letter-spacing:.5px;}
+.site-header h1{color:#fff;font-size:1.25rem;font-weight:600;margin:0;}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 28px 48px;}
+.info{color:var(--grey2);margin:0 0 6px;font-size:.95rem;}
+.sel{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;}
+.chip{display:inline-block;background:#fff;border:1px solid var(--grey);border-radius:999px;
+    padding:3px 12px;font-size:.82rem;}
+.chip b{color:var(--ink);}
+.chip.label{border-color:var(--blue);background:#eaf7fd;}
+.ms-head{margin:26px 0 10px;font-size:1.05rem;border-left:5px solid var(--blue);
+    padding-left:10px;}
+.issue{background:#fff;border:1px solid var(--grey);border-radius:5px;
+    padding:14px 18px;margin:0 0 14px;}
+.issue h3{margin:0 0 4px;font-size:1rem;}
+.issue h3 a{color:var(--ink);text-decoration:none;}
+.issue h3 a:hover{text-decoration:underline;}
+.issue .meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font-size:.78rem;
+    color:var(--grey2);align-items:center;}
+.badge{display:inline-block;border-radius:3px;padding:1px 8px;font-size:.72rem;
+    font-weight:700;color:#fff;}
+.badge.open{background:var(--green);}
+.badge.closed{background:var(--grey2);}
+.num{font-family:Consolas,monospace;color:var(--blue);font-weight:700;}
+.issue .sum{margin:0 0 6px;}
+.issue .sum:last-of-type{margin-bottom:0;}
+.issue .sum p{margin:4px 0;font-size:.9rem;line-height:1.45;}
+.lbl{display:inline-block;font-size:.68rem;font-weight:700;color:#fff;border-radius:3px;
+    padding:1px 7px;margin-right:6px;vertical-align:1px;white-space:nowrap;}
+.lbl.prob{background:var(--red);}
+.lbl.opl{background:var(--green);}
+.issue .nosum{color:var(--grey2);font-style:italic;font-size:.88rem;}
+.site-footer{border-top:4px solid var(--yellow);background:var(--black);color:#cfcfcf;
+    padding:12px 28px;font-size:.82rem;}
+.site-footer b{color:var(--yellow);}
+</style></head><body>
+<header class="site-header"><span class="mark">digiGO</span><h1>Issue-samenvatting AL - Algemeen — Inhoudelijke backlog + release 6.0</h1></header>
+<div class="wrap">
+<p class="info">Gegenereerd op 2026-12-03 · nl-digigo/NLCS · per issue het probleem en de gewenste oplossing (elk 1–2 zinnen; meerdere paren als er meerdere problemen spelen).</p>
+<div class="sel"><span class="chip"><b>Milestone:</b> Inhoudelijke backlog</span><span class="chip"><b>Milestone:</b> Inhoudelijke issues release 6.0</span><span class="chip label"><b>Label:</b> AL - Algemeen</span><span class="chip"><b>Status:</b> OPEN</span><span class="chip"><b>Issues:</b> 5</span></div>
+<h2 class="ms-head">Milestone: Inhoudelijke backlog <span style="color:var(--grey2);font-weight:400;font-size:.8rem">(1 issue(s))</span></h2>
+<div class="issue"><h3><a href="https://github.com/nl-digigo/NLCS/issues/456" target="_blank" rel="noopener"><span class="num">#456</span> Details voertuigen</a></h3><div class="meta"><span class="badge open">open</span><span>milestone: <b>Inhoudelijke backlog</b></span><span>labels: AL - Algemeen</span></div><div class="sum"><p><span class="lbl prob">Probleem</span> De detailtekeningen van voertuigen in de NLCS zijn zeer specifiek en bewerkelijk om te maken; het is de vraag of ze tot op de punt en centimeter moeten kloppen (restpunt van issue #79).</p><p><span class="lbl opl">Gewenste oplossing</span> Bepalen welke nauwkeurigheid echt nodig is en, als het exact moet kloppen, hiervoor een aparte werkgroep opzetten en bestaande, kloppende bibliotheken van marktpartijen benutten.</p></div></div>
+<h2 class="ms-head">Milestone: Inhoudelijke issues release 6.0 <span style="color:var(--grey2);font-weight:400;font-size:.8rem">(4 issue(s))</span></h2>
+<div class="issue"><h3><a href="https://github.com/nl-digigo/NLCS/issues/183" target="_blank" rel="noopener"><span class="num">#183</span> kaderrand</a></h3><div class="meta"><span class="badge open">open</span><span>milestone: <b>Inhoudelijke issues release 6.0</b></span><span>labels: AL - Algemeen · Vastgesteld-in-EC · Opgenomen in voorstel 5.1 (MHT)</span></div><div class="sum"><p><span class="lbl prob">Probleem 1</span> De binnenkaderrand van kader A3.0 wordt op de sheet/layout soms extreem breed (schaal/breedte-override, factor ~200); de lijndikte is hard gecodeerd in plaats van ByLayer. Vermoedelijke oorzaak is een lijnstijl &#x27;CONTINUOUS&#x27; met vaste breedten uit een conversie.</p><p><span class="lbl opl">Gewenste oplossing 1</span> De lijnstijl &#x27;CONTINUOUS&#x27; in alle lagen vervangen door lijnstijl &#x27;0&#x27; en de kaderranden op ByLayer/ByLevel zetten, zodat de dikte via de laag wordt geregeld.</p></div><div class="sum"><p><span class="lbl prob">Probleem 2</span> De kaderlijndikte klopt niet met de formele beschrijving: de symbolen hebben hard 0.50 mm (binnenrand als override), de objecten TEKENBLAD_KADER-G en _CENTERMARKERING-G staan op 0.25 mm, terwijl NEN-EN-ISO 5457 een doorlopende kaderlijn van 0,70 mm voorschrijft.</p><p><span class="lbl opl">Gewenste oplossing 2</span> FB en symbolen gelijktrekken conform NEN: een nieuw object voor de binnenrand maken met de juiste lineweight, de kaderobjecten naar ByLayer brengen en alle kadersymbolen naar een nieuwe versie bijwerken (in 5.1 zijn alleen de namen/overrides aangepast, deze dikte-kwestie nog niet).</p></div></div>
+<div class="issue"><h3><a href="https://github.com/nl-digigo/NLCS/issues/208" target="_blank" rel="noopener"><span class="num">#208</span> COORDINAATPUNT van AL naar ZZ</a></h3><div class="meta"><span class="badge open">open</span><span>milestone: <b>Inhoudelijke issues release 6.0</b></span><span>labels: ZZ_voor alle hoofdgroepen · AL - Algemeen · Vastgesteld-in-EC · Opgenomen in voorstel 5.1 (MHT)</span></div><div class="sum"><p><span class="lbl prob">Probleem</span> De vraag is of COORDINAATPUNT, in navolging van PEIL en HOOGTELABEL, van hoofdgroep AL naar ZZ (voor alle hoofdgroepen) verplaatst moet worden.</p><p><span class="lbl opl">Gewenste oplossing</span> COORDINAATPUNT naar ZZ verhuizen; is akkoord in de EC en wordt meegenomen in NLCS 6.0 (niet meer in 5.2).</p></div></div>
+<div class="issue"><h3><a href="https://github.com/nl-digigo/NLCS/issues/379" target="_blank" rel="noopener"><span class="num">#379</span> Plot opmaak voorschrijven?</a></h3><div class="meta"><span class="badge open">open</span><span>milestone: <b>Inhoudelijke issues release 6.0</b></span><span>labels: documentation · AL - Algemeen · Vastgesteld-in-EC · CAD interoperabiliteit</span></div><div class="sum"><p><span class="lbl prob">Probleem 1</span> Onduidelijk is of de formele beschrijving moet voorschrijven hoe een plotlayout wordt opgebouwd; er zijn nu drie werkwijzen (kader in ontwerp, ontwerp verschalen naar layout, of layout verschalen naar ontwerp) die tot verschillende verschalingen van lijnstijlen en symbolen &#x27;op papier&#x27; leiden.</p><p><span class="lbl opl">Gewenste oplossing 1</span> De werkwijze standaardiseren: tekening in het model, kader op ware grootte in de Layout/Sheet en een viewport met schaalfactor; een kader verschalen is niet toegestaan. Deze tekst is opgenomen in &#x27;Eisen aan tekeningen en modellen&#x27; (EC-akkoord).</p></div><div class="sum"><p><span class="lbl prob">Probleem 2</span> Softwareleverancier TPG is het oneens: het voorschrijven van de plotopbouw wordt als betuttelend en buiten de uitwisseldoelstelling gezien, en hun Optimize Plot verschaalt juist het kader; de keuze heeft impact op hun software en op gebruikers die geen NLCS-software gebruiken.</p><p><span class="lbl opl">Gewenste oplossing 2</span> Onafhankelijk (niet door een belanghebbende) onderzoeken wat de gebruikersvoorkeur is, en helder vastleggen wat er concreet misgaat bij uitwisseling tussen CAD-pakketten en wat de standaard wel/niet ondersteunt.</p></div><div class="sum"><p><span class="lbl prob">Probleem 3</span> Het onderwerp is controversieel voor de 5.2-release en raakt ook de kadernaamgeving (issue #309).</p><p><span class="lbl opl">Gewenste oplossing 3</span> Het issue is naar milestone 6.0 verzet; daar de fundamentele keuze maken (standaard terugbrengen tot object + visuele representatie + laagnaam, óf uitwisselproblemen tussen CAD-pakketten blijven oplossen) en bij doorgang de kadernamen herzien.</p></div></div>
+<div class="issue"><h3><a href="https://github.com/nl-digigo/NLCS/issues/945" target="_blank" rel="noopener"><span class="num">#945</span> Symbolen tram dwarsdoorsnede / D</a></h3><div class="meta"><span class="badge open">open</span><span>milestone: <b>Inhoudelijke issues release 6.0</b></span><span>labels: Symbolen · AL - Algemeen</span></div><div class="sum"><p><span class="lbl prob">Probleem</span> De aanduiding &#x27;-D&#x27; (doorsnede, doorgesneden object, dikkere pen) lijkt tegenstrijdig voor een VOORAANZICHT: een voor-/zijaanzicht is geen doorsnede en hoeft geen dikkere pen. Functioneel gebruik, NEN-richtlijn en spreektaal lopen hier door elkaar.</p><p><span class="lbl opl">Gewenste oplossing</span> De spelregels voor &#x27;-D&#x27; en de bijbehorende pendikte/visuele gevolgen uitwerken; voor de korte termijn de &#x27;-D&#x27; op alle aanzichten/doorsneden handhaven, omdat de software de symbolen anders niet in de juiste (doorsnede)bibliotheek vindt.</p></div></div>
+</div>
+<footer class="site-footer"><b>digiGO</b> · NLCS issue-samenvatting</footer></body></html>
