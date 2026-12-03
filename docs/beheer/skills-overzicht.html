@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NLCS-skills overzicht</title><style>
+:root{--yellow:#FFE103;--black:#000;--ink:#1D1D1B;--blue:#009DDB;--grey:#DCDCDC;
+      --grey2:#6f6f6f;--card:#fff;--bg:#f4f5f6;}
+*{box-sizing:border-box;}
+body{font-family:Calibri,"Segoe UI",Arial,sans-serif;margin:0;background:var(--bg);
+     color:var(--ink);}
+.site-header{background:var(--black);border-bottom:6px solid var(--yellow);
+    padding:18px 30px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.mark{display:inline-block;background:#000;border:2px solid #fff;border-radius:999px;
+    padding:3px 14px;font-weight:800;font-size:1.15rem;color:#fff;}
+.mark .go{color:var(--yellow);}
+.site-header h1{color:#fff;font-size:1.3rem;font-weight:600;margin:0;}
+.wrap{max-width:1100px;margin:0 auto;padding:26px 30px 56px;}
+.info{color:var(--grey2);margin:0 0 22px;font-size:.95rem;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;}
+.card{background:var(--card);border:1px solid var(--grey);border-radius:8px;
+    border-top:4px solid var(--yellow);padding:16px 18px 18px;display:flex;
+    flex-direction:column;}
+.cmd{display:inline-block;align-self:flex-start;background:var(--yellow);color:#000;
+    font-family:Consolas,"Courier New",monospace;font-weight:700;font-size:1rem;
+    border-radius:6px;padding:4px 12px;margin:0 0 10px;}
+.desc{margin:0;font-size:.95rem;line-height:1.5;}
+.exe{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--grey);
+    font-size:.8rem;color:var(--grey2);}
+.exe b{color:var(--ink);font-weight:700;}
+.exe code{font-family:Consolas,monospace;background:#f0f0f0;border-radius:3px;
+    padding:1px 6px;}
+.empty{color:var(--grey2);font-style:italic;}
+.group{margin:0 0 10px;padding:0 0 6px;border-bottom:3px solid var(--yellow);
+    font-size:1.15rem;font-weight:800;color:var(--ink);display:flex;
+    align-items:baseline;gap:10px;}
+.group .count{font-size:.8rem;font-weight:600;color:var(--grey2);}
+.group-block{margin:0 0 34px;}
+.site-footer{border-top:4px solid var(--yellow);background:var(--black);color:#cfcfcf;
+    padding:14px 30px;font-size:.82rem;}
+.site-footer b{color:var(--yellow);}
+</style></head>
+<body>
+<header class="site-header">
+  <span class="mark">digi<span class="go">GO</span></span>
+  <h1>NLCS-skills — overzicht</h1>
+</header>
+<div class="wrap">
+  <p class="info">11 skill(s) · gegenereerd op 2026-12-03. Roep een
+  skill aan met de getoonde <b>/naam</b>. Skills zijn modulair opgezet: elke skill
+  heeft een SKILL.md (instructies) en meestal een kleine standalone executable in
+  <code>beheer/</code>.</p>
+  <section class="group-block"><h2 class="group">Agenda&#x27;s en verslagen<span class="count">2 skill(s)</span></h2><div class="grid"><div class="card"><span class="cmd">/agenda-expert</span><p class="desc">Maakt een vergaderagenda voor de NLCS-expertcommissie als PDF in de digiGO-huisstijl (logo, tabel Nummer/Onderwerp/Bijlage, rechterkolom Datum/Locatie/Tijd/Verslag door, skyline-footer). De gebruiker voert zelf de agendapunten in (met bijlage-nummering) en kan uit de beschikbare issue-samenvattingen kiezen om die als bijlage te koppelen; datum/tijd invoerbaar, locatie standaard &quot;online&quot; en wijzigbaar. Gebruik deze skill wanneer de gebruiker een agenda voor de expertcommissie wil.</p><div class="exe"><b>Executable:</b> <code>Agenda-Expert.exe</code></div></div><div class="card"><span class="cmd">/verslag-expert</span><p class="desc">Maakt het verslag (de notulen) van de NLCS-expertcommissie als PDF in de digiGO-huisstijl, met dezelfde opmaak als de agenda maar titel &quot;Verslag&quot; en onder elk agendapunt (of per issue uit de issue-samenvatting) een extra tabelregel met het verslag. Werkt in twee rondes: eerst ruwe notulen tijdens de vergadering, daarna stelt Claude spelling-/zinsbouwverbeteringen voor, de gebruiker geeft de laatste edit en dan volgt de PDF. Tot slot kan bij elk besproken issue een GitHub-comment worden geplaatst met de tag [[expertcommissie-JJJJ-MM-DD]] + de verslagtekst. Gebruik deze skill voor het notuleren/verslag van de expertcommissie.</p><div class="exe"><b>Executable:</b> <code>Verslag-Comment.exe</code> <code>Verslag-Expert.exe</code></div></div></div></section><section class="group-block"><h2 class="group">Issues<span class="count">1 skill(s)</span></h2><div class="grid"><div class="card"><span class="cmd">/issue-samenvatting</span><p class="desc">Haalt NLCS GitHub-issues op (inloggen via de browser), filtert op één of twee milestones plus één label dat de gebruiker kiest, en maakt een digiGO-HTML-pagina met per issue een samenvatting van maximaal 10 korte zinnen. Gebruik deze skill wanneer de gebruiker een samenvatting/overzicht van GitHub-issues per milestone en label vraagt.</p><div class="exe"><b>Executable:</b> <code>Issue-Samenvatting.exe</code></div></div></div></section><section class="group-block"><h2 class="group">Expertoverzichten maken<span class="count">1 skill(s)</span></h2><div class="grid"><div class="card"><span class="cmd">/lijndiktes-overzicht</span><p class="desc">Maakt een HTML-overzichtspagina van de NLCS-lijndiktes voor de expertcommissie. Per hoofdgroep een objectenboom (object -&gt; subobject01..05) met bij elk object de 4 lineweights lw_b/lw_n/lw_v/lw_t (bestaand/nieuw/vervallen/tijdelijk); takken waarin alle objecten exact dezelfde diktes hebben worden ingeklapt. Gebruik deze skill wanneer de gebruiker een overzicht van lijndiktes / lineweights voor de expertcommissie vraagt.</p><div class="exe"><b>Executable:</b> <code>Lijndiktes-Overzicht.exe</code></div></div></div></section><section class="group-block"><h2 class="group">Respecs maken<span class="count">5 skill(s)</span></h2><div class="grid"><div class="card"><span class="cmd">/definitie-toevoegen</span><p class="desc">Voegt een begripdefinitie toe aan het centrale begrippen-brondocument (docs/begrippen-en-definities.md) én aan de verkorte begrippen.md van het document, uitgaande van een nog niet-gedefinieerde [=term=] in een openstaand .md-bestand. Zo lost het een dangling dfn-reference op zonder /respec-nieuw opnieuw te hoeven draaien. Gebruik deze skill wanneer er in een ReSpec-markdownbestand een [=term=] staat waarvoor nog geen definitie bestaat.</p><div class="exe"><b>Executable:</b> <code>Definitie-Toevoegen.exe</code></div></div><div class="card"><span class="cmd">/issue-summary-opschonen</span><p class="desc">Verwijdert een lege issue-summary-sectie uit een ReSpec-index.html (of uit alle index.html onder een map). Zo&#x27;n lege &lt;section id=&quot;issue-summary&quot;&gt;&lt;/section&gt; veroorzaakt de ReSpec-lint no-headingless-sections (&quot;Alle secties moeten beginnen met een h2-6 element&quot;), omdat ReSpec die alleen een kop geeft als er issues zijn. Secties met inhoud blijven staan. Gebruik deze skill wanneer je die ReSpec-waarschuwing wilt wegnemen.</p><div class="exe"><b>Executable:</b> <code>Issue-Summary-Opschonen.exe</code></div></div><div class="card"><span class="cmd">/respec-nieuw</span><p class="desc">Maakt een nieuw ReSpec-document (DigiGO/stichting-crow-build) zoals in NLCSdev/docs gebruikt wordt — index.html + config.js + Markdown-hoofdstukstubs. Vraagt eerst het pad en daarna of het om een versie, een levend document of een eenmalig advies gaat. Versie → &lt;pad&gt;/&lt;versie&gt;/ met shortName NLCS/&lt;doctype&gt;/&lt;versie&gt; (specStatus DEF); levend document → &lt;pad&gt;/ met specStatus LD; advies → &lt;pad&gt;/ met specStatus DOC. Gebruik deze skill wanneer de gebruiker een nieuw ReSpec-/spec-document wil opzetten.</p><div class="exe"><b>Executable:</b> <code>Respec-Nieuw.exe</code></div></div><div class="card"><span class="cmd">/reviewversie</span><p class="desc">Maakt een reviewversie (specStatus CR, hypothes.is-annotaties aan, reviewDateEnd) van een ReSpec-document ZONDER kopieën. De tool past tijdelijk de eigen config.js van het document aan (CR + hypothesisComments true + reviewDateEnd, standaard 1 maand), jij maakt in ReSpec een snapshot via &quot;bewaar snapshot&quot; en slaat die op in een map reviewversies/, en daarna zet de tool de config terug naar het origineel en corrigeert de relatieve mediapaden. Gebruik deze skill wanneer de gebruiker een reviewversie/consultatieversie van een document wil.</p><div class="exe"><b>Executable:</b> <code>Reviewversie.exe</code></div></div><div class="card"><span class="cmd">/tabelstijl</span><p class="desc">Geeft een tabel in een Markdown-bestand een bestaande NLCS-tabelstijl. Je wijst de tabel aan via het kopje erboven (of kiest alle tabellen tegelijk), en de tool zet de Markdown-pipe-tabel om naar een HTML-tabel met de gekozen class (tabel1 = tweede kolom blauw; tabel2 = eerste twee rijen lichtblauw; tabel3 = randen + lichtblauwe koprij) en borgt het bijbehorende &lt;style&gt;-blok. Kan ook een HTML-overzicht van alle tabelstijlen maken in docs/beheer. Gebruik deze skill wanneer de gebruiker een tabel (of alle tabellen) een al eerder gebruikte opmaak wil geven.</p><div class="exe"><b>Executable:</b> <code>Tabelstijl.exe</code></div></div></div></section><section class="group-block"><h2 class="group">Overig<span class="count">2 skill(s)</span></h2><div class="grid"><div class="card"><span class="cmd">/reviewdoc-overzicht</span><p class="desc">Maakt een overzicht van alle reviewversies (consultatieversies) in docs, met per reviewversie de documenttitel, de ReSpec-status en de reviewDateEnd, in dezelfde digiGO-huisstijl als het documentenoverzicht. De reviewversies worden gegroepeerd in Lopende en Afgelopen consultaties, met github.io-links naar de gepubliceerde pagina&#x27;s. Gebruik deze skill wanneer de gebruiker een overzicht van de reviewdocumenten/consultatieversies wil (bij)werken.</p><div class="exe"><b>Executable:</b> <code>Reviewdoc-Overzicht.exe</code></div></div><div class="card"><span class="cmd">/skills-overzicht</span><p class="desc">Werkt het HTML-overzicht van de (zelfgebouwde) Claude Code-skills bij in docs/beheer. Scant de skills-map, leest per skill de naam en toelichting uit de SKILL.md-frontmatter en maakt een digiGO-pagina met per skill een blokje (/naam + toelichting + bijbehorende executable). Gebruik deze skill wanneer er een skill is bijgekomen/gewijzigd of wanneer de gebruiker het skills-overzicht wil (bij)werken.</p><div class="exe"><b>Executable:</b> <code>Skills-Overzicht.exe</code></div></div></div></section>
+</div>
+<footer class="site-footer"><b>digiGO</b> · NLCS skills-overzicht</footer>
+</body></html>

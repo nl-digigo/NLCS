@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NLCS tabelstijlen</title>
+<style>
+  :root { --geel:#FFE103; --blauw:#0563C1; --rand:#e2e2e2; --tekst:#1a1a1a; }
+  * { box-sizing:border-box; }
+  body { font-family:Calibri,"Segoe UI",system-ui,sans-serif; color:var(--tekst);
+         margin:0; background:#fafafa; }
+  header { background:var(--geel); padding:28px 20px; border-bottom:3px solid #000; }
+  header h1 { margin:0; font-size:26px; }
+  header p { margin:6px 0 0; }
+  main { max-width:900px; margin:0 auto; padding:24px 16px 60px; }
+  .card { background:#fff; border:1px solid var(--rand); border-radius:8px;
+           padding:18px 20px; margin:0 0 22px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .card h2 { margin:0 0 6px; font-size:18px; }
+  .pill { background:#000; color:var(--geel); border-radius:5px; padding:2px 10px;
+           font-family:Consolas,monospace; font-size:15px; }
+  .desc { margin:4px 0 14px; color:#444; }
+  .card h3 { font-size:13px; text-transform:uppercase; letter-spacing:.04em;
+              color:#666; margin:16px 0 6px; }
+  pre { background:#f4f4f4; border:1px solid var(--rand); border-radius:6px;
+         padding:10px 12px; overflow:auto; font-size:13px; }
+  table { border-collapse:collapse; margin:4px 0; font-size:14px; width:100%; }
+  th, td { padding:6px 10px; text-align:left; }
+  a { color:var(--blauw); }
+  /* Stijlen voor tabel 1 met class "tabel1" */
+  .tabel1 td:nth-child(2) {
+    color: blue; /* Stel de tekstkleur in op blauw */
+  }
+
+  /* Stijlen voor tabel 2 met class "tabel2" */
+  .tabel2 tr:nth-child(1),
+  .tabel2 tr:nth-child(2) {
+    background-color: lightblue;
+  }
+
+  /* Stijlen voor tabel 3 met class "tabel3" */
+  .tabel3 {
+    border-collapse: collapse;
+  }
+  .tabel3 th, .tabel3 td {
+    border: 1px solid black;
+    padding: 8px;
+  }
+  .tabel3 tr:nth-child(1) {
+    background-color: lightblue;
+  }
+
+</style>
+</head>
+<body>
+<header>
+  <h1>NLCS tabelstijlen</h1>
+  <p>Overzicht van de tabelstijlen in deze repo — te gebruiken via de skill
+     <strong>/tabelstijl</strong>.</p>
+</header>
+<main>
+<section class="card">
+  <h2><span class="pill">tabel1</span></h2>
+  <p class="desc">Tweede kolom in blauw — voor NLCS-specifieke toevoegingen.</p>
+  <h3>Voorbeeld</h3>
+  <table class="tabel1">
+  <tr><th>Veldnaam</th><th>Attribuutnaam</th><th>Verplicht</th></tr>
+  <tr><td>Wettige eigenaar</td><td>NL_META_EIGENAAR</td><td>ja</td></tr>
+  <tr><td>Identificatienummer</td><td>NL_META_ID_NUMMER</td><td>ja</td></tr>
+  <tr><td>Uitgavedatum</td><td>NL_META_UITGAVE</td><td>nee</td></tr>
+</table>
+  <h3>CSS</h3>
+  <pre><code>  /* Stijlen voor tabel 1 met class "tabel1" */
+  .tabel1 td:nth-child(2) {
+    color: blue; /* Stel de tekstkleur in op blauw */
+  }
+</code></pre>
+  <h3>Gebruik</h3>
+  <pre><code>/tabelstijl → apply --style tabel1 --heading "&lt;kop&gt;" --file &lt;md&gt;</code></pre>
+</section>
+<section class="card">
+  <h2><span class="pill">tabel2</span></h2>
+  <p class="desc">Eerste twee rijen lichtblauwe achtergrond — koppen gemarkeerd.</p>
+  <h3>Voorbeeld</h3>
+  <table class="tabel2">
+  <tr><th>Veldnaam</th><th>Attribuutnaam</th><th>Verplicht</th></tr>
+  <tr><td>Wettige eigenaar</td><td>NL_META_EIGENAAR</td><td>ja</td></tr>
+  <tr><td>Identificatienummer</td><td>NL_META_ID_NUMMER</td><td>ja</td></tr>
+  <tr><td>Uitgavedatum</td><td>NL_META_UITGAVE</td><td>nee</td></tr>
+</table>
+  <h3>CSS</h3>
+  <pre><code>  /* Stijlen voor tabel 2 met class "tabel2" */
+  .tabel2 tr:nth-child(1),
+  .tabel2 tr:nth-child(2) {
+    background-color: lightblue;
+  }
+</code></pre>
+  <h3>Gebruik</h3>
+  <pre><code>/tabelstijl → apply --style tabel2 --heading "&lt;kop&gt;" --file &lt;md&gt;</code></pre>
+</section>
+<section class="card">
+  <h2><span class="pill">tabel3</span></h2>
+  <p class="desc">Randen (1px zwart, collapsed) + lichtblauwe koprij.</p>
+  <h3>Voorbeeld</h3>
+  <table class="tabel3">
+  <tr><th>Veldnaam</th><th>Attribuutnaam</th><th>Verplicht</th></tr>
+  <tr><td>Wettige eigenaar</td><td>NL_META_EIGENAAR</td><td>ja</td></tr>
+  <tr><td>Identificatienummer</td><td>NL_META_ID_NUMMER</td><td>ja</td></tr>
+  <tr><td>Uitgavedatum</td><td>NL_META_UITGAVE</td><td>nee</td></tr>
+</table>
+  <h3>CSS</h3>
+  <pre><code>  /* Stijlen voor tabel 3 met class "tabel3" */
+  .tabel3 {
+    border-collapse: collapse;
+  }
+  .tabel3 th, .tabel3 td {
+    border: 1px solid black;
+    padding: 8px;
+  }
+  .tabel3 tr:nth-child(1) {
+    background-color: lightblue;
+  }
+</code></pre>
+  <h3>Gebruik</h3>
+  <pre><code>/tabelstijl → apply --style tabel3 --heading "&lt;kop&gt;" --file &lt;md&gt;</code></pre>
+</section>
+</main>
+</body>
+</html>
