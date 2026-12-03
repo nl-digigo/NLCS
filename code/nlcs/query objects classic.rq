@@ -7,18 +7,19 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 PREFIX nlcs: <http://digitalbuildingdata.tech/nlcs/def/>
 
-# IMPORTANT: this query involves a search term to be replaced by hoofdgroep names in a loop!
-# Retrieves all Object information per hoofdgroup and stores it in the familiar Excel/CSV format from the SQL database
-#
-# Variant of template_objects_per_hoofdgroup.rq for querying a MERGED SPLIT PUBLICATION rather
-# than the pre-split live endpoint. The split stylesheet mints human-readable property URIs
-# (e.g. nlcs:BLineweight) instead of the pre-split MD5-hash UUIDs (e.g. nlcs:f0ae4b93...) for
-# annotation/drawing-attribute properties - this is an intentional modelling change, not a bug.
-# Status/Discipline/Bewerking aspect properties are unaffected and keep their original UUIDs.
+# Variant van "query objects classic.rq" voor een MERGED SPLIT PUBLICATION.
+# ROBUUST gemaakt (2026-12-03): de T- en V-tekenattributen zitten NIET meer in
+# één gezamenlijk, verplicht blok maar zijn — net als B en N — elk afzonderlijk
+# OPTIONAL. Zo valt niet de hele T- of V-reeks weg als één attribuut ontbreekt
+# (bv. een object met lt_t maar zonder lw_t, zoals IE_CONSTRUCTIEVE
+# AFSCHEIDING_SCHUTTING). Tevens gecorrigeerd: kl_t_v komt nu uit nlcs:TColorV en
+# kl_v_v uit nlcs:VColorV (stonden abusievelijk op nlcs:NColorV).
+# De split-stylesheet gebruikt leesbare property-URI's (nlcs:BLineweight e.d.)
+# i.p.v. de pre-split MD5-hash-UUID's; Status/Discipline/Bewerking houden hun UUID.
 
-SELECT DISTINCT ?omschrijving ?status ?underscore ?discipline ?underscore2 ?hoofdgroep ?underscore3 ?object ?underscore4 ?subobject01 ?underscore5 ?subobject02 ?underscore6 ?subobject03 ?underscore7 ?subobject04 ?underscore8 ?subobject05 
-?streepje ?bewerking 
-?streepje3 ?element 
+SELECT DISTINCT ?omschrijving ?status ?underscore ?discipline ?underscore2 ?hoofdgroep ?underscore3 ?object ?underscore4 ?subobject01 ?underscore5 ?subobject02 ?underscore6 ?subobject03 ?underscore7 ?subobject04 ?underscore8 ?subobject05
+?streepje ?bewerking
+?streepje3 ?element
 ?streepje2 ?aobject ?sobject ?laagnaam ?element
 ?lw_b ?kl_b ?kl_b_a ?kl_b_gd ?kl_b_gn ?kl_b_v ?lt_b
 ?lw_n ?kl_n ?kl_n_a ?kl_n_gd ?kl_n_gn ?kl_n_v ?lt_n
@@ -26,7 +27,7 @@ SELECT DISTINCT ?omschrijving ?status ?underscore ?discipline ?underscore2 ?hoof
 ?lw_t ?kl_t ?kl_t_a ?kl_t_gd ?kl_t_gn ?kl_t_v ?lt_t
 
 ?vrkl_kort ?vrkl_lang
-?id_nummer ?kind_van ?objectURI ?kind_vanURI 
+?id_nummer ?kind_van ?objectURI ?kind_vanURI
 WHERE {
   ?NLCSObjectTopConcept a owl:Class .
   ?NLCSObjectTopConcept skos:prefLabel "NLCS-object" .
@@ -91,11 +92,7 @@ WHERE {
       } ORDER BY ?objectURI ?aobject
     } GROUP BY ?objectURI
   }
-  # Bewerking = het deel van de objectnaam ná het '-'. (De oude property
-  # nlcs:9e8d26b2-… bestaat niet meer; het nieuwe nen2660:transforms zit op het
-  # BRON-object en zou de waarde op de verkeerde rij zetten.) De OPTIONAL + FILTER
-  # laat ?bewerking ONBOUND als er geen '-' in de naam staat, zodat de
-  # BOUND(?bewerking)-check in de laagnaam blijft kloppen.
+  # Bewerking = het deel van de objectnaam ná het '-'.
   OPTIONAL {
     FILTER(CONTAINS(?omschrijving, "-"))
     BIND(STRAFTER(?omschrijving, "-") AS ?bewerking)
@@ -104,7 +101,8 @@ WHERE {
     ?objectURI nlcs:Element ?element .
   }
 
-OPTIONAL {
+  # ---- B (bestaand) ----
+  OPTIONAL {
     ?objectURI nlcs:BLineweight ?lw_bURI .
     ?lw_bURI skos:prefLabel ?lw_b .
   }
@@ -128,7 +126,7 @@ OPTIONAL {
     OPTIONAL { ?kl_b_gnURI_temp skos:prefLabel ?kl_b_gn_temp . }
     BIND( COALESCE(?kl_b_gn_temp, ?kl_b_gnURI_temp) AS ?kl_b_gn) .
   }
- OPTIONAL {
+  OPTIONAL {
     ?objectURI nlcs:BColorV ?kl_b_vURI_temp .
     OPTIONAL { ?kl_b_vURI_temp skos:prefLabel ?kl_b_v_temp . }
     BIND( COALESCE(?kl_b_v_temp, ?kl_b_vURI_temp) AS ?kl_b_v) .
@@ -138,6 +136,7 @@ OPTIONAL {
     ?lt_bURI skos:prefLabel ?lt_b .
   }
 
+  # ---- N (nieuw) ----
   OPTIONAL {
     ?objectURI nlcs:NLineweight ?lw_nURI .
     ?lw_nURI skos:prefLabel ?lw_n .
@@ -172,62 +171,74 @@ OPTIONAL {
     ?lt_nURI skos:prefLabel ?lt_n .
   }
 
+  # ---- T (tijdelijk) — elk attribuut afzonderlijk OPTIONAL ----
   OPTIONAL {
     ?objectURI nlcs:TLineweight ?lw_tURI .
     ?lw_tURI skos:prefLabel ?lw_t .
-
+  }
+  OPTIONAL {
     ?objectURI nlcs:TColor ?kl_tURI_temp .
     OPTIONAL { ?kl_tURI_temp skos:prefLabel ?kl_t_temp . }
     BIND( COALESCE(?kl_t_temp, ?kl_tURI_temp) AS ?kl_t) .
-
+  }
+  OPTIONAL {
     ?objectURI nlcs:TColorA ?kl_t_aURI_temp .
     OPTIONAL { ?kl_t_aURI_temp skos:prefLabel ?kl_t_a_temp . }
     BIND( COALESCE(?kl_t_a_temp, ?kl_t_aURI_temp) AS ?kl_t_a) .
-
+  }
+  OPTIONAL {
     ?objectURI nlcs:TColorGd ?kl_t_gdURI_temp .
     OPTIONAL { ?kl_t_gdURI_temp skos:prefLabel ?kl_t_gd_temp . }
     BIND( COALESCE(?kl_t_gd_temp, ?kl_t_gdURI_temp) AS ?kl_t_gd) .
-
+  }
+  OPTIONAL {
     ?objectURI nlcs:TColorGn ?kl_t_gnURI_temp .
     OPTIONAL { ?kl_t_gnURI_temp skos:prefLabel ?kl_t_gn_temp . }
     BIND( COALESCE(?kl_t_gn_temp, ?kl_t_gnURI_temp) AS ?kl_t_gn) .
-
-    ?objectURI nlcs:TLinetype ?lt_tURI .
-    ?lt_tURI skos:prefLabel ?lt_t .
   }
   OPTIONAL {
-    ?objectURI nlcs:NColorV ?kl_t_vURI_temp .
+    ?objectURI nlcs:TColorV ?kl_t_vURI_temp .
     OPTIONAL { ?kl_t_vURI_temp skos:prefLabel ?kl_t_v_temp . }
     BIND( COALESCE(?kl_t_v_temp, ?kl_t_vURI_temp) AS ?kl_t_v) .
   }
+  OPTIONAL {
+    ?objectURI nlcs:TLinetype ?lt_tURI .
+    ?lt_tURI skos:prefLabel ?lt_t .
+  }
 
+  # ---- V (vervallen) — elk attribuut afzonderlijk OPTIONAL ----
   OPTIONAL {
     ?objectURI nlcs:VLineweight ?lw_vURI .
     ?lw_vURI skos:prefLabel ?lw_v .
-
+  }
+  OPTIONAL {
     ?objectURI nlcs:VColor ?kl_vURI_temp .
     OPTIONAL { ?kl_vURI_temp skos:prefLabel ?kl_v_temp . }
     BIND( COALESCE(?kl_v_temp, ?kl_vURI_temp) AS ?kl_v) .
-
+  }
+  OPTIONAL {
     ?objectURI nlcs:VColorA ?kl_v_aURI_temp .
     OPTIONAL { ?kl_v_aURI_temp skos:prefLabel ?kl_v_a_temp . }
     BIND( COALESCE(?kl_v_a_temp, ?kl_v_aURI_temp) AS ?kl_v_a) .
-
+  }
+  OPTIONAL {
     ?objectURI nlcs:VColorGd ?kl_v_gdURI_temp .
     OPTIONAL { ?kl_v_gdURI_temp skos:prefLabel ?kl_v_gd_temp . }
     BIND( COALESCE(?kl_v_gd_temp, ?kl_v_gdURI_temp) AS ?kl_v_gd) .
-
+  }
+  OPTIONAL {
     ?objectURI nlcs:VColorGn ?kl_v_gnURI_temp .
     OPTIONAL { ?kl_v_gnURI_temp skos:prefLabel ?kl_v_gn_temp . }
     BIND( COALESCE(?kl_v_gn_temp, ?kl_v_gnURI_temp) AS ?kl_v_gn) .
-
-    ?objectURI nlcs:VLinetype ?lt_vURI .
-    ?lt_vURI skos:prefLabel ?lt_v .
   }
   OPTIONAL {
-    ?objectURI nlcs:NColorV ?kl_v_vURI_temp .
+    ?objectURI nlcs:VColorV ?kl_v_vURI_temp .
     OPTIONAL { ?kl_v_vURI_temp skos:prefLabel ?kl_v_v_temp . }
     BIND( COALESCE(?kl_v_v_temp, ?kl_v_vURI_temp) AS ?kl_v_v) .
+  }
+  OPTIONAL {
+    ?objectURI nlcs:VLinetype ?lt_vURI .
+    ?lt_vURI skos:prefLabel ?lt_v .
   }
 
   BIND ("_" AS ?underscore) .
@@ -246,28 +257,28 @@ OPTIONAL {
   BIND (STRBEFORE(?objectClean, "_") AS ?objectAttempt) .
   BIND (IF(?objectAttempt != "", ?objectAttempt, ?objectClean) AS ?object) .
   BIND (IF(?objectAttempt != "", STRAFTER(?objectClean, "_"), 1/0) AS ?rest) .
-  
+
   BIND (STRBEFORE(?rest, "_") AS ?subobject01Attempt) .
   BIND (IF(?subobject01Attempt != "", ?subobject01Attempt, ?rest) AS ?subobject01) .
   BIND (IF(?subobject01Attempt != "", STRAFTER(?rest, "_"), 1/0) AS ?rest2) .
-  
+
   BIND (STRBEFORE(?rest2, "_") AS ?subobject02Attempt) .
   BIND (IF(?subobject02Attempt != "", ?subobject02Attempt, ?rest2) AS ?subobject02) .
   BIND (IF(?subobject02Attempt != "", STRAFTER(?rest2, "_"), 1/0) AS ?rest3) .
-  
+
   BIND (STRBEFORE(?rest3, "_") AS ?subobject03Attempt) .
   BIND (IF(?subobject03Attempt != "", ?subobject03Attempt, ?rest3) AS ?subobject03) .
   BIND (IF(?subobject03Attempt != "", STRAFTER(?rest3, "_"), 1/0) AS ?rest4) .
-  
+
   BIND (STRBEFORE(?rest4, "_") AS ?subobject04Attempt) .
   BIND (IF(?subobject04Attempt != "", ?subobject04Attempt, ?rest4) AS ?subobject04) .
   BIND (IF(?subobject04Attempt != "", STRAFTER(?rest4, "_"), 1/0) AS ?rest5) .
-  
+
   BIND (STRBEFORE(?rest5, "_") AS ?subobject05Attempt) .
   BIND (IF(?subobject05Attempt != "", ?subobject05Attempt, ?rest5) AS ?subobject05) .
 
-  BIND (CONCAT(STR(?status), STR(?underscore), STR(?discipline), STR(?underscore2), 
-               STR(?hoofdgroep), STR(?underscore3), STR(?object), 
+  BIND (CONCAT(STR(?status), STR(?underscore), STR(?discipline), STR(?underscore2),
+               STR(?hoofdgroep), STR(?underscore3), STR(?object),
                IF(BOUND(?subobject01), CONCAT(STR(?underscore4), STR(?subobject01)), ""),
                IF(BOUND(?subobject02), CONCAT(STR(?underscore5), STR(?subobject02)), ""),
                IF(BOUND(?subobject03), CONCAT(STR(?underscore6), STR(?subobject03)), ""),
