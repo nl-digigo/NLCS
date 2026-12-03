@@ -43,6 +43,7 @@ De symbolen, lijntypes en arceringen die in de software kunnen worden ingeladen:
 * [Lijntypes](https://github.com/nl-digigo/NLCS/tree/acceptance/lijntypes)
 * [Arceringen](https://github.com/nl-digigo/NLCS/tree/acceptance/arcering)
 * [Font](https://github.com/nl-digigo/NLCS/tree/acceptance/font)
+* [Pentabellen](https://github.com/nl-digigo/NLCS/tree/acceptance/plotinstellingen)
 
 
 ## Beheer
