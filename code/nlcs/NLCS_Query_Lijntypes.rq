@@ -33,20 +33,25 @@ WHERE {
     ?faseProperty skos:prefLabel "Fase" .
   }
 
+  # Verwijder ALLEEN de leidende fase-prefix. "^" verankert aan het begin, zodat een
+  # "V-" die ook in de hoofdgroep (BV-, OV-) of object-code (GV-, CV-) zit NIET
+  # per ongeluk wordt weggehaald (anders werd V-BV-GELEIDEBARRIER-SO -> BGELEIDEBARRIER).
   BIND (IF (
-        BOUND(?fase) && CONTAINS(?omschrijving, CONCAT(?fase, "-")), 
-        REPLACE(?omschrijving, CONCAT(?fase, "-"), ""),
+        BOUND(?fase) && STRSTARTS(?omschrijving, CONCAT(?fase, "-")),
+        REPLACE(?omschrijving, CONCAT("^", ?fase, "-"), ""),
         ?omschrijving) AS ?nameWithoutFase)
-  
+
+  # Verwijder ALLEEN de leidende hoofdgroep-prefix.
   BIND (IF (
-        BOUND(?hoofdgroep) && CONTAINS(?nameWithoutFase, CONCAT(?hoofdgroep, "-")),
-        REPLACE(?nameWithoutFase, CONCAT(?hoofdgroep, "-"), ""),
+        BOUND(?hoofdgroep) && STRSTARTS(?nameWithoutFase, CONCAT(?hoofdgroep, "-")),
+        REPLACE(?nameWithoutFase, CONCAT("^", ?hoofdgroep, "-"), ""),
         ?nameWithoutFase) AS ?nameWithoutFaseHoofdgroep)
-  
+
+  # Verwijder ALLEEN de afsluitende optie-suffix. "$" verankert aan het eind.
   BIND(
       IF(
-        BOUND(?optie) && CONTAINS(?nameWithoutFaseHoofdgroep, CONCAT("-", ?optie)),
-        REPLACE(?nameWithoutFaseHoofdgroep, CONCAT("-", ?optie), ""),
+        BOUND(?optie) && STRENDS(?nameWithoutFaseHoofdgroep, CONCAT("-", ?optie)),
+        REPLACE(?nameWithoutFaseHoofdgroep, CONCAT("-", ?optie, "$"), ""),
         ?nameWithoutFaseHoofdgroep) AS ?finalCleanName)
 
 } ORDER BY ?id ?lijntypeURI
