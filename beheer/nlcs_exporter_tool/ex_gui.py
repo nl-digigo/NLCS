@@ -17,6 +17,19 @@ from tkinter import filedialog, messagebox, ttk
 
 import ex_core
 
+# Gedeelde Laces-tokenopslag (Windows Credential Manager). Bij de frozen .exe
+# meegebundeld; als los script terugval op ../nlcs_token.
+try:
+    import nlcs_cred
+except ImportError:
+    import sys
+    sys.path.insert(0, os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "..", "nlcs_token"))
+    try:
+        import nlcs_cred
+    except ImportError:
+        nlcs_cred = None
+
 
 class App(ttk.Frame):
     # mode bepaalt welke tabbladen zichtbaar zijn:
@@ -106,6 +119,18 @@ class App(ttk.Frame):
         ttk.Label(endf, foreground="#777",
                   text="bijv. https://hub.laces.tech/…/nlcs-test/versions/5-2-2/sparql"
                   ).pack(anchor="w", padx=4, pady=(2, 0))
+        # Token vóór-invullen uit de Windows-kluis op basis van de omgeving
+        # (/test/ /acceptance/ /live/) in de link. Zie skill /nlcs-token.
+        kluis = ttk.Frame(endf)
+        kluis.pack(fill="x", padx=4, pady=(4, 0))
+        self.pub_token_status = tk.StringVar(value="")
+        ttk.Button(kluis, text="Token uit kluis laden",
+                   command=lambda: self._pub_prefill_token(force=True)
+                   ).pack(side="left")
+        ttk.Label(kluis, textvariable=self.pub_token_status, foreground="#007e84"
+                  ).pack(side="left", padx=8)
+        if nlcs_cred is not None:
+            self.ep_var.trace_add("write", self._pub_prefill_token)
 
         verf = ttk.LabelFrame(parent, text="Versielabel (in bestandsnamen)", padding=8)
         verf.pack(fill="x", pady=(8, 0))
@@ -160,6 +185,29 @@ class App(ttk.Frame):
         self.run_btn = ttk.Button(act, text="Exporteren", command=self.on_run)
         self.run_btn.pack(side="left")
         self._run_buttons.append(self.run_btn)
+
+    def _pub_prefill_token(self, *_, force=False):
+        """Vul Token-ID + wachtwoord uit de Windows-kluis op basis van de
+        omgeving (test/acceptance/live) in de endpointlink. Auto bij typen
+        (alleen als het tokenveld leeg is); met de knop altijd (force)."""
+        if nlcs_cred is None:
+            return
+        env = nlcs_cred.detect_env(self.ep_var.get())
+        if not env:
+            if force:
+                self.pub_token_status.set(
+                    "Geen omgeving (/test/ /acceptance/ /live/) in de link herkend.")
+            return
+        key, secret = nlcs_cred.load_token(env)
+        if key and secret:
+            if force or not self.token_var.get().strip():
+                self.token_var.set(key)
+                self.pw_var.set(secret)
+                self.pub_token_status.set(f"Token voor '{env}' uit de kluis geladen.")
+        elif force:
+            self.pub_token_status.set(
+                f"Geen token in de kluis voor '{env}'. Zet klaar met /nlcs-token "
+                f"of vul handmatig in.")
 
     # -- tab 2: BGT-mapping ------------------------------------------------
     def _build_bgt(self, parent):

@@ -1,6 +1,9 @@
-# build.ps1 - Bouw de Exporter tot TWEE losse .exe's (twee families):
-#   dist\NLCS-Exporter.exe       (rode E)  - alleen NLCS-publicatie
+# build.ps1 - Bouw de Mapping-Exporter tot één .exe:
 #   dist\Mapping-Exporter.exe    (blauwe E) - BGT, GWSW, classificatie-RI
+#
+# De NLCS-publicatie-export is opgevolgd door de console-tool NLCS-Query.exe
+# (beheer\nlcs_query\, een skill per query); het oude NLCS-Exporter-GUI-target
+# is daarom verwijderd.
 #
 # Gebruik (vanuit deze map):
 #     powershell -ExecutionPolicy Bypass -File .\build.ps1
@@ -20,7 +23,6 @@ if ($LASTEXITCODE -ne 0) { Write-Error "pip install mislukte." }
 
 # (naam, entrypoint, icoon)
 $targets = @(
-    @{ name = "NLCS-Exporter";    entry = "main_nlcs.py";    icon = "E-red.ico"  },
     @{ name = "Mapping-Exporter"; entry = "main_mapping.py"; icon = "E-blue.ico" }
 )
 
@@ -35,6 +37,8 @@ foreach ($t in $targets) {
         --onefile `
         --windowed `
         --name $t.name `
+        --paths "..\nlcs_token" `
+        --hidden-import nlcs_cred `
         @iconArgs `
         $t.entry
     if ($LASTEXITCODE -ne 0) { Write-Error "PyInstaller-build van $($t.name) mislukte." }

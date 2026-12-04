@@ -41,6 +41,9 @@ GROUP_ORDER = [
     "Issues",
     "Expertoverzichten maken",
     "Respecs maken",
+    "NLCS-Object",
+    "Query's",
+    "Changelogs en viewer",
     "Overig",
 ]
 DEFAULT_GROUP = "Overig"
