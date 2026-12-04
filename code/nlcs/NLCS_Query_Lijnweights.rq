@@ -37,5 +37,12 @@ WHERE {
   	?lijnweightURI ?microstationProperty ?microstation .
     ?microstationProperty skos:prefLabel "MicrostationNummer" .
   }
-  ?lijnweightURI schema:unitText ?unit .
+  # Unit staat niet als schema:unitText in de data, maar als owl:hasValue-restrictie
+  # waar elk lijnweight-concept onder hangt (het concept met prefLabel "mm").
+  # OPTIONAL zodat een ontbrekende unit nooit de hele tabel leegmaakt.
+  OPTIONAL {
+    ?lijnweightURI rdfs:subClassOf ?unitRestriction .
+    ?unitRestriction owl:hasValue ?unitURI .
+    ?unitURI skos:prefLabel ?unit .
+  }
 } ORDER BY ?id ?lijnweightURI
