@@ -38,19 +38,25 @@ WHERE {
     ?symboolURI schema:url ?fileURL .
   }
 
+  # Verwijder ALLEEN de leidende fase-prefix. "^" verankert aan het begin, zodat een
+  # "V-" of "B-" die ook verderop in de naam voorkomt (bv. in SO-V- oftewel "SOV-", of
+  # in "_B-SO") NIET per ongeluk wordt weggehaald. Anders werd V-SOV-GRONDSPOT-SO ->
+  # SOGRONDSPOT en B-SVW-..._C07_B-SO -> ..._C07_SO.
   BIND (IF (
-    (BOUND(?fase) && CONTAINS(?symbool, CONCAT(?fase, "-"))),
-    REPLACE(?symbool, CONCAT(?fase, "-"), ""),
+    BOUND(?fase) && STRSTARTS(?symbool, CONCAT(?fase, "-")),
+    REPLACE(?symbool, CONCAT("^", ?fase, "-"), ""),
     ?symbool) AS ?nameWithoutFase)
-  
+
+  # Verwijder ALLEEN de leidende sbibliotheek-prefix.
   BIND (IF (
-    CONTAINS(?nameWithoutFase, CONCAT(?sbibliotheek, "-")),
-    REPLACE(?nameWithoutFase, CONCAT(?sbibliotheek, "-"), ""),
+    STRSTARTS(?nameWithoutFase, CONCAT(?sbibliotheek, "-")),
+    REPLACE(?nameWithoutFase, CONCAT("^", ?sbibliotheek, "-"), ""),
     ?nameWithoutFase) AS ?nameWithoutFaseSbibliotheek)
 
+  # Verwijder ALLEEN de afsluitende optie-suffix. "$" verankert aan het eind.
   BIND (IF (
-    BOUND(?optie) && CONTAINS(?nameWithoutFaseSbibliotheek, CONCAT("-", ?optie)),
-    REPLACE(?nameWithoutFaseSbibliotheek, CONCAT("-", ?optie), ""),
+    BOUND(?optie) && STRENDS(?nameWithoutFaseSbibliotheek, CONCAT("-", ?optie)),
+    REPLACE(?nameWithoutFaseSbibliotheek, CONCAT("-", ?optie, "$"), ""),
     ?nameWithoutFaseSbibliotheek) AS ?finalCleanName)
 
 } ORDER BY ?id ?symboolURI

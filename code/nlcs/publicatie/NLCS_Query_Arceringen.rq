@@ -8,6 +8,16 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 PREFIX schema: <https://schema.org/>
 
 # Retrieves all Arcering information and stores it in the familiar Excel/CSV format from the SQL database
+#
+# ?searchterm = het volledige prefLabel van de directe ouder-groep van de
+# leaf-arcering. Voorbeelden:
+#   leaf "ACO-HOUT_01-SODMM"          -> groep "ACO-HOUT"
+#   leaf "AGR-PLANTGATVERBETERING_01-SO" -> groep "AGR-PLANTGATVERBETERING"
+#   leaf "AMO-BODEM_KLEI-SOD"         -> groep "AMO-BODEM"
+# We ankeren bewust op de leaf en pakken diens directe ouder, zodat dit ook
+# klopt voor bibliotheken met een extra tussenlaag (bv. ACO: bibliotheek "ACO"
+# -> tussenlaag "ACO" -> groep "ACO-HOUT" -> leaves). De prefix wordt NIET
+# afgeknipt.
 
 SELECT DISTINCT ?searchterm ?arceringURI ?id ?abibliotheekURI ?abibliotheek ?fase ?arcering ?finalCleanName ?optie ?schaal ?vrkl_kort ?vrkl_lang ?fileURL
 WHERE {
@@ -16,28 +26,30 @@ WHERE {
   ?abibliotheekURI rdfs:subClassOf ?ArceringTopConcept .
   ?abibliotheekURI skos:definition ?omschrijving .
   ?abibliotheekURI skos:prefLabel ?abibliotheek .
-  ?arceringTopURI rdfs:subClassOf ?abibliotheekURI .
-  ?arceringTopURI skos:prefLabel ?topArcering .
-  BIND (SUBSTR(REPLACE(?topArcering, ?abibliotheek, ""), 2) AS ?searchterm) .
-  ?arceringURI rdfs:subClassOf+ ?arceringTopURI .
+  # Leaf-arcering: een afstammeling van de bibliotheek zonder eigen subklassen.
+  ?arceringURI rdfs:subClassOf+ ?abibliotheekURI .
   ?arceringURI skos:prefLabel ?arcering .
   FILTER( NOT EXISTS { ?subArcering rdfs:subClassOf ?arceringURI . }) .
+  # searchterm = prefLabel van de directe ouder-groep van de leaf.
+  # Blank-node restricties hebben geen skos:prefLabel en vallen zo vanzelf af.
+  ?arceringURI rdfs:subClassOf ?searchtermURI .
+  ?searchtermURI skos:prefLabel ?searchterm .
   OPTIONAL {
     ?arceringURI ?faseProperty ?fase .
     ?faseProperty skos:prefLabel "Fase" .
-  } 
+  }
   OPTIONAL {
     ?arceringURI ?optieProperty ?optie .
     ?optieProperty skos:prefLabel "Optie" .
-  } 
+  }
   # OPTIONAL {  # no longer optional
     ?arceringURI ?idProperty ?id .
     ?idProperty skos:prefLabel "ID" .
-  # } 
+  # }
   OPTIONAL {
     ?arceringURI ?vrkl_kortProperty ?vrkl_kort .
     ?vrkl_kortProperty skos:prefLabel "VRKL_KORT" .
-  } 
+  }
   OPTIONAL {
     ?arceringURI ?vrkl_langProperty ?vrkl_lang .
     ?vrkl_langProperty skos:prefLabel "VRKL_LANG" .
@@ -45,16 +57,16 @@ WHERE {
   OPTIONAL {
     ?arceringURI ?schaalProperty ?schaal .
     ?schaalProperty skos:prefLabel "Schaal" .
-  } 
+  }
   OPTIONAL {
     ?arceringURI schema:url ?fileURL .
-  } 
-  
+  }
+
   BIND (IF (
     (BOUND(?fase) && CONTAINS(?arcering, CONCAT(?fase, "-"))),
     REPLACE(?arcering, CONCAT(?fase, "-"), ""),
     ?arcering) AS ?nameWithoutFase)
-  
+
   BIND (IF (
     CONTAINS(?nameWithoutFase, CONCAT(?abibliotheek, "-")),
     REPLACE(?nameWithoutFase, CONCAT(?abibliotheek, "-"), ""),
