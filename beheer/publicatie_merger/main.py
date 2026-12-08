@@ -16,6 +16,11 @@ def _headless(argv) -> int:
     import os
 
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    # Zorg dat de buurmodules importeren, ook in isolated mode (python -I haalt de
+    # scriptmap uit sys.path).
+    _here = os.path.dirname(os.path.abspath(__file__))
+    if _here not in sys.path:
+        sys.path.insert(0, _here)
     import pm_auto
     import pm_core
 
@@ -24,6 +29,12 @@ def _headless(argv) -> int:
         i = argv.index("--out")
         if i + 1 < len(argv):
             out = argv[i + 1]
+
+    version = None
+    if "--version" in argv:
+        i = argv.index("--version")
+        if i + 1 < len(argv):
+            version = argv[i + 1].strip()
 
     urls = pm_auto.read_testlijst()
     if not urls:
@@ -39,11 +50,17 @@ def _headless(argv) -> int:
         return 2
 
     if not out:
-        out = pm_core.DEFAULT_OUTPUT
-        if not os.path.isabs(out):
+        default = pm_core.DEFAULT_OUTPUT
+        if not os.path.isabs(default):
             here = os.path.dirname(os.path.abspath(__file__))
             root = os.path.abspath(os.path.join(here, "..", ".."))
-            out = os.path.normpath(os.path.join(root, out))
+            default = os.path.normpath(os.path.join(root, default))
+        if version:
+            # merged_publications-<versie>.ttl in dezelfde map
+            base = os.path.dirname(default)
+            out = os.path.join(base, f"merged_publications-{version}.ttl")
+        else:
+            out = default
 
     graph = pm_core.merge_publications(urls, key, secret)
     pm_core.save_graph(graph, out)
