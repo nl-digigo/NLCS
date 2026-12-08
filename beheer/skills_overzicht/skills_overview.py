@@ -43,7 +43,7 @@ DEFAULT_CATEGORY = "Overig"
 SUBGROUP_ORDER = {
     "Generiek": ["Agenda's en verslagen", "Issues", "Documenten", "Beheer", "Overig"],
     "NLCS Tekenstandaard": ["Query's", "Genereren (.lin/.pat)", "Controles",
-                            "Overzichten", "Overig"],
+                            "Overzichten", "Changelogs en viewer", "Overig"],
     "NLCS Objectgericht": ["Query's", "Changelogs en viewer", "Overig"],
     "Overig": ["Overig"],
 }

@@ -2,7 +2,8 @@
 #     dist\NLCS-Query.exe
 #
 # Subcommando's (zie nlcs_query.py): <onderwerp> (11 tabellen), all-objects,
-# objecten --hoofdgroep <HG>, lin, pat. Login via de Windows-kluis (nlcs_cred).
+# objecten --hoofdgroep <HG>, lin. Login via de Windows-kluis (nlcs_cred).
+# (.pat gaat incrementeel via de aparte pat-generator-tool.)
 #
 # Gebruik (vanuit deze map):  .\build.ps1
 

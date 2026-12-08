@@ -16,7 +16,8 @@ Subcommando's:
                         -> <onderwerp>-<versie>.csv (de NLCS_Query_*.rq live uit de repo)
   all-objects           alle objecten, ALTIJD alle hoofdgroepen -> all-objects-<versie>.csv
   objecten --hoofdgroep <HG>   objectentabellen/objecten-<HG>-<versie>.csv
-  lin | pat             .lin resp. .pat (+ losse .pat per arcering) uit een versioned endpoint
+  lin                   lijntypes -> .lin uit een versioned endpoint
+                        (.pat gaat incrementeel via de aparte pat-generator-tool)
 
 Gemeenschappelijke args: --endpoint (verplicht, http mag -> https+/sparql),
 --version (default 5-2), --out-dir (default ...NLCSacc/tabellen; overschrijfbaar).
@@ -38,6 +39,8 @@ except ImportError:
 
 DEFAULT_VERSION = "5-2"
 DEFAULT_OUTDIR = r"C:\Users\100289\OneDrive - CROW\Documents\GitHub\NLCSacc\tabellen"
+# De .lin hoort in NLCSacc/lijntypes/ (niet bij de CSV-tabellen).
+LIN_OUTDIR = os.path.join(os.path.dirname(DEFAULT_OUTDIR), "lijntypes")
 
 SUBJECTS = [
     "abibliotheken", "arceringen", "bewerkingen", "disciplines", "hoofdgroepen",
@@ -46,12 +49,9 @@ SUBJECTS = [
 HOOFDGROEPEN_QUERY = "NLCS_Query_Hoofdgroepen.rq"
 OBJECT_PLACEHOLDER = '"?hoofdgroepCode"'
 
-# LIN/PAT-queries (los te draaien), relatief aan de repo-root.
+# LIN-query (los te draaien), relatief aan de repo-root.
 LIN_QUERY_REL = os.path.join("beheer", "generateLIN-PATfiles", "resources",
                              "retrieveLinetypeInfo.rq")
-PAT_QUERY_REL = os.path.join("beheer", "generateLIN-PATfiles", "resources",
-                             "retrieveArceringInfo.rq")
-ARCERINGEN_SUBDIR = "arceringen"
 OBJECTEN_SUBDIR = "objectentabellen"
 
 # Ingebedde objecten-query (classic, split-publicatie met leesbare property-URI's;
@@ -278,10 +278,10 @@ def _parse_hoofdgroep_codes(csv_text: str) -> list:
     return sorted(codes)
 
 
-def _prep(args):
+def _prep(args, default_outdir=None):
     endpoint = nlcs_sparql.normalize_endpoint(args.endpoint)
     repo = default_repo_root()
-    out_dir = args.out_dir or DEFAULT_OUTDIR
+    out_dir = args.out_dir or default_outdir or DEFAULT_OUTDIR
     print(f"Endpoint:   {endpoint}")
     print(f"Uitvoermap: {out_dir}")
     key, secret = nlcs_sparql.get_credentials(endpoint)
@@ -364,6 +364,23 @@ def _clean_csv(text: str) -> str:
     return text.replace("\r\n", "\n").replace("\n\n", "\n")
 
 
+def _read_central_version(repo: str, standaard: str = "tekenstandaard",
+                          fallback: str = DEFAULT_VERSION) -> str:
+    """Huidige versie uit het centrale versiebestand
+    (beheer/versies/huidige-versies.txt, sleutel bv. 'tekenstandaard'). Zo volgt de .lin
+    de NLCS-conventie (bv. 5-2) i.p.v. het build-nummer uit de endpointlink."""
+    path = os.path.join(repo, "beheer", "versies", "huidige-versies.txt")
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            for line in f:
+                m = re.match(r"\s*([^=\s]+)\s*=\s*(\S+)", line)
+                if m and m.group(1).strip().lower() == standaard:
+                    return m.group(2).strip()
+    except OSError:
+        pass
+    return fallback
+
+
 def _derive_type_version(endpoint: str, fallback: str = ""):
     type_pub = "definitief"
     try:
@@ -383,8 +400,13 @@ def _derive_type_version(endpoint: str, fallback: str = ""):
 
 
 def cmd_lin(args) -> int:
-    endpoint, repo, out_dir, key, secret = _prep(args)
-    type_pub, version = _derive_type_version(endpoint, args.version)
+    # Standaard naar NLCSacc/lijntypes/ (tenzij --out-dir meegegeven).
+    endpoint, repo, out_dir, key, secret = _prep(args, LIN_OUTDIR)
+    # type (concept/definitief) uit de link; versie volgens conventie uit het centrale
+    # versiebestand (bv. 5-2), NIET het build-nummer uit de link.
+    type_pub, _build = _derive_type_version(endpoint, args.version)
+    version = _read_central_version(repo, "tekenstandaard", args.version)
+    print(f"Type/versie: {type_pub} / {version}  (versie uit centraal versiebestand)")
     qpath = os.path.join(repo, LIN_QUERY_REL)
     if not os.path.isfile(qpath):
         print(f"FOUT: LIN-query niet gevonden: {qpath}", file=sys.stderr)
@@ -406,40 +428,6 @@ def cmd_lin(args) -> int:
     with open(dest, "w", encoding="utf-8") as f:
         f.write("\n".join(lines).lstrip("\n"))
     print(f"\nOK: {os.path.basename(dest)}  ({len(rows)} lijntypes) -> {dest}")
-    return 0
-
-
-def cmd_pat(args) -> int:
-    endpoint, repo, out_dir, key, secret = _prep(args)
-    type_pub, version = _derive_type_version(endpoint, args.version)
-    qpath = os.path.join(repo, PAT_QUERY_REL)
-    if not os.path.isfile(qpath):
-        print(f"FOUT: PAT-query niet gevonden: {qpath}", file=sys.stderr)
-        return 2
-    txt = nlcs_sparql.run_sparql(endpoint, _read_text(qpath), key, secret)
-    rows = list(csv.DictReader(io.StringIO(_clean_csv(txt))))
-    head = (f";;\n;;pat definitie/bestand gegenereerd uit de NLCS database versie "
-            f"{type_pub}-{version}\n;;")
-    allpat = head
-    pat_dir = os.path.join(out_dir, ARCERINGEN_SUBDIR)
-    os.makedirs(pat_dir, exist_ok=True)
-    n = 0
-    for r in rows:
-        name = (r.get("tgtArceringName") or "").strip()
-        kort = (r.get("tgtArceringVRKL_KORT") or "").strip()
-        lang = (r.get("tgtArceringVRKL_LANG") or "").strip()
-        if not name:
-            continue
-        block = f"\n*{name},{kort}\n{lang}\n".replace(" ", "\n")
-        allpat += block
-        safe = name.replace("/", "_").replace("\\", "_")
-        with open(os.path.join(pat_dir, f"{safe}.pat"), "w", encoding="utf-8") as f:
-            f.write(head + block)
-        n += 1
-    dest = os.path.join(out_dir, "NLCS-allPatInOne.pat")
-    with open(dest, "w", encoding="utf-8") as f:
-        f.write(allpat)
-    print(f"\nOK: NLCS-allPatInOne.pat + {n} losse .pat in {ARCERINGEN_SUBDIR}/ -> {out_dir}")
     return 0
 
 
@@ -480,10 +468,6 @@ def main() -> int:
     p = sub.add_parser("lin", help="Lijntypes -> .lin (versioned endpoint).")
     _add_common(p)
     p.set_defaults(func=cmd_lin)
-
-    p = sub.add_parser("pat", help="Arceringen -> .pat (versioned endpoint).")
-    _add_common(p)
-    p.set_defaults(func=cmd_pat)
 
     args = ap.parse_args()
     return args.func(args)

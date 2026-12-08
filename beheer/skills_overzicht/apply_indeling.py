@@ -33,6 +33,7 @@ MAPPING = {
     "verslag-expert":         (G, "Agenda's en verslagen"),
     "issue-samenvatting":     (G, "Issues"),
     "mail-feedback":          (G, "Issues"),
+    "issue-aanmaken":         (G, "Issues"),
     "respec-nieuw":           (G, "Documenten"),
     "respec-word":            (G, "Documenten"),
     "reviewversie":           (G, "Documenten"),
@@ -55,19 +56,20 @@ MAPPING = {
     "query-disciplines":      (T, "Query's"),
     "query-statussen":        (T, "Query's"),
     "query-bewerkingen":      (T, "Query's"),
+    "query-all-objects":      (T, "Query's"),
+    "query-objecten":         (T, "Query's"),
+    "query-objectentabellen": (T, "Query's"),
+    "nlcs-laagnamen":         (T, "Query's"),
     "query-lin":              (T, "Genereren (.lin/.pat)"),
-    "query-pat":              (T, "Genereren (.lin/.pat)"),
     "pat-generator":          (T, "Genereren (.lin/.pat)"),
     "check-symbolen":         (T, "Controles"),
     "check-lijntypes":        (T, "Controles"),
     "check-arceringen":       (T, "Controles"),
     "lijndiktes-overzicht":   (T, "Overzichten"),
+    "changelog-objecten":     (T, "Changelogs en viewer"),
+    "publicatie-changelog":   (T, "Changelogs en viewer"),
     # --- NLCS Objectgericht ----------------------------------------------
-    "query-objecten":         (O, "Query's"),
-    "query-objectentabellen": (O, "Query's"),
-    "query-all-objects":      (O, "Query's"),
-    "nlcs-laagnamen":         (O, "Query's"),
-    "changelog-objecten":     (O, "Changelogs en viewer"),
+    # (nog leeg; de Objectstandaard komt later)
 }
 
 

@@ -20,6 +20,12 @@ def _arg(argv, name):
 
 
 def _headless(argv) -> int:
+    import os
+    # Zorg dat buurmodules importeren, ook in isolated mode (python -I haalt de
+    # scriptmap uit sys.path).
+    _here = os.path.dirname(os.path.abspath(__file__))
+    if _here not in sys.path:
+        sys.path.insert(0, _here)
     import pat_core
 
     endpoint = _arg(argv, "--endpoint") or pat_core.read_endpoint()
