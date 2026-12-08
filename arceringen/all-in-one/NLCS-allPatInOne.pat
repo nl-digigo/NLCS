@@ -1,5 +1,5 @@
 ;;
-;;pat definitie/bestand gegenereerd uit de NLCS database versie concept-5-2-12
+;;pat definitie/bestand gegenereerd uit de NLCS database versie 5-2
 ;;
 *ACO-BALLAST_01-SODMM,ballast01
 45,0,0,0,5.715
@@ -1088,6 +1088,10 @@
 90,.2,.3,.6,.4,.1,-1.1
 45,.1,.4,-2.6870057685,.1414213562,.707106781,-2.68700577
 135,.2,.4,2.6870057685,.1414213562,.707106781,-2.68700577
+
+*AOG-BELEMMERING_LEIDINGSTR-SO,belemmeringleidingstrook
+80,0,0,0,0.4
+100,0,0,0,0.2
 
 *AOG-BELEMMERING_LEIDINGSTR-SOD,belemmeringleidingstrook
 80,0,0,0,0.4
