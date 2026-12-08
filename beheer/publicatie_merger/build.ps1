@@ -25,6 +25,19 @@ if (-not (Test-Path $merger)) {
     Write-Error "publication_merger.py niet gevonden op $merger"
 }
 
+# merger-testlijst (publicatieversies) meebundelen
+$testlijst = Join-Path $PSScriptRoot "merger-testlijst"
+if (-not (Test-Path $testlijst)) {
+    Write-Error "merger-testlijst niet gevonden op $testlijst"
+}
+
+# nlcs_cred.py (Windows-kluis, zelfde login als de andere skills) meebundelen
+$cred = Join-Path $PSScriptRoot "..\nlcs_token\nlcs_cred.py"
+$cred = [System.IO.Path]::GetFullPath($cred)
+if (-not (Test-Path $cred)) {
+    Write-Error "nlcs_cred.py niet gevonden op $cred"
+}
+
 # Oude build opruimen
 Remove-Item -Recurse -Force build, "NLCS-Publicatie-Merger.spec" -ErrorAction SilentlyContinue
 Remove-Item -Force "dist\NLCS-Publicatie-Merger.exe" -ErrorAction SilentlyContinue
@@ -45,6 +58,8 @@ elseif (Test-Path "digigo.ico") { $iconArgs = @("--icon", "digigo.ico") }
     --collect-all requests `
     --copy-metadata requests `
     --add-data "$merger;." `
+    --add-data "$testlijst;." `
+    --add-data "$cred;." `
     --add-data "geel.ico;." `
     --add-data "M-red.ico;." `
     @iconArgs `

@@ -16,6 +16,7 @@ import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
+import pm_auto
 import pm_core
 
 
@@ -41,6 +42,7 @@ class App(ttk.Frame):
         self._busy = False
         self.names: list[str] = []
         self._build()
+        self._autoload()
         self.after(120, self._poll)
 
     # -- opbouw ------------------------------------------------------------
@@ -48,9 +50,10 @@ class App(ttk.Frame):
         ttk.Label(self, text="NLCS publicaties samenvoegen",
                   font=("Segoe UI", 13, "bold")).pack(anchor="w")
         ttk.Label(self, foreground="#555",
-                  text="Log in met je Laces token-id + wachtwoord, kies de "
-                       "basis-URL en de op te nemen publicaties, en klik "
-                       "'Samenvoegen'. Inloggegevens worden niet opgeslagen."
+                  text="De publicatielijst (merger-testlijst) en de login (uit de "
+                       "Windows-kluis, /nlcs-token) worden automatisch geladen — "
+                       "klik gewoon op 'Samenvoegen'. Alles hieronder is desgewenst "
+                       "aan te passen. Inloggegevens worden niet opgeslagen."
                   ).pack(anchor="w", pady=(0, 10))
 
         # Inloggen
@@ -155,6 +158,35 @@ class App(ttk.Frame):
         self.log.pack(side="left", fill="both", expand=True)
         ls.pack(side="right", fill="y")
 
+    # -- automatisch laden (testlijst + kluis-token) -----------------------
+    def _autoload(self) -> None:
+        """Vul de publicatielijst uit `merger-testlijst` en de login uit de
+        Windows-kluis, zodat de gebruiker alleen nog 'Samenvoegen' hoeft te klikken.
+        Faalt er iets, dan blijft de handmatige invoer gewoon bruikbaar."""
+        # 1. Publicatielijst uit merger-testlijst (volledige, versioned URL's).
+        try:
+            urls = pm_auto.read_testlijst()
+        except Exception as exc:  # noqa: BLE001
+            urls = []
+            self._logmsg(f"merger-testlijst niet geladen: {exc}")
+        if urls:
+            self._set_names(urls)  # volledige URL's -> direct gebruikt (bevatten '://')
+            self._logmsg(f"{len(urls)} publicatie(s) geladen uit merger-testlijst.")
+
+        # 2. Login uit de Windows-kluis (op basis van de omgeving in de eerste URL).
+        key, secret = pm_auto.vault_token(urls or pm_core.PUBLICATIONS)
+        env = pm_auto.env_of(urls or pm_core.PUBLICATIONS)
+        if key and secret:
+            self.token_var.set(key)
+            self.pw_var.set(secret)
+            self.status_var.set(f"Klaar — token ({env or '?'}) uit de Windows-kluis. "
+                                "Klik 'Samenvoegen'.")
+            self._logmsg(f"Login: token voor omgeving '{env}' geladen uit de "
+                         "Windows-kluis (zie /nlcs-token).")
+        else:
+            self._logmsg("Geen token in de Windows-kluis gevonden — vul handmatig in "
+                         "of draai eerst /nlcs-token.")
+
     # -- helpers -----------------------------------------------------------
     def _toggle_pw(self) -> None:
         self.pw_entry.configure(show="" if self.show_pw.get() else "*")
@@ -177,7 +209,11 @@ class App(ttk.Frame):
 
     def _reset_names(self) -> None:
         self.base_var.set(self._default_base())
-        self._set_names(self._default_names())
+        try:
+            urls = pm_auto.read_testlijst()
+        except Exception:  # noqa: BLE001
+            urls = []
+        self._set_names(urls or self._default_names())
 
     def _add_name(self) -> None:
         raw = self.add_var.get().strip()

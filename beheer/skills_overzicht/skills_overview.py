@@ -36,17 +36,18 @@ DEFAULT_OUT = (r"C:\Users\100289\OneDrive - CROW\Documents\GitHub"
 
 # Volgorde van de groepen in het overzicht. Skills zonder (herkende) `group:`
 # komen onder "Overig".
-GROUP_ORDER = [
-    "Agenda's en verslagen",
-    "Issues",
-    "Expertoverzichten maken",
-    "Respecs maken",
-    "NLCS-Object",
-    "Query's",
-    "Changelogs en viewer",
-    "Overig",
-]
-DEFAULT_GROUP = "Overig"
+# Twee niveaus: categorie (`group:`) met daaronder een subgroep (`subgroup:`).
+CATEGORY_ORDER = ["Generiek", "NLCS Tekenstandaard", "NLCS Objectgericht", "Overig"]
+DEFAULT_CATEGORY = "Overig"
+
+SUBGROUP_ORDER = {
+    "Generiek": ["Agenda's en verslagen", "Issues", "Documenten", "Beheer", "Overig"],
+    "NLCS Tekenstandaard": ["Query's", "Genereren (.lin/.pat)", "Controles",
+                            "Overzichten", "Overig"],
+    "NLCS Objectgericht": ["Query's", "Changelogs en viewer", "Overig"],
+    "Overig": ["Overig"],
+}
+DEFAULT_SUBGROUP = "Overig"
 
 
 def esc(t) -> str:
@@ -67,7 +68,7 @@ def parse_frontmatter(path: str) -> dict:
     m = re.match(r"^\s*---\s*\n(.*?)\n---\s*\n", text, re.S)
     block = m.group(1) if m else text[:2000]
     out = {}
-    for key in ("name", "description", "group"):
+    for key in ("name", "description", "group", "subgroup"):
         km = re.search(rf"^{key}:\s*(.+?)\s*$", block, re.M)
         if km:
             out[key] = _unquote(km.group(1))
@@ -115,7 +116,13 @@ body{font-family:Calibri,"Segoe UI",Arial,sans-serif;margin:0;background:var(--b
     font-size:1.15rem;font-weight:800;color:var(--ink);display:flex;
     align-items:baseline;gap:10px;}
 .group .count{font-size:.8rem;font-weight:600;color:var(--grey2);}
-.group-block{margin:0 0 34px;}
+.group-block{margin:0 0 26px;}
+.category{margin:0 0 16px;padding:10px 16px;background:var(--black);color:#fff;
+    border-left:8px solid var(--yellow);border-radius:4px;font-size:1.35rem;
+    font-weight:800;display:flex;align-items:baseline;gap:10px;}
+.category .count{font-size:.8rem;font-weight:600;color:var(--yellow);}
+.cat-block{margin:0 0 44px;}
+.cat-block .group-block{padding-left:6px;}
 .site-footer{border-top:4px solid var(--yellow);background:var(--black);color:#cfcfcf;
     padding:14px 30px;font-size:.82rem;}
 .site-footer b{color:var(--yellow);}
@@ -137,29 +144,51 @@ def _card_html(s: dict) -> str:
             f'{exe_html}</div>')
 
 
-def _group_of(s: dict) -> str:
+def _category_of(s: dict) -> str:
     g = (s.get("group") or "").strip()
-    return g if g in GROUP_ORDER else DEFAULT_GROUP
+    return g if g in CATEGORY_ORDER else DEFAULT_CATEGORY
+
+
+def _subgroup_of(s: dict, category: str) -> str:
+    sg = (s.get("subgroup") or "").strip()
+    return sg if sg in SUBGROUP_ORDER.get(category, []) else DEFAULT_SUBGROUP
+
+
+def _ordered_subgroups(category: str, present) -> list:
+    """Subgroepen in vaste volgorde, gevolgd door onbekende (alfabetisch)."""
+    order = SUBGROUP_ORDER.get(category, [])
+    extra = sorted(sg for sg in present if sg not in order)
+    return [sg for sg in order if sg in present] + extra
 
 
 def build_html(skills: list, generated: str) -> str:
-    # Groepeer op group; binnen een groep alfabetisch op naam.
-    by_group = {}
+    # Groepeer op categorie -> subgroep; binnen een subgroep alfabetisch op naam.
+    by_cat: dict = {}
     for s in skills:
-        by_group.setdefault(_group_of(s), []).append(s)
+        cat = _category_of(s)
+        by_cat.setdefault(cat, {}).setdefault(_subgroup_of(s, cat), []).append(s)
 
     blocks = []
-    for group in GROUP_ORDER:
-        items = sorted(by_group.get(group, []), key=lambda x: x.get("name", "").casefold())
-        if not items:
+    for cat in CATEGORY_ORDER:
+        subs = by_cat.get(cat)
+        if not subs:
             continue
-        cards = "".join(_card_html(s) for s in items)
+        total = sum(len(v) for v in subs.values())
+        sub_html = []
+        for sg in _ordered_subgroups(cat, subs):
+            items = sorted(subs[sg], key=lambda x: x.get("name", "").casefold())
+            cards = "".join(_card_html(s) for s in items)
+            sub_html.append(
+                '<section class="group-block">'
+                f'<h3 class="group">{esc(sg)}'
+                f'<span class="count">{len(items)} skill(s)</span></h3>'
+                f'<div class="grid">{cards}</div>'
+                '</section>')
         blocks.append(
-            '<section class="group-block">'
-            f'<h2 class="group">{esc(group)}'
-            f'<span class="count">{len(items)} skill(s)</span></h2>'
-            f'<div class="grid">{cards}</div>'
-            '</section>')
+            '<section class="cat-block">'
+            f'<h2 class="category">{esc(cat)}'
+            f'<span class="count">{total} skill(s)</span></h2>'
+            + "".join(sub_html) + '</section>')
     body = "".join(blocks) if blocks else '<p class="empty">Geen skills gevonden.</p>'
 
     return f"""<!DOCTYPE html>
@@ -205,6 +234,7 @@ def main() -> int:
             "name": name,
             "description": fm.get("description", ""),
             "group": fm.get("group", ""),
+            "subgroup": fm.get("subgroup", ""),
             "exes": find_exes(args.beheer_dir, name),
         })
 
@@ -215,15 +245,19 @@ def main() -> int:
         f.write(build_html(skills, generated))
 
     print(f"OK: {len(skills)} skill(s) in het overzicht.")
-    for group in GROUP_ORDER:
-        items = sorted((s for s in skills if _group_of(s) == group),
-                       key=lambda x: x.get("name", "").casefold())
-        if not items:
+    for cat in CATEGORY_ORDER:
+        cat_items = [s for s in skills if _category_of(s) == cat]
+        if not cat_items:
             continue
-        print(f"  [{group}]")
-        for s in items:
-            exe = (" [" + ", ".join(s["exes"]) + "]") if s["exes"] else ""
-            print(f"    /{s['name']}{exe}")
+        print(f"[{cat}] ({len(cat_items)})")
+        subs: dict = {}
+        for s in cat_items:
+            subs.setdefault(_subgroup_of(s, cat), []).append(s)
+        for sg in _ordered_subgroups(cat, subs):
+            print(f"  [{sg}]")
+            for s in sorted(subs[sg], key=lambda x: x.get("name", "").casefold()):
+                exe = (" [" + ", ".join(s["exes"]) + "]") if s["exes"] else ""
+                print(f"    /{s['name']}{exe}")
     print(f"HTML: {out}")
     return 0
 
