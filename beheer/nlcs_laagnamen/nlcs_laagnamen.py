@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""nlcs_laagnamen — haalt van NLCS-objecten de LAAGNAAM + de CONCEPT-URI op van ÉÉN
-hoofdgroep, rechtstreeks van het NLCS-SPARQL-endpoint (Laces).
+"""nlcs_laagnamen — haalt per NLCS-hoofdgroep de OBJECTENBOOM met de NEUTRALE
+(fase-loze) SYMBOLEN op en schrijft die naar Excel, rechtstreeks van het
+NLCS-SPARQL-endpoint (Laces).
 
 Endpoint-invoer: je geeft de (http-)publicatielink; de tool maakt er https van en
 plakt /sparql erachter.
@@ -14,8 +15,11 @@ Login (Laces access token = key + secret, HTTP Basic-auth):
 Subcommando's:
   hoofdgroepen --endpoint <link>
         Lijst de beschikbare hoofdgroepcodes (met aantal objecten).
-  laagnamen    --endpoint <link> --hoofdgroep <CODE> [--out <bestand.csv>]
-        Laagnaam + concept-URI voor die hoofdgroep (CSV).
+  objectsymbolen --endpoint <link> --hoofdgroep <CODE> [--out <bestand.xlsx> | --out-dir <map>]
+        Objectenboom + neutrale (fase-loze) symbolen (Excel).
+
+Uitvoerlocatie: --out (exact bestand) overschrijft --out-dir (map, autonaam);
+zonder beide gaat objectsymbolen naar de default-map (...NLCSdev/ontwikkeling).
 """
 import argparse
 import base64
@@ -55,77 +59,12 @@ SELECT ?hoofdgroep (COUNT(DISTINCT ?objectURI) AS ?aantal) WHERE {
 } GROUP BY ?hoofdgroep ORDER BY ?hoofdgroep
 """
 
-# %HG% = hoofdgroepcode (gevalideerd op [A-Za-z0-9]).
-Q_LAAGNAMEN = PREFIXES + """
-SELECT DISTINCT ?laagnaam ?objectURI
-WHERE {
-  ?NLCSObjectTopConcept a owl:Class .
-  ?NLCSObjectTopConcept skos:prefLabel "NLCS-object" .
-  ?hoofdgroepURI rdfs:subClassOf ?NLCSObjectTopConcept .
-  ?hoofdgroepURI skos:prefLabel ?hoofdgroep .
-  ?objectURI rdfs:subClassOf+ ?hoofdgroepURI .
-  ?objectURI skos:prefLabel ?omschrijving .
-  FILTER (?hoofdgroep = "%HG%") .
-  OPTIONAL {
-    ?objectURI rdfs:subClassOf ?bnodeStatus .
-    ?bnodeStatus owl:onProperty nlcs:580a54a5-3f8e-4d92-afac-24eb23707884 .
-    OPTIONAL { ?bnodeStatus owl:hasValue/skos:prefLabel ?StatusValue . }
-    BIND( COALESCE(?StatusValue, "*") AS ?status) .
-  }
-  OPTIONAL {
-    ?objectURI rdfs:subClassOf ?bnodeDiscipline .
-    ?bnodeDiscipline owl:onProperty nlcs:d01031dc-9abe-47d3-9656-17185c986709 .
-    OPTIONAL { ?bnodeDiscipline owl:hasValue/skos:prefLabel ?DisciplineValue . }
-    BIND( COALESCE(?DisciplineValue, "**") AS ?discipline) .
-  }
-  OPTIONAL {
-    FILTER(CONTAINS(?omschrijving, "-"))
-    BIND(STRAFTER(?omschrijving, "-") AS ?bewerking)
-  }
-  BIND ("_" AS ?underscore) .
-  BIND ("_" AS ?underscore2) .
-  BIND ("_" AS ?underscore3) .
-  BIND ("_" AS ?underscore4) .
-  BIND ("_" AS ?underscore5) .
-  BIND ("_" AS ?underscore6) .
-  BIND ("_" AS ?underscore7) .
-  BIND ("_" AS ?underscore8) .
-  BIND ("-" AS ?streepje) .
-  BIND (IF(CONTAINS(?omschrijving, "-"), STRBEFORE(?omschrijving, "-"), ?omschrijving) AS ?objectClean) .
-  BIND (STRBEFORE(?objectClean, "_") AS ?objectAttempt) .
-  BIND (IF(?objectAttempt != "", ?objectAttempt, ?objectClean) AS ?object) .
-  BIND (IF(?objectAttempt != "", STRAFTER(?objectClean, "_"), 1/0) AS ?rest) .
-  BIND (STRBEFORE(?rest, "_") AS ?subobject01Attempt) .
-  BIND (IF(?subobject01Attempt != "", ?subobject01Attempt, ?rest) AS ?subobject01) .
-  BIND (IF(?subobject01Attempt != "", STRAFTER(?rest, "_"), 1/0) AS ?rest2) .
-  BIND (STRBEFORE(?rest2, "_") AS ?subobject02Attempt) .
-  BIND (IF(?subobject02Attempt != "", ?subobject02Attempt, ?rest2) AS ?subobject02) .
-  BIND (IF(?subobject02Attempt != "", STRAFTER(?rest2, "_"), 1/0) AS ?rest3) .
-  BIND (STRBEFORE(?rest3, "_") AS ?subobject03Attempt) .
-  BIND (IF(?subobject03Attempt != "", ?subobject03Attempt, ?rest3) AS ?subobject03) .
-  BIND (IF(?subobject03Attempt != "", STRAFTER(?rest3, "_"), 1/0) AS ?rest4) .
-  BIND (STRBEFORE(?rest4, "_") AS ?subobject04Attempt) .
-  BIND (IF(?subobject04Attempt != "", ?subobject04Attempt, ?rest4) AS ?subobject04) .
-  BIND (IF(?subobject04Attempt != "", STRAFTER(?rest4, "_"), 1/0) AS ?rest5) .
-  BIND (STRBEFORE(?rest5, "_") AS ?subobject05Attempt) .
-  BIND (IF(?subobject05Attempt != "", ?subobject05Attempt, ?rest5) AS ?subobject05) .
-  BIND (CONCAT(STR(?status), STR(?underscore), STR(?discipline), STR(?underscore2),
-               STR(?hoofdgroep), STR(?underscore3), STR(?object),
-               IF(BOUND(?subobject01), CONCAT(STR(?underscore4), STR(?subobject01)), ""),
-               IF(BOUND(?subobject02), CONCAT(STR(?underscore5), STR(?subobject02)), ""),
-               IF(BOUND(?subobject03), CONCAT(STR(?underscore6), STR(?subobject03)), ""),
-               IF(BOUND(?subobject04), CONCAT(STR(?underscore7), STR(?subobject04)), ""),
-               IF(BOUND(?subobject05), CONCAT(STR(?underscore8), STR(?subobject05)), ""),
-               IF(BOUND(?bewerking), CONCAT(STR(?streepje), STR(?bewerking)), ""))
-        AS ?laagnaam) .
-}
-ORDER BY ?laagnaam
-"""
-
-# %HG% = hoofdgroepcode. Objecten van de hoofdgroep + hun directe (IRI-)ouderobject
-# (voor de objectenboom / LCA-plaatsing van symbolen).
-Q_OBJECTTREE = PREFIXES + """
-SELECT DISTINCT ?hg ?objectURI ?objLabel ?parentURI WHERE {
+# %HG% = hoofdgroepcode. Objectenboom (object + directe IRI-ouder) PLUS de sobject-
+# zoekterm: de prefLabel van de SYMBOOL-placeholder waar het object via
+# isDescribedBy/onClass naar verwijst (de "zoekfilter-naam"; A...-placeholders zijn
+# arceringen en vallen buiten de "Symbool"-subtree).
+Q_OBJ_SOBJECT = PREFIXES + """
+SELECT DISTINCT ?hg ?objectURI ?objLabel ?parentURI ?sobject WHERE {
   ?top a owl:Class ; skos:prefLabel "NLCS-object" .
   ?hg rdfs:subClassOf ?top ; skos:prefLabel "%HG%" .
   ?objectURI rdfs:subClassOf+ ?hg ; skos:prefLabel ?objLabel .
@@ -134,23 +73,32 @@ SELECT DISTINCT ?hg ?objectURI ?objLabel ?parentURI WHERE {
     ?parentURI rdfs:subClassOf* ?hg .
     FILTER(isIRI(?parentURI))
   }
+  OPTIONAL {
+    ?objectURI rdfs:subClassOf ?bn .
+    ?bn owl:onProperty <https://w3id.org/nen2660/def#isDescribedBy> ; owl:onClass ?ph .
+    ?symtop skos:prefLabel "Symbool" .
+    ?ph rdfs:subClassOf* ?symtop .
+    ?ph skos:prefLabel ?sobject .
+  }
 }
 """
 
-# %HG% = hoofdgroepcode. Per object de NEUTRALE (fase-loze) symbolen: de concrete
-# symbolen ONDER de placeholder/familie (owl:onClass), zonder nlcs:Fase. De
-# gefaseerde B-/N-/V-/T-varianten (met nlcs:Fase) worden bewust overgeslagen.
-Q_SYMBOLEN = PREFIXES + """
-SELECT DISTINCT ?objectURI ?sym ?symLabel WHERE {
+# %HG% = hoofdgroepcode. Per NEUTRAAL (fase-loos) symbool: onder welke object-gekoppelde
+# SYMBOOL-placeholder(s) (sobject-zoekterm) het hangt. Een symbool kan onder meerdere
+# (geneste) placeholders hangen; de toewijzing aan de juiste (langste/diepste) gebeurt in
+# Python. De gefaseerde B-/N-/V-/T-varianten (met nlcs:Fase) worden overgeslagen.
+Q_SYM_PH = PREFIXES + """
+SELECT DISTINCT ?symURI ?symLabel ?phLabel WHERE {
   ?top a owl:Class ; skos:prefLabel "NLCS-object" .
   ?hg rdfs:subClassOf ?top ; skos:prefLabel "%HG%" .
-  ?objectURI rdfs:subClassOf+ ?hg .
-  ?objectURI rdfs:subClassOf ?bn .
+  ?o rdfs:subClassOf+ ?hg .
+  ?o rdfs:subClassOf ?bn .
   ?bn owl:onProperty <https://w3id.org/nen2660/def#isDescribedBy> ; owl:onClass ?ph .
   ?symtop skos:prefLabel "Symbool" .
   ?ph rdfs:subClassOf* ?symtop .
-  ?sym rdfs:subClassOf+ ?ph ; skos:prefLabel ?symLabel .
-  FILTER NOT EXISTS { ?sym nlcs:Fase ?f }
+  ?ph skos:prefLabel ?phLabel .
+  ?symURI rdfs:subClassOf+ ?ph ; skos:prefLabel ?symLabel .
+  FILTER NOT EXISTS { ?symURI nlcs:Fase ?f }
 }
 """
 
@@ -250,38 +198,8 @@ def cmd_hoofdgroepen(args) -> int:
     return 0
 
 
-def cmd_laagnamen(args) -> int:
-    code = args.hoofdgroep.strip()
-    if not re.fullmatch(r"[A-Za-z0-9]{1,8}", code):
-        print("FOUT: hoofdgroepcode mag alleen letters/cijfers bevatten (bv. AL, RI).",
-              file=sys.stderr)
-        return 2
-    endpoint = normalize_endpoint(args.endpoint)
-    print(f"Endpoint:   {endpoint}")
-    print(f"Hoofdgroep: {code}")
-    key, secret = get_credentials(endpoint)
-    query = Q_LAAGNAMEN.replace("%HG%", code)
-    out = run_sparql(endpoint, query, key, secret)
-    header, data = _parse_csv(out)
-    if args.out:
-        with open(args.out, "w", encoding="utf-8", newline="") as f:
-            f.write(out if out.endswith("\n") else out + "\n")
-        print(f"\n{len(data)} rij(en) geschreven naar: {args.out}")
-    else:
-        print()
-        sys.stdout.write(out if out.endswith("\n") else out + "\n")
-    # korte preview naar stderr zodat stdout zuivere CSV blijft bij --out leeg
-    for r in data[:10]:
-        laag = r[0] if r else ""
-        uri = r[1] if len(r) > 1 else ""
-        print(f"  {laag}   <{uri}>", file=sys.stderr)
-    if len(data) > 10:
-        print(f"  ... (+{len(data) - 10} meer)", file=sys.stderr)
-    print(f"Totaal: {len(data)} object(en) in hoofdgroep {code}.", file=sys.stderr)
-    return 0
-
-
-DEFAULT_OUTDIR = r"C:\Users\100289\OneDrive - CROW\Documents\GitHub\NLCSacc\tabellen"
+DEFAULT_OUTDIR = (r"C:\Users\100289\OneDrive - CROW\Documents\GitHub"
+                  r"\NLCSdev\ontwikkeling")
 
 
 def _objectnaam(hg: str, label: str) -> str:
@@ -298,11 +216,63 @@ def _objectnaam(hg: str, label: str) -> str:
     return naam
 
 
+def _bovenliggend(naam: str) -> str:
+    """Het bovenliggende object volgens de laagnaam-opbouw: alles vóór het laatste "_"
+    (elke extra `_`-sectie is een niveau dieper). Het eerste niveau zonder "_"
+    (bv. VH-BEDRIJFSVLOERPLAAT) heeft geen bovenliggend object en geeft ""."""
+    i = naam.rfind("_")
+    return naam[:i] if i != -1 else ""
+
+
+def _strip_s(name: str) -> str:
+    """Haal de leidende S van de sbibliotheek uit de symboolnaam (SVH- -> VH-)."""
+    return name[1:] if name[:1] == "S" else name
+
+
+def _matcht(symdisp: str, objnaam: str) -> bool:
+    """Begint de (S-loze) symboolnaam bij de objectnaam, op een naamgrens?"""
+    return (symdisp == objnaam
+            or symdisp.startswith(objnaam + "_")
+            or symdisp.startswith(objnaam + "-"))
+
+
+_OPTIE_SUFFIX = re.compile(r"-[^-_]+$")   # een eind-optie (bv. -SO), zonder underscore
+_NUM_TOEV = re.compile(r"(?:_\d+)+")      # alleen nummer-segmenten, bv. _01 of _01_02
+
+
+def _toevoeging(symdisp: str, objnaam: str):
+    """Het stuk van de (S-loze) symboolnaam NA de objectnaam, met de optie (-SO e.d.)
+    eraf. None als de symboolnaam niet bij de objectnaam begint; "" als het symbool
+    (op de optie na) exact de objectnaam is."""
+    if not _matcht(symdisp, objnaam):
+        return None
+    rest = symdisp[len(objnaam):]          # bv. "_01-SO", "_01_KL-SO", "-SO" of ""
+    return _OPTIE_SUFFIX.sub("", rest)     # optie eraf -> "_01", "_01_KL", "" ...
+
+
+def _is_overbodig(symdisp: str, objnaam) -> bool:
+    """Voegt het symbool niets toe en hoeft het dus niet in de tabel?
+    - De symboolnaam (op de optie na) eindigt op `_KL` → de klein-variant, altijd eruit,
+      ongeacht of hij bij de objectnaam past.
+    - Of de toevoeging t.o.v. de objectnaam bestaat alleen uit nummer-segmenten
+      (`_01`, `_02`, ...). Een lege toevoeging (symbool == objectnaam) telt niet mee.
+    objnaam mag None zijn (hoofdgroep-niveau): dan geldt alleen de `_KL`-regel."""
+    if _OPTIE_SUFFIX.sub("", symdisp).endswith("_KL"):
+        return True
+    if objnaam is None:
+        return False
+    toev = _toevoeging(symdisp, objnaam)
+    return bool(toev) and _NUM_TOEV.fullmatch(toev) is not None
+
+
 def cmd_objectsymbolen(args) -> int:
-    """Objectenboom van één hoofdgroep met per object de neutrale (fase-loze)
-    symbolen. Een gedeeld symbool staat niet bij elk object maar één keer bij het
-    bovenliggende (gemeenschappelijke) object; over takken heen op hoofdgroep-niveau.
-    Uitvoer = Excel (object-rij + symboolrijen eronder)."""
+    """Objectenboom van één hoofdgroep met per object de neutrale (fase-loze) symbolen,
+    gekoppeld via de sobject-zoekterm (de symbool-placeholder waar het object naar
+    verwijst). Een symbool komt op het LAAGSTE niveau in de boom; hoort het bij meerdere
+    objecten met dezelfde sobject, dan op hun gemeenschappelijke bovenliggende object
+    (LCA), en over takken heen op hoofdgroep-niveau. De S van de sbibliotheek gaat uit de
+    symboolnaam (SVH- -> VH-); symbolen waarvan de naam niet bij de objectnaam past worden
+    gemarkeerd. Uitvoer = Excel: kolom A = URI, B = soort, C = naam."""
     code = args.hoofdgroep.strip()
     if not re.fullmatch(r"[A-Za-z0-9]{1,8}", code):
         print("FOUT: hoofdgroepcode mag alleen letters/cijfers bevatten (bv. VH, RI).",
@@ -321,23 +291,25 @@ def cmd_objectsymbolen(args) -> int:
     print(f"Hoofdgroep: {code}")
     key, secret = get_credentials(endpoint)
 
-    _, obj_rows = _parse_csv(run_sparql(endpoint, Q_OBJECTTREE.replace("%HG%", code),
-                                        key, secret))
-    _, sym_rows = _parse_csv(run_sparql(endpoint, Q_SYMBOLEN.replace("%HG%", code),
-                                        key, secret))
+    obj_rows = list(csv.DictReader(io.StringIO(
+        run_sparql(endpoint, Q_OBJ_SOBJECT.replace("%HG%", code), key, secret))))
+    sym_rows = list(csv.DictReader(io.StringIO(
+        run_sparql(endpoint, Q_SYM_PH.replace("%HG%", code), key, secret))))
     if not obj_rows:
         print(f"FOUT: geen objecten gevonden voor hoofdgroep '{code}'.", file=sys.stderr)
         return 1
 
-    # kolomvolgorde: [hg, objectURI, objLabel, parentURI] / [objectURI, sym, symLabel]
-    hg_uri = obj_rows[0][0]
-    label, parent = {}, {}
+    hg_uri = obj_rows[0]["hg"]
+    label, parent, sobj_objs = {}, {}, {}
     for r in obj_rows:
-        o, lbl, par = r[1], r[2], (r[3] if len(r) > 3 else "")
+        o = r["objectURI"]; lbl = r["objLabel"]; par = (r.get("parentURI") or "").strip()
+        sob = (r.get("sobject") or "").strip()
         label[o] = lbl
         if par and par != o and par != hg_uri and parent.get(o) in (None, hg_uri):
             parent[o] = par
         parent.setdefault(o, hg_uri)
+        if sob:
+            sobj_objs.setdefault(sob, set()).add(o)
 
     def path(o):
         seq, cur, seen = [], o, set()
@@ -357,61 +329,102 @@ def cmd_objectsymbolen(args) -> int:
                 break
         return common
 
-    sym2objs, symlabel = {}, {}
+    # Elk neutraal symbool toewijzen aan de LANGSTE (diepste) object-gekoppelde sobject
+    # waar het onder hangt (zo komt NOPPENTEGEL_300X300 bij ...NOPPENTEGEL, niet bij de
+    # bredere VERKEERSTEGEL).
+    sym_phs, symlabel = {}, {}
     for r in sym_rows:
-        o, s, sl = r[0], r[1], r[2]
-        sym2objs.setdefault(s, set()).add(o)
-        symlabel[s] = sl
+        su = r["symURI"]; ph = (r.get("phLabel") or "").strip()
+        symlabel[su] = r["symLabel"]
+        if ph in sobj_objs:
+            sym_phs.setdefault(su, set()).add(ph)
+    assigned = {su: max(phs, key=len) for su, phs in sym_phs.items() if phs}
 
-    placed = {}
+    # Plaatsen op de LCA van de objecten met die sobject.
+    placed = {}  # targetObjURI (of hg_uri) -> [symURI]
     n_uniek = n_hoist = n_hg = 0
-    for s, objs in sym2objs.items():
+    for su, sob in assigned.items():
+        objs = sobj_objs[sob]
         target = lca(objs)
-        placed.setdefault(target, []).append((symlabel[s], s))
-        if len(objs) == 1:
-            n_uniek += 1
-        elif target == hg_uri:
+        placed.setdefault(target, []).append(su)
+        if target == hg_uri:
             n_hg += 1
+        elif len(objs) == 1:
+            n_uniek += 1
         else:
             n_hoist += 1
 
-    rows = []  # (soort, naam, uri)
-    if placed.get(hg_uri):
-        rows.append(("hoofdgroep", code, ""))
-        for sl, su in sorted(set(placed[hg_uri])):
-            rows.append(("symbool", sl, su))
-    for o in sorted(label, key=lambda u: _objectnaam(code, label[u])):
-        rows.append(("object", _objectnaam(code, label[o]), ""))
-        for sl, su in sorted(set(placed.get(o, []))):
-            rows.append(("symbool", sl, su))
+    # Rijen: (uri, soort, naam, mismatch). Symboolnaam zonder S; mismatch = naam past niet
+    # bij de objectnaam waar het symbool onder komt. Overbodige symbolen (toevoeging _KL
+    # of alleen _NN) worden overgeslagen: de objectnaam volstaat dan al.
+    n_overbodig = 0
 
-    out = args.out or os.path.join(DEFAULT_OUTDIR, f"objectsymbolen-{code}.xlsx")
+    def symrow(su, objnaam, boven):
+        nonlocal n_overbodig
+        disp = _strip_s(symlabel[su])
+        if _is_overbodig(disp, objnaam):
+            n_overbodig += 1
+            return None
+        disp = _OPTIE_SUFFIX.sub("", disp)      # optie (-SO, -D, ...) uit de naam
+        mism = objnaam is not None and not _matcht(disp, objnaam)
+        return (boven, su, "symbool", disp, mism)
+
+    rows = []
+    if placed.get(hg_uri):
+        rows.append(("", "", "hoofdgroep", code, False))
+        for su in sorted(set(placed[hg_uri]), key=lambda u: symlabel[u]):
+            r = symrow(su, None, code)   # bovenliggend = hoofdgroep; alleen de _KL-regel
+            if r is not None:
+                rows.append(r)
+    for o in sorted(label, key=lambda u: _objectnaam(code, label[u])):
+        objnaam = _objectnaam(code, label[o])
+        rows.append((_bovenliggend(objnaam), o, "object", objnaam, False))
+        for su in sorted(set(placed.get(o, [])), key=lambda u: symlabel[u]):
+            r = symrow(su, objnaam, objnaam)   # bovenliggend = de objectnaam erboven
+            if r is not None:
+                rows.append(r)
+
+    # Uitvoerlocatie: --out (exact bestand) > --out-dir (map, autonaam) > default-map.
+    out = args.out
+    if not out:
+        base = getattr(args, "out_dir", None) or DEFAULT_OUTDIR
+        out = os.path.join(base, f"objectsymbolen-{code}.xlsx")
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     wb = Workbook(); ws = wb.active; ws.title = code
-    ws.append(["soort", "naam", "symbool-URI"])
+    ws.append(["concept-URI", "naam", "soort", "bovenliggend object"])
     for c in ws[1]:
         c.font = Font(bold=True); c.fill = PatternFill("solid", fgColor="D6E4F0")
     hgfill = PatternFill("solid", fgColor="FFE103")
     objfill = PatternFill("solid", fgColor="EAF1FA")
-    for soort, naam, uri in rows:
-        ws.append([soort, naam, uri])
+    mismfill = PatternFill("solid", fgColor="FFC7CE")
+    n_mism = 0
+    for boven, uri, soort, naam, mism in rows:
+        ws.append([uri, naam, soort, boven])
+        cells = ws[ws.max_row]
         if soort == "object":
-            for c in ws[ws.max_row]:
+            for c in cells:
                 c.font = Font(bold=True); c.fill = objfill
         elif soort == "hoofdgroep":
-            for c in ws[ws.max_row]:
+            for c in cells:
                 c.font = Font(bold=True); c.fill = hgfill
-    ws.column_dimensions["A"].width = 11
+        elif mism:
+            n_mism += 1
+            for c in cells:
+                c.fill = mismfill; c.font = Font(color="9C0006")
+    ws.column_dimensions["A"].width = 72
     ws.column_dimensions["B"].width = 50
-    ws.column_dimensions["C"].width = 72
+    ws.column_dimensions["C"].width = 11
+    ws.column_dimensions["D"].width = 50
     ws.freeze_panes = "A2"
     wb.save(out)
 
-    n_sym = sum(1 for r in rows if r[0] == "symbool")
-    print(f"\nOK: {len(label)} objecten, {len(sym2objs)} neutrale symbolen "
-          f"({n_sym} symboolrijen) -> {out}", file=sys.stderr)
+    n_sym = sum(1 for r in rows if r[2] == "symbool")
+    print(f"\nOK: {len(label)} objecten, {len(assigned)} neutrale symbolen "
+          f"({n_sym} symboolrijen, {n_overbodig} gefilterd: _KL/_NN) -> {out}",
+          file=sys.stderr)
     print(f"  uniek: {n_uniek} | opgetild naar ouder: {n_hoist} | "
-          f"hoofdgroep-niveau: {n_hg}", file=sys.stderr)
+          f"hoofdgroep-niveau: {n_hg} | naam-mismatch (gemarkeerd): {n_mism}",
+          file=sys.stderr)
     return 0
 
 
@@ -432,21 +445,16 @@ def main() -> int:
                    help="Publicatielink (http-link mag; wordt https + /sparql).")
     h.set_defaults(func=cmd_hoofdgroepen)
 
-    l = sub.add_parser("laagnamen", help="Laagnaam + concept-URI voor één hoofdgroep.")
-    l.add_argument("--endpoint", required=True,
-                   help="Publicatielink (http-link mag; wordt https + /sparql).")
-    l.add_argument("--hoofdgroep", required=True, help="Hoofdgroepcode, bv. AL of RI.")
-    l.add_argument("--out", default=None, help="CSV-uitvoerbestand (anders naar stdout).")
-    l.set_defaults(func=cmd_laagnamen)
-
     s = sub.add_parser("objectsymbolen",
                        help="Objectenboom + neutrale (fase-loze) symbolen -> Excel.")
     s.add_argument("--endpoint", required=True,
                    help="Publicatielink (http-link mag; wordt https + /sparql).")
     s.add_argument("--hoofdgroep", required=True, help="Hoofdgroepcode, bv. VH of RI.")
     s.add_argument("--out", default=None,
-                   help="Excel-uitvoerbestand (default "
-                        "...NLCSacc/tabellen/objectsymbolen-<HG>.xlsx).")
+                   help="Exact Excel-uitvoerbestand (overschrijft --out-dir).")
+    s.add_argument("--out-dir", default=None,
+                   help="Uitvoermap; schrijft objectsymbolen-<HG>.xlsx daarin. "
+                        "Default-map: ...NLCSdev/ontwikkeling.")
     s.set_defaults(func=cmd_objectsymbolen)
 
     args = ap.parse_args()

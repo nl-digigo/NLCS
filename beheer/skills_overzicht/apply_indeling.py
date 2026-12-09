@@ -40,6 +40,8 @@ MAPPING = {
     "reviewdoc-overzicht":    (G, "Documenten"),
     "definitie-toevoegen":    (G, "Documenten"),
     "issue-summary-opschonen":(G, "Documenten"),
+    "figuur-invoegen":        (G, "Documenten"),
+    "review-inschrijving":    (G, "Documenten"),
     "tabelstijl":             (G, "Documenten"),
     "skills-overzicht":       (G, "Beheer"),
     "nlcs-token":             (G, "Beheer"),
@@ -59,7 +61,6 @@ MAPPING = {
     "query-all-objects":      (T, "Query's"),
     "query-objecten":         (T, "Query's"),
     "query-objectentabellen": (T, "Query's"),
-    "nlcs-laagnamen":         (T, "Query's"),
     "query-lin":              (T, "Genereren (.lin/.pat)"),
     "pat-generator":          (T, "Genereren (.lin/.pat)"),
     "check-symbolen":         (T, "Controles"),
@@ -69,7 +70,9 @@ MAPPING = {
     "changelog-objecten":     (T, "Changelogs en viewer"),
     "publicatie-changelog":   (T, "Changelogs en viewer"),
     # --- NLCS Objectgericht ----------------------------------------------
-    # (nog leeg; de Objectstandaard komt later)
+    # Eerste en (voorlopig) enige objectgerichte skill; de rest van de
+    # Objectstandaard komt later.
+    "nlcs-laagnamen":         (O, "Query's"),
 }
 
 

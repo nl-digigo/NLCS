@@ -3,8 +3,7 @@
 #
 # CLI (zelfde argumenten als nlcs_laagnamen.py):
 #     NLCS-Laagnamen.exe hoofdgroepen    --endpoint "<publicatielink>"
-#     NLCS-Laagnamen.exe laagnamen       --endpoint "<publicatielink>" --hoofdgroep AL [--out out.csv]
-#     NLCS-Laagnamen.exe objectsymbolen  --endpoint "<publicatielink>" --hoofdgroep VH [--out tree.xlsx]
+#     NLCS-Laagnamen.exe objectsymbolen  --endpoint "<publicatielink>" --hoofdgroep VH [--out-dir map | --out tree.xlsx]
 #
 # Gebruik (vanuit deze map):  .\build.ps1
 

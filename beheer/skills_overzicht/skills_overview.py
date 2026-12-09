@@ -126,6 +126,16 @@ body{font-family:Calibri,"Segoe UI",Arial,sans-serif;margin:0;background:var(--b
 .site-footer{border-top:4px solid var(--yellow);background:var(--black);color:#cfcfcf;
     padding:14px 30px;font-size:.82rem;}
 .site-footer b{color:var(--yellow);}
+.catnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;}
+.catnav a{display:inline-block;text-decoration:none;font-weight:700;font-size:.9rem;
+    color:var(--ink);background:#fff;border:1px solid var(--grey);border-radius:999px;
+    padding:5px 14px;}
+.catnav a:hover{border-color:var(--blue);}
+.catnav a.current{background:var(--black);color:#fff;border-color:var(--black);}
+a.catcard{text-decoration:none;color:inherit;}
+a.catcard:hover{border-top-color:var(--blue);box-shadow:0 2px 10px rgba(0,0,0,.08);}
+a.catcard .cmd{background:var(--black);color:#fff;}
+a.catcard .more{margin-top:10px;font-size:.82rem;font-weight:700;color:var(--blue);}
 """
 
 
@@ -161,54 +171,56 @@ def _ordered_subgroups(category: str, present) -> list:
     return [sg for sg in order if sg in present] + extra
 
 
-def build_html(skills: list, generated: str) -> str:
-    # Groepeer op categorie -> subgroep; binnen een subgroep alfabetisch op naam.
-    by_cat: dict = {}
-    for s in skills:
-        cat = _category_of(s)
-        by_cat.setdefault(cat, {}).setdefault(_subgroup_of(s, cat), []).append(s)
+def _slug(s: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "-", str(s).lower()).strip("-")
+    return s or "overig"
 
-    blocks = []
-    for cat in CATEGORY_ORDER:
-        subs = by_cat.get(cat)
-        if not subs:
-            continue
-        total = sum(len(v) for v in subs.values())
-        sub_html = []
-        for sg in _ordered_subgroups(cat, subs):
-            items = sorted(subs[sg], key=lambda x: x.get("name", "").casefold())
-            cards = "".join(_card_html(s) for s in items)
-            sub_html.append(
-                '<section class="group-block">'
-                f'<h3 class="group">{esc(sg)}'
-                f'<span class="count">{len(items)} skill(s)</span></h3>'
-                f'<div class="grid">{cards}</div>'
-                '</section>')
-        blocks.append(
-            '<section class="cat-block">'
-            f'<h2 class="category">{esc(cat)}'
-            f'<span class="count">{total} skill(s)</span></h2>'
-            + "".join(sub_html) + '</section>')
-    body = "".join(blocks) if blocks else '<p class="empty">Geen skills gevonden.</p>'
 
+def _page(title: str, info_html: str, body: str, nav_html: str = "") -> str:
     return f"""<!DOCTYPE html>
 <html lang="nl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NLCS-skills overzicht</title><style>{_STYLE}</style></head>
+<title>{esc(title)}</title><style>{_STYLE}</style></head>
 <body>
 <header class="site-header">
   <span class="mark">digi<span class="go">GO</span></span>
-  <h1>NLCS-skills — overzicht</h1>
+  <h1>{esc(title)}</h1>
 </header>
 <div class="wrap">
-  <p class="info">{len(skills)} skill(s) · gegenereerd op {esc(generated)}. Roep een
-  skill aan met de getoonde <b>/naam</b>. Skills zijn modulair opgezet: elke skill
-  heeft een SKILL.md (instructies) en meestal een kleine standalone executable in
-  <code>beheer/</code>.</p>
+  {nav_html}
+  <p class="info">{info_html}</p>
   {body}
 </div>
 <footer class="site-footer"><b>digiGO</b> · NLCS skills-overzicht</footer>
 </body></html>"""
+
+
+def _category_block(cat: str, subs: dict) -> str:
+    """HTML-blok (cat-header + subgroepen + kaarten) voor één categorie."""
+    total = sum(len(v) for v in subs.values())
+    sub_html = []
+    for sg in _ordered_subgroups(cat, subs):
+        items = sorted(subs[sg], key=lambda x: x.get("name", "").casefold())
+        cards = "".join(_card_html(s) for s in items)
+        sub_html.append(
+            '<section class="group-block">'
+            f'<h3 class="group">{esc(sg)}'
+            f'<span class="count">{len(items)} skill(s)</span></h3>'
+            f'<div class="grid">{cards}</div>'
+            '</section>')
+    return ('<section class="cat-block">'
+            f'<h2 class="category">{esc(cat)}'
+            f'<span class="count">{total} skill(s)</span></h2>'
+            + "".join(sub_html) + '</section>')
+
+
+def _nav(cats_present: list, current: str | None, index_name: str, filenames: dict) -> str:
+    links = ['<a href="{}"{}>Alle onderwerpen</a>'.format(
+        esc(index_name), ' class="current"' if current is None else "")]
+    for cat in cats_present:
+        cur = ' class="current"' if cat == current else ""
+        links.append(f'<a href="{esc(filenames[cat])}"{cur}>{esc(cat)}</a>')
+    return '<nav class="catnav">' + "".join(links) + '</nav>'
 
 
 def main() -> int:
@@ -216,7 +228,9 @@ def main() -> int:
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--skills-dir", default=DEFAULT_SKILLS_DIR)
     ap.add_argument("--beheer-dir", default=DEFAULT_BEHEER)
-    ap.add_argument("--out", default=DEFAULT_OUT)
+    ap.add_argument("--out", default=DEFAULT_OUT,
+                    help="pad van de INDEX-pagina; de per-onderwerp-pagina's komen "
+                         "ernaast als <stam>-<onderwerp>.html")
     args = ap.parse_args()
 
     if not os.path.isdir(args.skills_dir):
@@ -238,27 +252,68 @@ def main() -> int:
             "exes": find_exes(args.beheer_dir, name),
         })
 
-    out = os.path.abspath(args.out)
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    generated = datetime.date.today().isoformat()
-    with open(out, "w", encoding="utf-8") as f:
-        f.write(build_html(skills, generated))
+    # Groepeer op categorie -> subgroep.
+    by_cat: dict = {}
+    for s in skills:
+        cat = _category_of(s)
+        by_cat.setdefault(cat, {}).setdefault(_subgroup_of(s, cat), []).append(s)
+    cats_present = [c for c in CATEGORY_ORDER if c in by_cat] + \
+                   [c for c in by_cat if c not in CATEGORY_ORDER]
 
-    print(f"OK: {len(skills)} skill(s) in het overzicht.")
-    for cat in CATEGORY_ORDER:
-        cat_items = [s for s in skills if _category_of(s) == cat]
-        if not cat_items:
-            continue
-        print(f"[{cat}] ({len(cat_items)})")
-        subs: dict = {}
-        for s in cat_items:
-            subs.setdefault(_subgroup_of(s, cat), []).append(s)
+    out = os.path.abspath(args.out)
+    out_dir = os.path.dirname(out)
+    os.makedirs(out_dir, exist_ok=True)
+    stem = os.path.splitext(os.path.basename(out))[0]
+    index_name = os.path.basename(out)
+    filenames = {cat: f"{stem}-{_slug(cat)}.html" for cat in cats_present}
+    generated = datetime.date.today().isoformat()
+
+    # Per hoofdonderwerp (categorie) een eigen HTML.
+    written = []
+    for cat in cats_present:
+        subs = by_cat[cat]
+        total = sum(len(v) for v in subs.values())
+        nav = _nav(cats_present, cat, index_name, filenames)
+        info = (f"{total} skill(s) in <b>{esc(cat)}</b> · gegenereerd op "
+                f"{esc(generated)}. Roep een skill aan met de getoonde <b>/naam</b>.")
+        page = _page(f"NLCS-skills — {cat}", info, _category_block(cat, subs), nav)
+        path = os.path.join(out_dir, filenames[cat])
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(page)
+        written.append((cat, path, total))
+
+    # Index-pagina met een kaart per hoofdonderwerp.
+    cards = []
+    for cat in cats_present:
+        subs = by_cat[cat]
+        total = sum(len(v) for v in subs.values())
+        samenvatting = " · ".join(
+            f"{esc(sg)} ({len(subs[sg])})" for sg in _ordered_subgroups(cat, subs))
+        cards.append(
+            f'<a class="card catcard" href="{esc(filenames[cat])}">'
+            f'<span class="cmd">{esc(cat)}</span>'
+            f'<p class="desc">{total} skill(s) · {samenvatting}</p>'
+            f'<div class="more">Bekijk de {esc(cat)}-skills &rarr;</div></a>')
+    body = (f'<div class="grid">{"".join(cards)}</div>' if cards
+            else '<p class="empty">Geen skills gevonden.</p>')
+    info = (f"{len(skills)} skill(s) over {len(cats_present)} hoofdonderwerp(en) · "
+            f"gegenereerd op {esc(generated)}. Kies een onderwerp voor de bijbehorende "
+            f"skills. Elke skill heeft een SKILL.md en meestal een kleine executable in "
+            f"<code>beheer/</code>.")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(_page("NLCS-skills — overzicht", info, body,
+                      _nav(cats_present, None, index_name, filenames)))
+
+    print(f"OK: {len(skills)} skill(s) over {len(cats_present)} hoofdonderwerp(en).")
+    for cat, path, total in written:
+        print(f"[{cat}] ({total}) -> {os.path.basename(path)}")
+        subs = by_cat[cat]
         for sg in _ordered_subgroups(cat, subs):
             print(f"  [{sg}]")
             for s in sorted(subs[sg], key=lambda x: x.get("name", "").casefold()):
                 exe = (" [" + ", ".join(s["exes"]) + "]") if s["exes"] else ""
                 print(f"    /{s['name']}{exe}")
-    print(f"HTML: {out}")
+    print(f"INDEX: {out}")
     return 0
 
 
