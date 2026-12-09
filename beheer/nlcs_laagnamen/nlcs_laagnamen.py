@@ -265,6 +265,27 @@ def _is_overbodig(symdisp: str, objnaam) -> bool:
     return bool(toev) and _NUM_TOEV.fullmatch(toev) is not None
 
 
+_DIM = re.compile(r"^\d+(?:[Xx]\d+)*$")   # puur-numerieke maat, bv. 1000X1200 of 2X1
+
+
+def _split_naam(naam: str):
+    """Splits de naam voor de kolommen E en verder. Het kopstuk (HG-OBJECT, alles
+    vóór de eerste "_") wordt genegeerd. Van de resterende segmenten is het eerste de
+    *type*-term; een puur-numeriek segment (NxM[xP]) is een *maat* en wordt op de X
+    in losse getallen gesplitst; elk ander segment is een *term*.
+    Geeft (type, [maat-getallen], [term-segmenten]) terug."""
+    rest = naam.split("_")[1:]
+    if not rest:
+        return "", [], []
+    maten, terms = [], []
+    for seg in rest[1:]:
+        if _DIM.match(seg):
+            maten.extend(re.split(r"[Xx]", seg))
+        else:
+            terms.append(seg)
+    return rest[0], maten, terms
+
+
 def cmd_objectsymbolen(args) -> int:
     """Objectenboom van één hoofdgroep met per object de neutrale (fase-loze) symbolen,
     gekoppeld via de sobject-zoekterm (de symbool-placeholder waar het object naar
@@ -281,6 +302,7 @@ def cmd_objectsymbolen(args) -> int:
     try:
         from openpyxl import Workbook
         from openpyxl.styles import Font, PatternFill
+        from openpyxl.utils import get_column_letter
     except ImportError:
         print("FOUT: 'openpyxl' ontbreekt (nodig voor Excel). Installeer met: "
               "python -m pip install openpyxl", file=sys.stderr)
@@ -390,16 +412,40 @@ def cmd_objectsymbolen(args) -> int:
         base = getattr(args, "out_dir", None) or DEFAULT_OUTDIR
         out = os.path.join(base, f"objectsymbolen-{code}.xlsx")
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    # Naam-opsplitsing vanaf kolom E: <type-kolommen> | maat1.. | <term-kolommen>.
+    # Kopstuk (HG-OBJECT, vóór de 1e "_") genegeerd; het 1e resterende segment is het
+    # "type", elk ander niet-numeriek segment een "term" -> beide krijgen een eigen,
+    # uitgelijnde kolom per waarde (waarde zelf in de cel). Een puur-numerieke maat
+    # (NxM[xP]) wordt op de X gesplitst in gedeelde maat-kolommen. Object- én
+    # symboolrijen worden gelijk behandeld.
+    splits = [_split_naam(r[3]) for r in rows]
+    maat_n = max((len(m) for _, m, _ in splits), default=0)
+    type_order, term_order = [], []
+    for typ, _, terms in splits:
+        if typ and typ not in type_order:
+            type_order.append(typ)
+        for t in terms:
+            if t not in term_order:
+                term_order.append(t)
+
     wb = Workbook(); ws = wb.active; ws.title = code
-    ws.append(["concept-URI", "naam", "soort", "bovenliggend object"])
+    header = (["concept-URI", "naam", "soort", "bovenliggend object"]
+              + list(type_order) + [f"maat{i+1}" for i in range(maat_n)]
+              + list(term_order))
+    ws.append(header)
     for c in ws[1]:
         c.font = Font(bold=True); c.fill = PatternFill("solid", fgColor="D6E4F0")
     hgfill = PatternFill("solid", fgColor="FFE103")
     objfill = PatternFill("solid", fgColor="EAF1FA")
     mismfill = PatternFill("solid", fgColor="FFC7CE")
     n_mism = 0
-    for boven, uri, soort, naam, mism in rows:
-        ws.append([uri, naam, soort, boven])
+    for (boven, uri, soort, naam, mism), (typ, maten, terms) in zip(rows, splits):
+        tset = set(terms)
+        vals = ([uri, naam, soort, boven]
+                + [typ if t == typ else "" for t in type_order]
+                + [maten[i] if i < len(maten) else "" for i in range(maat_n)]
+                + [t if t in tset else "" for t in term_order])
+        ws.append(vals)
         cells = ws[ws.max_row]
         if soort == "object":
             for c in cells:
@@ -415,7 +461,15 @@ def cmd_objectsymbolen(args) -> int:
     ws.column_dimensions["B"].width = 50
     ws.column_dimensions["C"].width = 11
     ws.column_dimensions["D"].width = 50
-    ws.freeze_panes = "A2"
+    n_base = 4
+    for j in range(len(type_order)):
+        ws.column_dimensions[get_column_letter(n_base + 1 + j)].width = 16
+    for i in range(maat_n):
+        ws.column_dimensions[get_column_letter(n_base + 1 + len(type_order) + i)].width = 8
+    for k in range(len(term_order)):
+        ws.column_dimensions[
+            get_column_letter(n_base + 1 + len(type_order) + maat_n + k)].width = 14
+    ws.freeze_panes = "B2"
     wb.save(out)
 
     n_sym = sum(1 for r in rows if r[2] == "symbool")

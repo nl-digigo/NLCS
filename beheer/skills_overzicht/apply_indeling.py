@@ -36,6 +36,7 @@ MAPPING = {
     "issue-aanmaken":         (G, "Issues"),
     "respec-nieuw":           (G, "Documenten"),
     "respec-word":            (G, "Documenten"),
+    "pdf-naar-html":          (G, "Documenten"),
     "reviewversie":           (G, "Documenten"),
     "reviewdoc-overzicht":    (G, "Documenten"),
     "definitie-toevoegen":    (G, "Documenten"),
