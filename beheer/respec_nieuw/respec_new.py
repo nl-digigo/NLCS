@@ -386,32 +386,38 @@ def _term_pattern(term: str):
 _REF_RE = re.compile(r"\[=\s*([^\]=|]+?)\s*(?:\|[^\]]*)?=\]")
 
 
+def _unwrap_dangling_refs(block: str, selected_terms_lower: set) -> str:
+    """Maak [=term=]-kruisverwijzingen naar NIET-opgenomen begrippen tot gewone tekst
+    (ReSpec zou er anders een dangling reference van maken). Verwijzingen naar begrippen
+    die zelf wél in de lijst staan blijven gewoon een link. Zo wordt geen ongebruikt
+    begrip meegesleept en ontstaat er toch geen dangling ref."""
+    def repl(m):
+        term = m.group(1).strip()
+        if term.lower() in selected_terms_lower:
+            return m.group(0)                     # link behouden
+        inner = m.group(0)[2:-2]                  # tekst tussen [= en =]
+        # [= term | weergave =] -> weergave; anders de term zelf.
+        return inner.split("|", 1)[1].strip() if "|" in inner else term
+    return _REF_RE.sub(repl, block)
+
+
 def match_definitions(entries: list, content: str) -> list:
-    """Begrippen waarvan de term/synoniem in de inhoud voorkomt, PLUS (transitief)
-    de begrippen waarnaar die definities zelf via [=term=] verwijzen — zodat
-    kruisverwijzingen tussen definities niet 'dangling' raken."""
-    term_to_idx = {}
-    for i, (_display, terms, _block) in enumerate(entries):
-        for t in terms:
-            term_to_idx.setdefault(t.lower(), i)
+    """Begrippen waarvan de term/synoniem in de inhoud voorkomt. Er wordt GEEN
+    transitieve sluiting gedaan: een begrip dat alleen via een kruisverwijzing in een
+    andere definitie wordt genoemd (maar zelf niet in de tekst voorkomt) wordt niet
+    opgenomen. Kruisverwijzingen naar zulke niet-opgenomen begrippen worden tot gewone
+    tekst gemaakt, zodat er geen dangling references ontstaan."""
+    selected = [i for i, (_d, terms, _b) in enumerate(entries)
+                if any(_term_pattern(t).search(content) for t in terms)]
 
-    selected = set()
-    for i, (_display, terms, _block) in enumerate(entries):
-        if any(_term_pattern(t).search(content) for t in terms):
-            selected.add(i)
+    selected_terms_lower = set()
+    for i in selected:
+        for t in entries[i][1]:
+            selected_terms_lower.add(t.lower())
 
-    # Transitieve sluiting via [=...=]-verwijzingen in de geselecteerde definities.
-    changed = True
-    while changed:
-        changed = False
-        for i in list(selected):
-            for m in _REF_RE.finditer(entries[i][2]):
-                j = term_to_idx.get(m.group(1).strip().lower())
-                if j is not None and j not in selected:
-                    selected.add(j)
-                    changed = True
-
-    return [(entries[i][0], entries[i][1], entries[i][2]) for i in sorted(selected)]
+    return [(entries[i][0], entries[i][1],
+             _unwrap_dangling_refs(entries[i][2], selected_terms_lower))
+            for i in selected]
 
 
 def build_defs_md(matched: list, source_rel: str) -> str:
