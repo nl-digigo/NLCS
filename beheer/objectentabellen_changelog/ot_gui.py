@@ -3496,6 +3496,7 @@ class SpecialCharsTab(ttk.Frame):
             self._logmsg(f"{s['label'].capitalize()}: {s['total']}  "
                          f"(zonder verboden teken: {s['ok']}, "
                          f"met verboden teken: {len(s['violations'])}; "
+                         f"HG-uitzondering: {len(s.get('hg_exception', []))}; "
                          f"kleine letter: {len(s['lowercase'])})")
             viol = s["violations"]
             if not viol:
@@ -3813,6 +3814,8 @@ class ControlesTab(ttk.Frame):
             "fasevis": app.fasevis_tab._run(),
             "lwfill": ot_compare.check_lineweight_filled(
                 app.table_src("obj_new")),
+            "ltfill": ot_compare.check_linetype_filled(
+                app.table_src("obj_new")),
             "elemlink": app.elemlink_tab._run(),
             "elemfill": ot_compare.check_element_filled(
                 app.table_src("obj_new")),
@@ -3821,6 +3824,8 @@ class ControlesTab(ttk.Frame):
             "ltvmis": ot_compare.check_lt_v_misplaatst(
                 app.table_src("obj_new")),
             "verbkleur": ot_compare.check_verboden_kleur(
+                app.table_src("obj_new")),
+            "kleurgeldig": ot_compare.check_kleur_geldig(
                 app.table_src("obj_new")),
             "lijnusage": app.lijnusage_tab._run(),
             "arcverkl": app.arceringverklaring_tab._run(),

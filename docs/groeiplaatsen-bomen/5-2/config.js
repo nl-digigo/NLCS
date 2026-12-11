@@ -1,6 +1,7 @@
 var respecConfig = {
   // => https://github.com/stichting-crow/respec/wiki
-  specStatus: "DRAFT",
+  specStatus: "DOC",
+  subtitle: "Boven- en ondergrondse ruimtes op basis van het Handboek Bomen",
   shortName: "NLCS/groeiplaatsen-bomen/5-2",
   specType: "technische documentatie", // vrije tekst, kleine letter
   imprint: "digigo",

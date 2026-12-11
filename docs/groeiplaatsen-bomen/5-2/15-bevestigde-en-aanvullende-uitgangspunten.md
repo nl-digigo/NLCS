@@ -16,6 +16,12 @@ Dynamische symbolen worden beschouwd als een aanvullende, softwarespecifieke toe
 
 Hiermee wordt voorkomen dat de toepassing van de bibliotheek afhankelijk wordt van specifieke CAD-software.
 
+
+<figure>
+<img src="../../media/voorbeeld-dynamisch-boomsymbool.png" alt="Boomsymbool met twee uitklapmenu's waarmee de boomgrootte en de kroonvorm gekozen kunnen worden.">
+<figcaption>Voorbeeld van een dynamisch boomsymbool waarbij de grootte (1e, 2e of 3e grootte of vormboom) en de kroonvorm (breed, normaal of smal) via keuzelijsten instelbaar zijn.</figcaption>
+</figure>
+
 ## Attribuutwaarden en brongegevens
 
 De inhoudelijke attribuutwaarden van de eindbeeldsymbolen zijn gebaseerd op de gegevens en uitgangspunten uit het Handboek Bomen 2026.

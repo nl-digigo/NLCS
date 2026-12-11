@@ -2470,8 +2470,8 @@ def build_fase_visualisatie_html(result: dict,
           '<p class="info">Verwacht zijn de fasen Bestaand, Nieuw, Vervallen en '
           'Tijdelijk; de hoofdgroepen AL en ZZ hebben alleen een visualisatie voor '
           'de bestaande situatie (fase B). Een object heeft een visualisatie voor '
-          'een fase als minstens één van de bijbehorende velden '
-          '(lw/kl*/lt) gevuld is.</p>',
+          'een fase als <b>alle</b> bijbehorende velden '
+          '(lw/kl*/lt) gevuld zijn.</p>',
           kpi]
     if not missing:
         c1.append('<p class="ok">✓ Elk object heeft voor alle verwachte fasen '
@@ -2486,7 +2486,8 @@ def build_fase_visualisatie_html(result: dict,
             f'<td class="loc">{_esc(m.get("file", ""))}</td></tr>'
             for m in missing]
         c1.append(_otab('<th>object</th><th>hoofdgroep</th>'
-                        '<th>ontbrekende fase(n)</th><th>bestand</th>', rows))
+                        '<th>onvolledige/ontbrekende fase(n)</th><th>bestand</th>',
+                        rows))
     c1.append('</div>')
 
     # tweede controle: alleen-B-hoofdgroep met onverwachte N/V/T-visualisatie
@@ -2583,6 +2584,7 @@ def _special_chars_card(section: dict) -> str:
     total = section.get("total", 0)
     ok = section.get("ok", 0)
     violations = section.get("violations", [])
+    hg_exc = section.get("hg_exception", [])
     lowercase = section.get("lowercase", [])
 
     kpi = (
@@ -2612,6 +2614,20 @@ def _special_chars_card(section: dict) -> str:
                 f'<td class="loc">{_esc(d.get("file", ""))} r{d.get("row", "")}</td>'
                 '</tr>')
         c.append(_otab('<th>naam</th><th>verboden teken(s)</th><th>bestand</th>',
+                       rows))
+    # waarschuwing: per-hoofdgroep toegestane tekens (bv. ZZ-()-labels), geen fout
+    if hg_exc:
+        c.append(f'<p class="info">Waarschuwing: {len(hg_exc)} naam/namen met een '
+                 'per-hoofdgroep <b>toegestaan</b> teken (bv. de ZZ-stramien-/'
+                 'maatlabels <code>(M)</code>, <code>(T1.8)</code>, …) — bewuste '
+                 'uitzondering, geen fout:</p>')
+        rows = [
+            f'<tr><td>{_esc(d["name"])}</td>'
+            f'<td>' + " ".join(f'<code>{_esc(ch)}</code>'
+                               for ch in d.get("chars", [])) + '</td>'
+            f'<td class="loc">{_esc(d.get("file", ""))} r{d.get("row", "")}</td></tr>'
+            for d in hg_exc]
+        c.append(_otab('<th>naam</th><th>toegestaan teken(s)</th><th>bestand</th>',
                        rows))
     # informatief: namen met kleine letters (geen fout)
     if lowercase:
@@ -3038,6 +3054,30 @@ def _c_lineweight(result) -> str:
     return "\n".join(c)
 
 
+def _c_linetype(result) -> str:
+    if not result:
+        return _skip_card("Lijntype gevuld")
+    missing = result.get("missing", [])
+    total, ok = result.get("total", 0), result.get("ok", 0)
+    kpi = _kpi_boxes(
+        (total, "objecten", ""),
+        (ok, "lijntype compleet", "free" if ok == total else ""),
+        (len(missing), "lijntype ontbreekt", "bad" if missing else "free"))
+    c = [f'<div class="card"><h2>Lijntype gevuld</h2>{kpi}']
+    if not missing:
+        c.append('<p class="ok">✓ Elk object heeft voor elke aanwezige fase een '
+                 'lijntype (lt).</p>')
+    else:
+        c.append(f'<p class="warn">⚠ {len(missing)} object(en) met een aanwezige '
+                 'fase (kleur/lijndikte) zonder lijntype:</p>')
+        c.append(_hg_table(
+            '<th>object</th><th>fase(n) zonder lijntype</th>', missing,
+            [lambda m: f'<td>{_esc(m.get("name",""))}</td>',
+             lambda m: f'<td>{_esc(", ".join(m.get("missing", [])))}</td>']))
+    c.append('</div>')
+    return "\n".join(c)
+
+
 def _c_element_link(result) -> str:
     if not result:
         return _skip_card("Element-koppeling")
@@ -3308,6 +3348,38 @@ def _c_verboden_kleur(result) -> str:
     return "\n".join(c)
 
 
+def _c_kleur_geldig(result) -> str:
+    """Kaart: geldigheid van de kleurwaarden in de objectentabel. result met
+    total/ok/columns/bad[{name,file,row,column,found}]. Geldig = leeg / 1-255 /
+    RGB-tripel; alles anders (bv. kleur 0) is FOUT (telt mee in het
+    publicatie-overzicht)."""
+    title = "Kleur geldig"
+    if not result:
+        return _skip_card(title)
+    bad = result.get("bad", [])
+    total, ok = result.get("total", 0), result.get("ok", 0)
+    kpi = _kpi_boxes(
+        (total, "kleur-cellen", ""),
+        (ok, "geldig", "free" if ok == total else ""),
+        (len(bad), "ongeldig", "bad" if bad else "free"))
+    c = [f'<div class="card"><h2>{_esc(title)}</h2>{kpi}']
+    if not bad:
+        c.append('<p class="ok">✓ Elke gevulde kleur-cel is een geldige kleur '
+                 '(1–255 of een RGB-tripel).</p>')
+    else:
+        c.append(f'<p class="warn">⚠ {len(bad)} ongeldige kleurwaarde(n) in een '
+                 'kleur-kolom (moet leeg zijn, 1–255, of een RGB-tripel '
+                 '<code>r,g,b</code>):</p>')
+        c.append(_hg_table(
+            '<th>object</th><th>kolom</th><th>kleur</th><th>rij</th>', bad,
+            [lambda m: f'<td>{_esc(m.get("name",""))}</td>',
+             lambda m: f'<td class="loc">{_esc(m.get("column",""))}</td>',
+             lambda m: f'<td class="loc">{_esc(m.get("found",""))}</td>',
+             lambda m: f'<td class="loc">r{_esc(m.get("row",""))}</td>']))
+    c.append('</div>')
+    return "\n".join(c)
+
+
 def _c_arc_length(result) -> str:
     """Kaart voor de maximale-naamlengte-controle van arceringen:
     result met total/ok/max_len/toolong[{name,file,row,length}]."""
@@ -3548,6 +3620,7 @@ def _c_special(section) -> str:
     if not section:
         return _skip_card("Speciale tekens")
     viol = section.get("violations", [])
+    hg_exc = section.get("hg_exception", [])
     lowercase = section.get("lowercase", [])
     total, ok = section.get("total", 0), section.get("ok", 0)
     kpi = _kpi_boxes(
@@ -3566,6 +3639,20 @@ def _c_special(section) -> str:
              lambda d: ('<td>' + " ".join(f'<code>{_esc(ch)}</code>'
                         for ch in d.get("chars", [])) + '</td>'),
              lambda d: f'<td class="loc">r{_esc(d.get("row",""))}</td>']))
+    if hg_exc:
+        c.append(f'<p class="info">Waarschuwing ({len(hg_exc)} naam/namen): '
+                 'per-hoofdgroep <b>toegestane</b> tekens (bv. de ZZ-stramien-/'
+                 'maatlabels <code>(M)</code>, <code>(T1.8)</code>, …) — bewuste '
+                 'uitzondering, geen fout:</p>')
+        # WAARSCHUWING (geen fout): 'hg info' zodat deze regels NIET als foutregel
+        # meetellen in het publicatie-overzicht (findings_by_hoofdgroep).
+        c.append(_hg_table(
+            '<th>naam</th><th>toegestaan teken(s)</th><th>rij</th>', hg_exc,
+            [lambda d: f'<td>{_esc(d.get("name",""))}</td>',
+             lambda d: ('<td>' + " ".join(f'<code>{_esc(ch)}</code>'
+                        for ch in d.get("chars", [])) + '</td>'),
+             lambda d: f'<td class="loc">r{_esc(d.get("row",""))}</td>'],
+            hg_class="hg info"))
     if lowercase:
         c.append(f'<p class="info">Ter info: {len(lowercase)} naam/namen met een '
                  'kleine letter (toegestaan voor eenheden mm/Mm en elementsymbool '
@@ -3640,14 +3727,23 @@ _D_OBJECTENBOOM = (
     "laagnaam (<code>controle_nlcs-objecten_te_veel_subobjecten</code>).")
 _D_FASEVIS = (
     "Controleer of elk object voor alle NLCS-statussen (Bestaand, Nieuw, "
-    "Vervallen, Tijdelijk) een visualisatie heeft; AL en ZZ hebben alleen een "
-    "visualisatie voor de bestaande situatie.")
+    "Vervallen, Tijdelijk) een <b>volledige</b> visualisatie heeft: álle velden "
+    "van die fase (lw/kl*/lt) moeten gevuld zijn — een fase met één of meer lege "
+    "velden wordt gemeld. AL en ZZ hebben alleen een visualisatie voor de "
+    "bestaande situatie.")
 _D_LWFILL = (
     "Lijndikte gevuld: voor elke fase (Bestaand, Nieuw, Vervallen, Tijdelijk) die "
     "een visualisatie heeft, moet de lijndikte <code>lw_&lt;fase&gt;</code> zijn "
     "ingevuld. Gemeld wordt een fase die wél een kleur of lijntype draagt maar "
     "géén lijndikte (bv. een object met <code>lt_t</code> maar zonder "
     "<code>lw_t</code>).")
+
+_D_LTFILL = (
+    "Lijntype gevuld: voor elke fase (Bestaand, Nieuw, Vervallen, Tijdelijk) die "
+    "een visualisatie heeft, moet het lijntype <code>lt_&lt;fase&gt;</code> zijn "
+    "ingevuld. Gemeld wordt een fase die wél een kleur of lijndikte draagt maar "
+    "géén lijntype (bv. een object met <code>kl_n</code> maar zonder "
+    "<code>lt_n</code>).")
 _D_ID = ("Controleer (in de outputtabellen) of alles een ID heeft &amp; geen "
          "dubbele ID.")
 _D_DUP = ("<code>identiekenamen</code> — controleer of er dubbele namen "
@@ -3739,6 +3835,15 @@ _D_VERBKLEUR = (
     "Alle kleur-kolommen (<code>kl_*</code>) van de objectentabel worden "
     "gecontroleerd; staat er in een cel kleur <code>50</code>, dan is dat een "
     "fout en moet er een andere kleur gekozen worden.")
+
+_D_KLEURGELDIG = (
+    "Kleur geldig: elke gevulde kleur-cel (<code>kl_*</code>) moet een geldige "
+    "kleur bevatten — een AutoCAD-kleurindex <code>1–255</code> of een "
+    "RGB-tripel <code>r,g,b</code> (elk component 0–255). Een leeg veld "
+    "betekent 'niet tekenen' en is toegestaan; een losse <code>0</code> is dat "
+    "NIET (dan hoort het veld leeg te zijn). Zo worden o.a. kleur <code>0</code> "
+    "en per ongeluk in een kleurkolom belande waarden (bv. een lijntype-naam) "
+    "gevangen.")
 
 _D_VERWSCALE = (
     "VERWIJDEREN-scrap: elk vervallen lijntype (kolom <code>fase</code> = V) "
@@ -3924,6 +4029,7 @@ def build_all_checks_html(data: dict, version_new: str = "") -> str:
            _desc(_c_object_tree(data.get("tree")), _D_OBJECTENBOOM),
            _desc(_c_fasevis(data.get("fasevis")), _D_FASEVIS),
            _desc(_c_lineweight(data.get("lwfill")), _D_LWFILL),
+           _desc(_c_linetype(data.get("ltfill")), _D_LTFILL),
            _desc(_c_id(idd.get("obj")), _D_ID),
            _desc(_c_duplicate(dup.get("objecten")), _D_DUP),
            _desc(_c_name_uri(nu.get("obj")), _D_NAMEURI),
@@ -3933,7 +4039,8 @@ def build_all_checks_html(data: dict, version_new: str = "") -> str:
                             "Elk object heeft minimaal één waarde in de kolom "
                             "element.", "<th>object</th>"), _D_ELEMFILL),
            _desc(_c_lt_v_misplaatst(data.get("ltvmis")), _D_LTVMIS),
-           _desc(_c_verboden_kleur(data.get("verbkleur")), _D_VERBKLEUR)]
+           _desc(_c_verboden_kleur(data.get("verbkleur")), _D_VERBKLEUR),
+           _desc(_c_kleur_geldig(data.get("kleurgeldig")), _D_KLEURGELDIG)]
     if smin.get("symbolen") or smin.get("arceringen"):
         obj.append(_desc(_c_searchmin(smin.get("symbolen")), _D_ZOEKTERM_MIN))
         obj.append(_desc(_c_searchmin(smin.get("arceringen")), _D_ZOEKTERM_MIN))
@@ -4048,6 +4155,87 @@ def build_all_checks_html(data: dict, version_new: str = "") -> str:
         + f'<div class="wrap">\n<p class="info">Alle kwaliteitscontroles in de '
           f'volgorde van de managementhandleiding{ver}. Klik op een kolomkop om '
           f'te sorteren (bijv. op hoofdgroep).</p>\n'
+        + toc + "\n" + hgnav + body + '\n</div>\n'
+        + _ALL_SORT_JS
+        + _FOOTER
+    )
+
+
+def build_objecten_checks_html(data: dict, version_new: str = "") -> str:
+    """Controle-rapport met ALLEEN de objectentabel-controles (voor de headless
+    objecten-controle-skill). Zelfde kaarten, opmaak en 'fouten per hoofdgroep'-
+    overzicht als build_all_checks_html, maar zonder de symbolen/arceringen/
+    lijntypes-secties. `data` bevat dezelfde objecten-sleutels als daar:
+      tree, fasevis, lwfill, ltfill, elemlink, elemfill, ltvmis, ltv, verbkleur,
+      kleurgeldig -> dict|None; id/dup/special -> {soort: section|None}."""
+    idd = data.get("id", {})
+    dup = data.get("dup", {})
+    spec = data.get("special", {})
+
+    obj = ['<h1 class="sect" id="objecten">Objecten</h1>',
+           '<p class="sectnote">Controle objectentabel — in de volgorde van de '
+           'managementhandleiding.</p>',
+           _desc(_c_object_tree(data.get("tree")), _D_OBJECTENBOOM),
+           _desc(_c_fasevis(data.get("fasevis")), _D_FASEVIS),
+           _desc(_c_lineweight(data.get("lwfill")), _D_LWFILL),
+           _desc(_c_linetype(data.get("ltfill")), _D_LTFILL),
+           _desc(_c_id(idd.get("obj")), _D_ID),
+           _desc(_c_duplicate(dup.get("objecten")), _D_DUP),
+           _desc(_c_element_link(data.get("elemlink")), _D_ELEMLINK),
+           _desc(_c_missing(data.get("elemfill"), "Element gevuld",
+                            ("objecten", "gevuld", "leeg"),
+                            "Elk object heeft minimaal één waarde in de kolom "
+                            "element.", "<th>object</th>"), _D_ELEMFILL),
+           _desc(_c_lt_v_misplaatst(data.get("ltvmis")), _D_LTVMIS),
+           _desc(_c_verboden_kleur(data.get("verbkleur")), _D_VERBKLEUR),
+           _desc(_c_kleur_geldig(data.get("kleurgeldig")), _D_KLEURGELDIG),
+           _desc(_c_special(spec.get("objecten")), _D_SPECIAL)]
+    sections = ["\n".join(obj)]
+
+    waarsch = ['<h1 class="sect" id="waarschuwingen">Waarschuwingen</h1>',
+               '<p class="sectnote">Aandachtspunten die NIET als fout tellen in '
+               'het overzicht (geen fout-vinkje).</p>',
+               _desc(_c_lt_v_vervallen(data.get("ltv")), _D_LTV)]
+    waarsch_html = "\n".join(waarsch)
+
+    ver = f" &middot; versie {_esc(version_new)}" if version_new else ""
+    toc = '<div class="toc"><a href="#objecten">Objecten</a>'
+    overview_html, hg_counts = _hoofdgroep_overview(sections)
+    if hg_counts:
+        toc += '<a href="#overzicht-hg">Fouten per hoofdgroep</a>'
+    toc += '<a href="#waarschuwingen" class="warn-link">Waarschuwingen</a>'
+    warn_overview_html, warn_counts = _waarschuwing_overview([waarsch_html])
+    if warn_counts:
+        toc += ('<a href="#overzicht-hg-warn" class="warn-link">'
+                'Waarschuwingen per hoofdgroep</a>')
+    toc += "</div>"
+
+    hgnav = ""
+    if hg_counts:
+        links = "".join(
+            f'<a href="#hg-{_esc(code)}">{_esc(code)} '
+            f'<span class="n">{n}</span></a>' for code, n in hg_counts)
+        hgnav = ('<div class="hgnav"><span class="hgnav-lbl">Hoofdgroepen met '
+                 'fouten:</span>' + links + '</div>\n')
+    if warn_counts:
+        wlinks = "".join(
+            f'<a href="#hgw-{_esc(code)}">{_esc(code)} '
+            f'<span class="n">{n}</span></a>' for code, n in warn_counts)
+        hgnav += ('<div class="hgnav warn"><span class="hgnav-lbl">Hoofdgroepen '
+                  'met waarschuwingen:</span>' + wlinks + '</div>\n')
+
+    body = "\n".join(sections)
+    if overview_html:
+        body += "\n" + overview_html
+    body += "\n" + waarsch_html
+    if warn_overview_html:
+        body += "\n" + warn_overview_html
+    return (
+        _shell_head("Objecten-controle", extra_style=_CHECK_STYLE + _ALL_STYLE,
+                    cdn=False)
+        + f'<div class="wrap">\n<p class="info">Kwaliteitscontroles op de '
+          f'objectentabel{ver}. Klik op een kolomkop om te sorteren (bijv. op '
+          f'hoofdgroep).</p>\n'
         + toc + "\n" + hgnav + body + '\n</div>\n'
         + _ALL_SORT_JS
         + _FOOTER

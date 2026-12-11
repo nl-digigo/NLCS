@@ -2069,9 +2069,10 @@ def check_special_chars(src: str, name_col: str,
     en '_' zijn WEL toegestaan. `src` mag een MAP met CSV's of één CSV zijn.
 
     `hg_allowed` (optioneel): {hoofdgroep-code: "tekens"} — per hoofdgroep tekens
-    die daar wél zijn toegestaan en dus niet als overtreding tellen (bijv.
+    die daar wél zijn toegestaan en dus niet als FOUT tellen (bijv.
     `{"ZZ": "()"}` voor de stramien-/maatvoeringlabels (M), (T1.8), …). De
-    hoofdgroep wordt uit de bestandsnaam afgeleid (`hoofdgroep_code`).
+    hoofdgroep wordt uit de bestandsnaam afgeleid (`hoofdgroep_code`). Zulke namen
+    komen niet bij `violations` (fout) maar bij `hg_exception` (waarschuwing).
 
     Geeft terug:
       {
@@ -2079,6 +2080,9 @@ def check_special_chars(src: str, name_col: str,
         "ok":         aantal namen zonder verboden teken,
         "violations": [ {name, file, row, chars:[verboden tekens, uniek]} ]
                       (gesorteerd op (file, name)),
+        "hg_exception": [ {name, file, row, chars:[uitgezonderde tekens]} ]
+                      (per-hoofdgroep toegestane 'verboden' tekens, bv. ZZ-()-labels;
+                      WAARSCHUWING — geen fout),
         "lowercase":  [ {name, file, row} ]  (namen met een kleine letter;
                       INFORMATIEF — kleine letters zijn toegestaan voor bv.
                       eenheden (mm/Mm) en elementsymbolen (Cu), dus geen fout),
@@ -2087,7 +2091,8 @@ def check_special_chars(src: str, name_col: str,
     fb = forbidden if forbidden is not None else FORBIDDEN_NAME_CHARS
     hga = {(k or "").strip().upper(): set(v or "")
            for k, v in (hg_allowed or {}).items()}
-    empty = {"total": 0, "ok": 0, "violations": [], "lowercase": []}
+    empty = {"total": 0, "ok": 0, "violations": [], "hg_exception": [],
+             "lowercase": []}
     if not src:
         return empty
     if os.path.isdir(src):
@@ -2100,6 +2105,7 @@ def check_special_chars(src: str, name_col: str,
     total = 0
     ok = 0
     violations: list[dict] = []
+    hg_exception: list[dict] = []
     lowercase: list[dict] = []
     for path in paths:
         headers, rows = read_table(path)
@@ -2114,17 +2120,22 @@ def check_special_chars(src: str, name_col: str,
                 continue
             total += 1
             found = [ch for ch in fb if ch in name and ch not in allowed_here]
+            excepted = [ch for ch in fb if ch in name and ch in allowed_here]
             if found:
                 violations.append({"name": name, "file": fn, "row": i + 2,
                                    "chars": found})
             else:
                 ok += 1
+                if excepted:   # per-hoofdgroep toegestaan: waarschuwing, geen fout
+                    hg_exception.append({"name": name, "file": fn, "row": i + 2,
+                                         "chars": excepted})
             if any(c.islower() for c in name):
                 lowercase.append({"name": name, "file": fn, "row": i + 2})
     violations.sort(key=lambda d: (d["file"], d["name"].casefold()))
+    hg_exception.sort(key=lambda d: (d["file"], d["name"].casefold()))
     lowercase.sort(key=lambda d: (d["file"], d["name"].casefold()))
     return {"total": total, "ok": ok, "violations": violations,
-            "lowercase": lowercase}
+            "hg_exception": hg_exception, "lowercase": lowercase}
 
 
 def check_fase_visualisatie(src: str, name_col: str = "omschrijving",
@@ -2137,7 +2148,8 @@ def check_fase_visualisatie(src: str, name_col: str = "omschrijving",
     Elke fase (B=bestaand, N=nieuw, V=vervallen, T=tijdelijk) heeft in de
     objectentabel een groep velden (lijngewicht `lw`, kleuren `kl*`, lijntype
     `lt`, zie `FASE_VELDEN`). Een object "heeft een visualisatie" voor een fase
-    als minstens één van die velden gevuld is. Verwacht worden alle vier de
+    als ALLE velden van die fase gevuld zijn (een fase waarvan één of meer velden
+    leeg zijn wordt gemeld). Verwacht worden alle vier de
     fasen, BEHALVE voor de hoofdgroepen in `only_b_codes` (standaard AL en ZZ):
     die hoeven alleen een visualisatie voor de bestaande situatie (fase B) te
     hebben. Een alleen-B-hoofdgroep die daarnaast tóch N/V/T gevuld heeft wordt
@@ -2207,7 +2219,14 @@ def check_fase_visualisatie(src: str, name_col: str = "omschrijving",
                 return any((r[i] if i < len(r) else "").strip()
                            for i in fase_idx.get(fase, ()))
 
-            miss = [f for f in expected if not _has(f)]
+            def _complete(fase: str) -> bool:
+                idxs = fase_idx.get(fase, ())
+                return bool(idxs) and all(
+                    (r[i] if i < len(r) else "").strip() for i in idxs)
+
+            # Een verwachte fase moet VOLLEDIG gevuld zijn (alle velden); een fase
+            # met één of meer lege velden wordt gemeld.
+            miss = [f for f in expected if not _complete(f)]
             # Onverwachte fasen: een alleen-B-hoofdgroep met N/V/T gevuld. De
             # codes in extra_ok (standaard ZZ) zijn hiervan vrijgesteld — die
             # mogen bewust extra fasen dragen; AL wordt wél gemeld.
@@ -2310,6 +2329,87 @@ def check_lineweight_filled(src: str, name_col: str = "omschrijving",
                 li = lw_idx.get(fase, -1)
                 lw = (r[li] if 0 <= li < len(r) else "").strip()
                 if not lw:
+                    miss.append(FASE_LABELS[fase])
+            if miss:
+                missing.append({"name": name, "hoofdgroep": code, "file": fn,
+                                "missing": miss})
+            else:
+                ok += 1
+
+    missing.sort(key=lambda d: (d["hoofdgroep"], d["name"].casefold()))
+    return {"total": total, "ok": ok, "missing": missing}
+
+
+def check_linetype_filled(src: str, name_col: str = "omschrijving",
+                          hoofdgroep_col: str = "hoofdgroep",
+                          exclude_names=FASE_VIS_UITZONDERINGEN) -> dict:
+    """Controleer of elk object voor elke AANWEZIGE fase een lijntype (lt) heeft.
+
+    Spiegelbeeld van check_lineweight_filled, maar voor het lijntype. Een fase
+    (B/N/V/T) is 'aanwezig' als minstens één van de fase-velden (`FASE_VELDEN`:
+    lijngewicht `lw`, kleuren `kl*`, lijntype `lt`) gevuld is — dezelfde definitie
+    als check_fase_visualisatie. Voor elke aanwezige fase hoort de lijntype-kolom
+    `lt_<fase>` gevuld te zijn. Gemeld worden objecten waar een fase wél een
+    visualisatie heeft (bijvoorbeeld een kleur of lijndikte) maar het lijntype
+    `lt_<fase>` leeg is. `src` mag een MAP met CSV's of één CSV-bestand zijn.
+
+    Geeft een dict terug (zelfde vorm als check_lineweight_filled, zodat
+    ot_html._c_linetype hem kan renderen):
+      {
+        "total":   aantal gecontroleerde objecten,
+        "ok":      aantal objecten met alle aanwezige fasen van een lijntype,
+        "missing": [ {name, hoofdgroep, file, missing:[fase-labels]} ],
+      }
+    """
+    empty = {"total": 0, "ok": 0, "missing": []}
+    if not src:
+        return empty
+    if os.path.isdir(src):
+        paths = sorted(glob.glob(os.path.join(src, "*.csv")))
+    elif os.path.isfile(src):
+        paths = [src]
+    else:
+        return empty
+
+    excl = {(n or "").strip().casefold() for n in exclude_names}
+    total = 0
+    ok = 0
+    missing: list[dict] = []
+    for path in paths:
+        headers, rows = read_table(path)
+        if name_col not in headers:
+            continue
+        ni = headers.index(name_col)
+        hi = headers.index(hoofdgroep_col) if hoofdgroep_col in headers else -1
+        fase_idx = {
+            fase: [headers.index(c) for c in cols if c in headers]
+            for fase, cols in FASE_VELDEN.items()
+        }
+        # De lijntype-kolom per fase is het LAATSTE veld in FASE_VELDEN (lt_*).
+        lt_idx = {
+            fase: (headers.index(cols[-1]) if cols[-1] in headers else -1)
+            for fase, cols in FASE_VELDEN.items()
+        }
+        code_fn = hoofdgroep_code(path)
+        fn = os.path.basename(path)
+        for r in rows:
+            name = (r[ni] if ni < len(r) else "").strip()
+            if not name:
+                continue
+            if name.casefold() in excl:
+                continue
+            total += 1
+            code = ((r[hi] if hi >= 0 and hi < len(r) else "").strip()
+                    or code_fn).upper()
+            miss = []
+            for fase in FASE_VOLGORDE:
+                present = any((r[i] if i < len(r) else "").strip()
+                              for i in fase_idx.get(fase, ()))
+                if not present:
+                    continue
+                li = lt_idx.get(fase, -1)
+                lt = (r[li] if 0 <= li < len(r) else "").strip()
+                if not lt:
                     miss.append(FASE_LABELS[fase])
             if miss:
                 missing.append({"name": name, "hoofdgroep": code, "file": fn,
@@ -3245,6 +3345,88 @@ def check_verboden_kleur(src: str, name_col: str = "omschrijving",
 
     bad.sort(key=lambda d: (d["file"], d["name"].casefold(), d["column"]))
     return {"total": total, "ok": ok, "forbidden": sorted(fb),
+            "columns": sorted(checked_cols), "bad": bad}
+
+
+def _kleur_is_geldig(val: str) -> bool:
+    """True als `val` een geldige kleurwaarde is: een AutoCAD-kleurindex 1..255,
+    of een RGB-tripel `r,g,b` met elk component 0..255 (spaties en voorloopnullen
+    toegestaan, bv. '0,0,0', '102,153,204', '056,067,070'). Een lege waarde wordt
+    hier NIET als geldig geteld — die hoort vóór de aanroep te worden overgeslagen.
+    Alles anders (bv. '0' los, een lijntype-naam) is ongeldig."""
+    v = (val or "").strip()
+    if not v:
+        return False
+    if v.isdigit():
+        return 1 <= int(v) <= 255          # ACI-index: 1..255 (0 is ongeldig)
+    parts = [p.strip() for p in v.split(",")]
+    if len(parts) == 3 and all(p.isdigit() and 0 <= int(p) <= 255 for p in parts):
+        return True                        # RGB-tripel (componenten 0..255)
+    return False
+
+
+def check_kleur_geldig(src: str, name_col: str = "omschrijving",
+                       kl_prefix: str = "kl") -> dict:
+    """Controleer dat elke gevulde KLEUR-cel een geldige kleur bevat.
+
+    Scant alle kleur-kolommen (naam begint met `kl_prefix`, standaard 'kl' — de
+    kl_*-kolommen van de vier fasen) en meldt elke NIET-lege cel waarvan de waarde
+    geen geldige kleur is. Geldig = een AutoCAD-kleurindex `1..255`, of een
+    RGB-tripel `r,g,b` (elk component 0..255). Een leeg veld betekent 'niet
+    tekenen' en is toegestaan; een losse `0` is dat NIET (dan hoort het veld leeg
+    te zijn). Zo worden o.a. kleur `0` en per ongeluk in een kleurkolom beland
+    namen (bv. een lijntype) gevangen.
+
+    `src` mag een MAP met CSV's of één CSV-bestand zijn. Dit is een FOUT (telt mee
+    in het publicatie-overzicht).
+
+    Geeft terug:
+      {
+        "total":   aantal gecontroleerde (gevulde) kleur-cellen,
+        "ok":      aantal daarvan met een geldige kleur,
+        "columns": de gecontroleerde kleur-kolommen,
+        "bad":     [ {name, file, row, column, found} ],  # ongeldige kleur
+      }
+    """
+    pref = (kl_prefix or "kl").lower()
+    empty = {"total": 0, "ok": 0, "columns": [], "bad": []}
+    if not src:
+        return empty
+    if os.path.isdir(src):
+        paths = sorted(glob.glob(os.path.join(src, "*.csv")))
+    elif os.path.isfile(src):
+        paths = [src]
+    else:
+        return empty
+
+    total = 0
+    ok = 0
+    bad: list[dict] = []
+    checked_cols: set = set()
+    for path in paths:
+        headers, rows = read_table(path)
+        kcols = [(h, i) for i, h in enumerate(headers)
+                 if h.lower().startswith(pref)]
+        if not kcols:
+            continue
+        checked_cols.update(h for h, _ in kcols)
+        ni = headers.index(name_col) if name_col in headers else -1
+        fn = os.path.basename(path)
+        for i, r in enumerate(rows):
+            name = (r[ni] if 0 <= ni < len(r) else "").strip()
+            for col, ci in kcols:
+                val = (r[ci] if ci < len(r) else "").strip()
+                if not val:
+                    continue
+                total += 1
+                if _kleur_is_geldig(val):
+                    ok += 1
+                else:
+                    bad.append({"name": name, "file": fn, "row": i + 2,
+                                "column": col, "found": val})
+
+    bad.sort(key=lambda d: (d["file"], d["name"].casefold(), d["column"]))
+    return {"total": total, "ok": ok,
             "columns": sorted(checked_cols), "bad": bad}
 
 

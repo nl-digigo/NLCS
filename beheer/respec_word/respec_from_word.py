@@ -45,8 +45,23 @@ except ImportError:
     sys.exit("FOUT: python-docx ontbreekt. Installeer met:  pip install python-docx")
 
 ABSTRACT_FILENAME = "0-samenvatting.md"
-_HEADING_RE = re.compile(r"^(?:heading|kop)\s*(\d+)$", re.I)
+# Kopstijlen: de standaard "Heading 1"/"Kop 1", maar ook sjabloonstijlen met een
+# prefix die op het kernwoord heading/kop/hoofd eindigen (bv. "ITA-Hoofd 1").
+_HEADING_RE = re.compile(r"^(?:.*?[-_])?(?:heading|kop|hoofd)\s*(\d+)$", re.I)
 _ABSTRACT_RE = re.compile(r"(samenvatting|abstract)", re.I)
+
+
+def set_custom_heading_style(base: str):
+    """Laat een eigen kopstijl-basisnaam (bv. 'ITA-Hoofd') ook als kop-niveau gelden.
+    De bijbehorende stijlen heten dan '<base> 1', '<base> 2', ... (spatie/streep/
+    underscore vóór het cijfer mag)."""
+    global _HEADING_RE
+    base = (base or "").strip()
+    if not base:
+        return
+    esc = re.escape(base)
+    _HEADING_RE = re.compile(
+        rf"^(?:{esc}|(?:.*?[-_])?(?:heading|kop|hoofd))[-_ ]*(\d+)$", re.I)
 
 
 # --------------------------------------------------------------------------- #
@@ -76,8 +91,14 @@ def _iter_blocks(doc):
             yield Table(child, doc)
 
 
-def _make_image_saver(doc, media_dir: str, enable: bool):
+def _make_image_saver(doc, media_dir: str, rel_prefix: str,
+                      name_prefix: str, enable: bool):
+    """Schrijf ingesloten afbeeldingen weg naar media_dir met een document-gerelateerde
+    naam (<name_prefix>-<n>.<ext>) en lever een relatieve src op (rel_prefix + naam),
+    zodat alle documenten uit dezelfde gedeelde media-map kunnen putten."""
     seen: dict = {}
+    prefix = (name_prefix or "afbeelding").strip("-") or "afbeelding"
+    rel = rel_prefix if rel_prefix.endswith("/") else rel_prefix + "/"
 
     def save(rid: str):
         if not enable or not rid:
@@ -89,15 +110,32 @@ def _make_image_saver(doc, media_dir: str, enable: bool):
             return None
         ext = os.path.splitext(part.partname)[1] or ".png"
         os.makedirs(media_dir, exist_ok=True)
-        name = f"img{len(seen) + 1}{ext}"
+        name = f"{prefix}-{len(seen) + 1}{ext}"
         with open(os.path.join(media_dir, name), "wb") as f:
             f.write(part.blob)
-        ref = f"media/{name}"
+        ref = f"{rel}{name}"
         seen[rid] = ref
         return ref
 
     save.seen = seen
     return save
+
+
+def _find_shared_media(out_dir: str) -> str:
+    """Zoek de gedeelde media-map waar alle documenten uit putten: de eerste ouder met
+    een bestaande 'media'-submap, of <docs>/media als er een 'docs'-ouder is. Valt terug
+    op <out_dir>/media als er niets gevonden wordt."""
+    cur = os.path.abspath(out_dir)
+    while True:
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            break
+        if os.path.isdir(os.path.join(parent, "media")):
+            return os.path.join(parent, "media")
+        if os.path.basename(parent).lower() == "docs":
+            return os.path.join(parent, "media")
+        cur = parent
+    return os.path.join(out_dir, "media")
 
 
 def _run_md(run: "Run", img) -> str:
@@ -197,7 +235,7 @@ def _block_md(block, img) -> str:
     li = _list_info(para)
     if li is not None:
         level, ordered = li
-        marker = "1." if ordered else "-"
+        marker = "1." if ordered else "*"
         return ("  " * level + marker + " " + text) if text else ""
     return text
 
@@ -213,12 +251,22 @@ _SUBTITLE_STYLES = {"subtitle", "ondertitel", "subtitel"}
 
 
 def convert_docx(docx_path: str, out_dir: str, chapter_level: int = 1,
-                 images: bool = True):
+                 images: bool = True, media_dir: str = None,
+                 media_prefix: str = None):
     """Splits het Word-document in hoofdstukken en schrijf per hoofdstuk een .md.
-    Retourneert (doc_titel, abstract_name|None, [chapter_files], n_afbeeldingen).
-    De documentnaam is de Word-Titel + eventuele Ondertitel."""
+    Retourneert (doc_titel, abstract_name|None, [chapter_files], n_afbeeldingen, media_dir).
+    De documentnaam is de Word-Titel + eventuele Ondertitel.
+
+    Afbeeldingen komen standaard in de gedeelde media-map (<docs>/media) waar alle
+    documenten uit putten, met een document-gerelateerde naam (<media_prefix>-<n>) en een
+    relatief src-pad daarheen. Met media_dir forceer je een andere media-map."""
     doc = Document(docx_path)
-    img = _make_image_saver(doc, os.path.join(out_dir, "media"), images)
+    if media_dir is None:
+        media_dir = _find_shared_media(out_dir)
+    rel_prefix = os.path.relpath(media_dir, out_dir).replace(os.sep, "/")
+    name_prefix = _slug(media_prefix) if media_prefix else os.path.basename(
+        os.path.normpath(out_dir))
+    img = _make_image_saver(doc, media_dir, rel_prefix, name_prefix, images)
 
     title_txt = sub_txt = ""
     front: list = []
@@ -271,7 +319,7 @@ def convert_docx(docx_path: str, out_dir: str, chapter_level: int = 1,
             f.write(content.rstrip() + "\n")
         chapter_files.append(fname)
 
-    return doc_title, abstract_name, chapter_files, len(img.seen)
+    return doc_title, abstract_name, chapter_files, len(img.seen), media_dir
 
 
 # --------------------------------------------------------------------------- #
@@ -303,8 +351,21 @@ def main() -> int:
                     help='Redacteur/editor als "Naam;Bedrijf" (herhaalbaar).')
     ap.add_argument("--chapter-level", type=int, default=1,
                     help="Kop-niveau dat een nieuw hoofdstuk begint (standaard 1).")
+    ap.add_argument("--heading-style", default=None,
+                    help="Basisnaam van een eigen kopstijl in het Word-document, bv. "
+                         "'ITA-Hoofd' (de stijlen heten dan 'ITA-Hoofd 1', "
+                         "'ITA-Hoofd 2', ...). Standaard worden al Heading/Kop/Hoofd-"
+                         "stijlen herkend, ook met sjabloonprefix.")
     ap.add_argument("--no-images", action="store_true",
-                    help="Afbeeldingen NIET extraheren naar media/.")
+                    help="Afbeeldingen NIET extraheren.")
+    ap.add_argument("--media-dir", default=None,
+                    help="Map voor de afbeeldingen. Standaard de gedeelde media-map "
+                         "(<docs>/media) waar alle documenten uit putten; de src-paden "
+                         "verwijzen daar relatief naartoe.")
+    ap.add_argument("--media-prefix", default=None,
+                    help="Prefix voor de afbeeldingsnamen (<prefix>-1.png, ...). "
+                         "Standaard de doctype-mapnaam, zodat de naam naar het document "
+                         "verwijst i.p.v. img1/img2.")
     ap.add_argument("--no-shell", action="store_true",
                     help="Alleen de hoofdstuk-.md's maken; respec_new niet aanroepen.")
     ap.add_argument("--force", action="store_true",
@@ -316,6 +377,8 @@ def main() -> int:
         print(f"FOUT: Word-document niet gevonden: {args.docx}")
         return 2
 
+    set_custom_heading_style(args.heading_style)
+
     out_dir = _resolve_outdir(args.path, args.version, args.living, args.advies)
     os.makedirs(out_dir, exist_ok=True)
 
@@ -326,8 +389,12 @@ def main() -> int:
               "Gebruik --force om ze te overschrijven, of kies een lege (sub)map.")
         return 2
 
-    doc_title, abstract_name, chapter_files, n_imgs = convert_docx(
-        args.docx, out_dir, chapter_level=args.chapter_level, images=not args.no_images)
+    # Default-prefix voor afbeeldingsnamen = de doctype-map (bv. 'handboek'), niet de
+    # versiemap, zodat de naam naar het document verwijst.
+    media_prefix = args.media_prefix or os.path.basename(os.path.normpath(args.path))
+    doc_title, abstract_name, chapter_files, n_imgs, media_dir = convert_docx(
+        args.docx, out_dir, chapter_level=args.chapter_level, images=not args.no_images,
+        media_dir=args.media_dir, media_prefix=media_prefix)
 
     title = args.title or doc_title
     if not title:
@@ -340,6 +407,9 @@ def main() -> int:
     print(f"Word -> Markdown: {len(chapter_files)} hoofdstuk(ken)"
           + (f", abstract: {abstract_name}" if abstract_name else ", geen abstract")
           + (f", {n_imgs} afbeelding(en)" if n_imgs else "") + ".")
+    if n_imgs:
+        print(f"  afbeeldingen -> {media_dir}  (naam: "
+              f"{_slug(args.media_prefix) if args.media_prefix else os.path.basename(os.path.normpath(out_dir))}-<n>)")
     for fn in chapter_files:
         print(f"  - {fn}")
     if not chapter_files:

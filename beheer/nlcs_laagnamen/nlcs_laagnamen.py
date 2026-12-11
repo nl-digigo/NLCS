@@ -200,6 +200,8 @@ def cmd_hoofdgroepen(args) -> int:
 
 DEFAULT_OUTDIR = (r"C:\Users\100289\OneDrive - CROW\Documents\GitHub"
                   r"\NLCSdev\ontwikkeling")
+DEFAULT_TABELLEN = (r"C:\Users\100289\OneDrive - CROW\Documents\GitHub"
+                    r"\NLCSacc\tabellen")
 
 
 def _objectnaam(hg: str, label: str) -> str:
@@ -237,53 +239,137 @@ def _matcht(symdisp: str, objnaam: str) -> bool:
 
 
 _OPTIE_SUFFIX = re.compile(r"-[^-_]+$")   # een eind-optie (bv. -SO), zonder underscore
-_NUM_TOEV = re.compile(r"(?:_\d+)+")      # alleen nummer-segmenten, bv. _01 of _01_02
+_NUM_SUFFIX = re.compile(r"_\d+$")        # numeriek variant-achtervoegsel, bv. _01, _02
 
 
-def _toevoeging(symdisp: str, objnaam: str):
-    """Het stuk van de (S-loze) symboolnaam NA de objectnaam, met de optie (-SO e.d.)
-    eraf. None als de symboolnaam niet bij de objectnaam begint; "" als het symbool
-    (op de optie na) exact de objectnaam is."""
-    if not _matcht(symdisp, objnaam):
-        return None
-    rest = symdisp[len(objnaam):]          # bv. "_01-SO", "_01_KL-SO", "-SO" of ""
-    return _OPTIE_SUFFIX.sub("", rest)     # optie eraf -> "_01", "_01_KL", "" ...
+def _is_overbodig(symdisp: str, objnaam=None) -> bool:
+    """Voegt het symbool niets toe en hoeft het dus niet in de tabel? Beide regels
+    gelden altijd (ongeacht de objectnaam; `objnaam` wordt niet gebruikt):
+    - De symboolnaam (op de optie na) eindigt op `_KL` → de klein-variant, eruit.
+    - De symboolnaam (op de optie na) eindigt op een numerieke variant `_01`, `_02`,
+      … → een genummerde variant, eruit (de basisnaam volstaat)."""
+    base = _OPTIE_SUFFIX.sub("", symdisp)
+    return base.endswith("_KL") or _NUM_SUFFIX.search(base) is not None
 
 
-def _is_overbodig(symdisp: str, objnaam) -> bool:
-    """Voegt het symbool niets toe en hoeft het dus niet in de tabel?
-    - De symboolnaam (op de optie na) eindigt op `_KL` → de klein-variant, altijd eruit,
-      ongeacht of hij bij de objectnaam past.
-    - Of de toevoeging t.o.v. de objectnaam bestaat alleen uit nummer-segmenten
-      (`_01`, `_02`, ...). Een lege toevoeging (symbool == objectnaam) telt niet mee.
-    objnaam mag None zijn (hoofdgroep-niveau): dan geldt alleen de `_KL`-regel."""
-    if _OPTIE_SUFFIX.sub("", symdisp).endswith("_KL"):
-        return True
-    if objnaam is None:
-        return False
-    toev = _toevoeging(symdisp, objnaam)
-    return bool(toev) and _NUM_TOEV.fullmatch(toev) is not None
+def _segmenten(naam: str):
+    """Splits de naam voor de kolommen E en verder ALLEEN op `_` en `-`; elk segment
+    komt in een eigen opvolgende kolom. Lege segmenten worden weggelaten. Geen
+    semantische type/maat/term-kolommen (die leverden honderden kolommen op)."""
+    return [s for s in re.split(r"[-_]", naam) if s]
 
 
-_DIM = re.compile(r"^\d+(?:[Xx]\d+)*$")   # puur-numerieke maat, bv. 1000X1200 of 2X1
+def _load_endpoint(args, code):
+    """Objecten + neutrale symbolen van het SPARQL-endpoint halen. Geeft
+    (hg_uri, label, parent, sobj_objs, sym_phs, symlabel) terug; label[o] = de
+    kant-en-klare objectnaam (HG-<object>_<sub..>[-bew])."""
+    endpoint = normalize_endpoint(args.endpoint)
+    print(f"Endpoint:   {endpoint}")
+    print(f"Hoofdgroep: {code}")
+    key, secret = get_credentials(endpoint)
+
+    obj_rows = list(csv.DictReader(io.StringIO(
+        run_sparql(endpoint, Q_OBJ_SOBJECT.replace("%HG%", code), key, secret))))
+    sym_rows = list(csv.DictReader(io.StringIO(
+        run_sparql(endpoint, Q_SYM_PH.replace("%HG%", code), key, secret))))
+    if not obj_rows:
+        print(f"FOUT: geen objecten gevonden voor hoofdgroep '{code}'.", file=sys.stderr)
+        raise SystemExit(1)
+
+    hg_uri = obj_rows[0]["hg"]
+    label, parent, sobj_objs = {}, {}, {}
+    for r in obj_rows:
+        o = r["objectURI"]; par = (r.get("parentURI") or "").strip()
+        sob = (r.get("sobject") or "").strip()
+        label[o] = _objectnaam(code, r["objLabel"])
+        if par and par != o and par != hg_uri and parent.get(o) in (None, hg_uri):
+            parent[o] = par
+        parent.setdefault(o, hg_uri)
+        if sob:
+            sobj_objs.setdefault(sob, set()).add(o)
+
+    sym_phs, symlabel = {}, {}
+    for r in sym_rows:
+        su = r["symURI"]; ph = (r.get("phLabel") or "").strip()
+        symlabel[su] = r["symLabel"]
+        if ph in sobj_objs:
+            sym_phs.setdefault(su, set()).add(ph)
+    return hg_uri, label, parent, sobj_objs, sym_phs, symlabel
 
 
-def _split_naam(naam: str):
-    """Splits de naam voor de kolommen E en verder. Het kopstuk (HG-OBJECT, alles
-    vóór de eerste "_") wordt genegeerd. Van de resterende segmenten is het eerste de
-    *type*-term; een puur-numeriek segment (NxM[xP]) is een *maat* en wordt op de X
-    in losse getallen gesplitst; elk ander segment is een *term*.
-    Geeft (type, [maat-getallen], [term-segmenten]) terug."""
-    rest = naam.split("_")[1:]
-    if not rest:
-        return "", [], []
-    maten, terms = [], []
-    for seg in rest[1:]:
-        if _DIM.match(seg):
-            maten.extend(re.split(r"[Xx]", seg))
-        else:
-            terms.append(seg)
-    return rest[0], maten, terms
+def _load_csv(args, code):
+    """Zelfde gegevens uit de bestaande export-CSV's (all-objects + symbolen), zónder
+    endpoint. Objecten: hoofdgroep/object/subobject01..05/bewerking -> objectnaam,
+    kind_vanURI -> ouder, sobject -> zoekterm. Neutrale (fase-loze) symbolen worden aan
+    een object-sobject gekoppeld als de SYMBOOLNAAM op een naamgrens met die sobject
+    begint (bv. 'SVH-ASFALT' -> 'SVH-ASFALT_FREESVAK-SO'); de diepste (langste) wint."""
+    tdir = args.tabellen_dir or DEFAULT_TABELLEN
+    ao = args.all_objects or os.path.join(tdir, f"all-objects-{args.version}.csv")
+    sy = args.symbolen or os.path.join(tdir, f"symbolen-{args.version}.csv")
+    for p, wat in ((ao, "all-objects"), (sy, "symbolen")):
+        if not os.path.isfile(p):
+            print(f"FOUT: {wat}-CSV niet gevonden: {p}", file=sys.stderr)
+            raise SystemExit(2)
+    print(f"Bron:       CSV  (geen endpoint)")
+    print(f"  objecten: {ao}")
+    print(f"  symbolen: {sy}")
+    print(f"Hoofdgroep: {code}")
+    cu = code.upper()
+
+    def objnaam(r):
+        naam = f"{code}-{(r.get('object') or '').strip()}"
+        for i in range(1, 6):
+            s = (r.get(f"subobject0{i}") or "").strip()
+            if s:
+                naam += f"_{s}"
+        bew = (r.get("bewerking") or "").strip()
+        if bew:
+            naam += f"-{bew}"
+        return naam
+
+    label, parent_raw, sobj_objs, objset = {}, {}, {}, set()
+    with open(ao, encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            if (r.get("hoofdgroep") or "").strip().upper() != cu:
+                continue
+            o = (r.get("objectURI") or "").strip()
+            if not o:
+                continue
+            objset.add(o)
+            label[o] = objnaam(r)
+            parent_raw[o] = (r.get("kind_vanURI") or "").strip()
+            sob = (r.get("sobject") or "").strip()
+            if sob:
+                sobj_objs.setdefault(sob, set()).add(o)
+    if not objset:
+        print(f"FOUT: geen objecten voor hoofdgroep '{code}' in {ao}.", file=sys.stderr)
+        raise SystemExit(1)
+
+    # Hoofdgroep-URI = de ouder-URI die zelf geen object is (de top van de tak).
+    roots = {p for p in parent_raw.values() if p and p not in objset}
+    hg_uri = sorted(roots)[0] if roots else "__HG__"
+    parent = {o: (parent_raw[o] if parent_raw.get(o) in objset else hg_uri)
+              for o in objset}
+
+    def boundary(nm, pre):
+        return nm == pre or nm.startswith(pre + "_") or nm.startswith(pre + "-")
+
+    sobj_list = sorted(sobj_objs, key=len, reverse=True)
+    sym_phs, symlabel = {}, {}
+    with open(sy, encoding="utf-8-sig") as f:
+        for r in csv.DictReader(f):
+            if (r.get("fase") or "").strip():
+                continue                      # alleen neutrale (fase-loze) symbolen
+            nm = (r.get("symbool") or "").strip()
+            su = (r.get("symboolURI") or "").strip()
+            if not nm or not su:
+                continue
+            hits = {s for s in sobj_list if boundary(nm, s)}
+            if not hits:
+                continue
+            symlabel[su] = nm
+            sym_phs[su] = hits
+    return hg_uri, label, parent, sobj_objs, sym_phs, symlabel
 
 
 def cmd_objectsymbolen(args) -> int:
@@ -308,30 +394,15 @@ def cmd_objectsymbolen(args) -> int:
               "python -m pip install openpyxl", file=sys.stderr)
         return 2
 
-    endpoint = normalize_endpoint(args.endpoint)
-    print(f"Endpoint:   {endpoint}")
-    print(f"Hoofdgroep: {code}")
-    key, secret = get_credentials(endpoint)
-
-    obj_rows = list(csv.DictReader(io.StringIO(
-        run_sparql(endpoint, Q_OBJ_SOBJECT.replace("%HG%", code), key, secret))))
-    sym_rows = list(csv.DictReader(io.StringIO(
-        run_sparql(endpoint, Q_SYM_PH.replace("%HG%", code), key, secret))))
-    if not obj_rows:
-        print(f"FOUT: geen objecten gevonden voor hoofdgroep '{code}'.", file=sys.stderr)
-        return 1
-
-    hg_uri = obj_rows[0]["hg"]
-    label, parent, sobj_objs = {}, {}, {}
-    for r in obj_rows:
-        o = r["objectURI"]; lbl = r["objLabel"]; par = (r.get("parentURI") or "").strip()
-        sob = (r.get("sobject") or "").strip()
-        label[o] = lbl
-        if par and par != o and par != hg_uri and parent.get(o) in (None, hg_uri):
-            parent[o] = par
-        parent.setdefault(o, hg_uri)
-        if sob:
-            sobj_objs.setdefault(sob, set()).add(o)
+    csv_mode = getattr(args, "source", "endpoint") == "csv" or bool(args.all_objects)
+    if csv_mode:
+        hg_uri, label, parent, sobj_objs, sym_phs, symlabel = _load_csv(args, code)
+    else:
+        if not args.endpoint:
+            print("FOUT: --endpoint is verplicht (of gebruik --source csv).",
+                  file=sys.stderr)
+            return 2
+        hg_uri, label, parent, sobj_objs, sym_phs, symlabel = _load_endpoint(args, code)
 
     def path(o):
         seq, cur, seen = [], o, set()
@@ -351,15 +422,9 @@ def cmd_objectsymbolen(args) -> int:
                 break
         return common
 
-    # Elk neutraal symbool toewijzen aan de LANGSTE (diepste) object-gekoppelde sobject
-    # waar het onder hangt (zo komt NOPPENTEGEL_300X300 bij ...NOPPENTEGEL, niet bij de
-    # bredere VERKEERSTEGEL).
-    sym_phs, symlabel = {}, {}
-    for r in sym_rows:
-        su = r["symURI"]; ph = (r.get("phLabel") or "").strip()
-        symlabel[su] = r["symLabel"]
-        if ph in sobj_objs:
-            sym_phs.setdefault(su, set()).add(ph)
+    # Elk neutraal symbool is al gekoppeld aan de object-gekoppelde sobject(en) waar het
+    # onder hangt; kies de LANGSTE (diepste) -> zo komt NOPPENTEGEL_300X300 bij
+    # ...NOPPENTEGEL en niet bij de bredere VERKEERSTEGEL.
     assigned = {su: max(phs, key=len) for su, phs in sym_phs.items() if phs}
 
     # Plaatsen op de LCA van de objecten met die sobject.
@@ -398,8 +463,8 @@ def cmd_objectsymbolen(args) -> int:
             r = symrow(su, None, code)   # bovenliggend = hoofdgroep; alleen de _KL-regel
             if r is not None:
                 rows.append(r)
-    for o in sorted(label, key=lambda u: _objectnaam(code, label[u])):
-        objnaam = _objectnaam(code, label[o])
+    for o in sorted(label, key=lambda u: label[u]):
+        objnaam = label[o]
         rows.append((_bovenliggend(objnaam), o, "object", objnaam, False))
         for su in sorted(set(placed.get(o, [])), key=lambda u: symlabel[u]):
             r = symrow(su, objnaam, objnaam)   # bovenliggend = de objectnaam erboven
@@ -412,40 +477,25 @@ def cmd_objectsymbolen(args) -> int:
         base = getattr(args, "out_dir", None) or DEFAULT_OUTDIR
         out = os.path.join(base, f"objectsymbolen-{code}.xlsx")
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-    # Naam-opsplitsing vanaf kolom E: <type-kolommen> | maat1.. | <term-kolommen>.
-    # Kopstuk (HG-OBJECT, vóór de 1e "_") genegeerd; het 1e resterende segment is het
-    # "type", elk ander niet-numeriek segment een "term" -> beide krijgen een eigen,
-    # uitgelijnde kolom per waarde (waarde zelf in de cel). Een puur-numerieke maat
-    # (NxM[xP]) wordt op de X gesplitst in gedeelde maat-kolommen. Object- én
-    # symboolrijen worden gelijk behandeld.
-    splits = [_split_naam(r[3]) for r in rows]
-    maat_n = max((len(m) for _, m, _ in splits), default=0)
-    type_order, term_order = [], []
-    for typ, _, terms in splits:
-        if typ and typ not in type_order:
-            type_order.append(typ)
-        for t in terms:
-            if t not in term_order:
-                term_order.append(t)
+    # Naam-opsplitsing vanaf kolom E: de naam wordt ALLEEN op "_" en "-" gesplitst,
+    # elk segment in een eigen opvolgende kolom (deel 1, deel 2, ...). Object- en
+    # symboolrijen worden per segment-positie uitgelijnd. Geen semantische
+    # type/maat/term-kolommen meer (die leverden honderden kolommen op).
+    seg_rows = [_segmenten(r[3]) for r in rows]
+    max_seg = max((len(s) for s in seg_rows), default=0)
+    headers = [f"deel {i + 1}" for i in range(max_seg)]
 
     wb = Workbook(); ws = wb.active; ws.title = code
-    header = (["concept-URI", "naam", "soort", "bovenliggend object"]
-              + list(type_order) + [f"maat{i+1}" for i in range(maat_n)]
-              + list(term_order))
-    ws.append(header)
+    ws.append(["concept-URI", "naam", "soort", "bovenliggend object"] + headers)
     for c in ws[1]:
         c.font = Font(bold=True); c.fill = PatternFill("solid", fgColor="D6E4F0")
     hgfill = PatternFill("solid", fgColor="FFE103")
     objfill = PatternFill("solid", fgColor="EAF1FA")
     mismfill = PatternFill("solid", fgColor="FFC7CE")
     n_mism = 0
-    for (boven, uri, soort, naam, mism), (typ, maten, terms) in zip(rows, splits):
-        tset = set(terms)
-        vals = ([uri, naam, soort, boven]
-                + [typ if t == typ else "" for t in type_order]
-                + [maten[i] if i < len(maten) else "" for i in range(maat_n)]
-                + [t if t in tset else "" for t in term_order])
-        ws.append(vals)
+    for (boven, uri, soort, naam, mism), segs in zip(rows, seg_rows):
+        extra = segs + [""] * (max_seg - len(segs))
+        ws.append([uri, naam, soort, boven] + extra)
         cells = ws[ws.max_row]
         if soort == "object":
             for c in cells:
@@ -461,14 +511,8 @@ def cmd_objectsymbolen(args) -> int:
     ws.column_dimensions["B"].width = 50
     ws.column_dimensions["C"].width = 11
     ws.column_dimensions["D"].width = 50
-    n_base = 4
-    for j in range(len(type_order)):
-        ws.column_dimensions[get_column_letter(n_base + 1 + j)].width = 16
-    for i in range(maat_n):
-        ws.column_dimensions[get_column_letter(n_base + 1 + len(type_order) + i)].width = 8
-    for k in range(len(term_order)):
-        ws.column_dimensions[
-            get_column_letter(n_base + 1 + len(type_order) + maat_n + k)].width = 14
+    for j in range(max_seg):
+        ws.column_dimensions[get_column_letter(5 + j)].width = 14
     ws.freeze_panes = "B2"
     wb.save(out)
 
@@ -501,9 +545,23 @@ def main() -> int:
 
     s = sub.add_parser("objectsymbolen",
                        help="Objectenboom + neutrale (fase-loze) symbolen -> Excel.")
-    s.add_argument("--endpoint", required=True,
-                   help="Publicatielink (http-link mag; wordt https + /sparql).")
+    s.add_argument("--endpoint", default=None,
+                   help="Publicatielink (http-link mag; wordt https + /sparql). "
+                        "Verplicht bij --source endpoint (de standaard).")
     s.add_argument("--hoofdgroep", required=True, help="Hoofdgroepcode, bv. VH of RI.")
+    s.add_argument("--source", choices=["endpoint", "csv"], default="endpoint",
+                   help="Bron: 'endpoint' (SPARQL, standaard) of 'csv' (de bestaande "
+                        "export-CSV's; veel sneller, geen login). --all-objects impliceert csv.")
+    s.add_argument("--tabellen-dir", default=None,
+                   help="csv: map met de export-CSV's (default: ...NLCSacc/tabellen).")
+    s.add_argument("--version", default="5-2",
+                   help="csv: versielabel in de CSV-namen all-objects-<v>.csv / "
+                        "symbolen-<v>.csv (default 5-2).")
+    s.add_argument("--all-objects", default=None,
+                   help="csv: expliciet pad naar all-objects-CSV (overschrijft "
+                        "--tabellen-dir/--version; impliceert --source csv).")
+    s.add_argument("--symbolen", default=None,
+                   help="csv: expliciet pad naar symbolen-CSV.")
     s.add_argument("--out", default=None,
                    help="Exact Excel-uitvoerbestand (overschrijft --out-dir).")
     s.add_argument("--out-dir", default=None,
