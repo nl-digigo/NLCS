@@ -44,7 +44,8 @@ SUBGROUP_ORDER = {
     "Generiek": ["Agenda's en verslagen", "Issues", "Documenten", "Beheer", "Overig"],
     "NLCS Tekenstandaard": ["Query's", "Genereren (.lin/.pat)", "Controles",
                             "Overzichten", "Changelogs en viewer", "Overig"],
-    "NLCS Objectgericht": ["Query's", "Changelogs en viewer", "Overig"],
+    "NLCS Objectgericht": ["Query's", "Changelogs en viewer",
+                           "Genereren 1e versie Classificatie", "Overig"],
     "Overig": ["Overig"],
 }
 DEFAULT_SUBGROUP = "Overig"

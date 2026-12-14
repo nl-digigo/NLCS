@@ -1,0 +1,10 @@
+# SPARQL-adressen voor /query-gwsw-mapping (GWSW -> NLCS mapping, direct).
+# Formaat: sleutel = waarde. Regels met # zijn commentaar.
+# De skill opent dit bestand en vraagt ALTIJD of de adressen nog actueel zijn
+# voordat de export draait. Pas hieronder aan als een adres verouderd is.
+
+# GWSW-mapping SPARQL-endpoint (de nlcs-gwsw-publicatie, NLCS x GWSW).
+gwsw-endpoint = https://hub.laces.tech/digitalbuildingdata/nlcs/test/nlcs-gwsw-test/versions/nlcs-5-2-gwsw-1-6/sparql
+
+# NLCS named graph (default-graph-uri, ZONDER /sparql) voor de NLCS-namen + ID's.
+nlcs-graph = https://hub.laces.tech/digitalbuildingdata/nlcs/test/nlcs-test/versions/5-2-15

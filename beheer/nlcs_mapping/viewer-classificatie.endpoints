@@ -1,0 +1,14 @@
+# SPARQL-adressen voor /viewer-classificatie (classificatie-boom -> interactieve pagina).
+# Formaat: sleutel = waarde. Regels met # zijn commentaar.
+# De skill opent dit bestand en vraagt ALTIJD of de adressen nog actueel zijn
+# voordat de export + paginabouw draaien. Pas hieronder aan als een adres verouderd is.
+
+# Classificatie SPARQL-endpoint (de classificatie-RI-publicatie). Nu leeg: vul in bij gebruik.
+# voorbeeld: https://hub.laces.tech/.../test/nlcs-classificatie-ri---kern/versions/v0_0_5/sparql
+classificatie-endpoint =
+
+# NLCS named graph (default-graph-uri) voor NLCS-namen, ID's en symbolen.
+nlcs-graph = http://hub.laces.tech/digitalbuildingdata/nlcs/live/nlcs/versions/5_0_2
+
+# IMBOR CombiGraph (token-vrij) voor de IMBOR-koppeling.
+imbor-combigraph = https://hub.laces.tech/crow/imbor/2025/p/volledig-combigraph/sparql

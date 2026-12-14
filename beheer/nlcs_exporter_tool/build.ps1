@@ -1,51 +1,18 @@
-# build.ps1 - Bouw de Mapping-Exporter tot één .exe:
-#   dist\Mapping-Exporter.exe    (blauwe E) - BGT, GWSW, classificatie-RI
+# build.ps1 - GUI opgeheven.
 #
-# De NLCS-publicatie-export is opgevolgd door de console-tool NLCS-Query.exe
-# (beheer\nlcs_query\, een skill per query); het oude NLCS-Exporter-GUI-target
-# is daarom verwijderd.
+# De Mapping-Exporter-GUI (dist\Mapping-Exporter.exe, main_mapping.py / ex_gui.py)
+# is opgevolgd door de CONSOLE-tool NLCS-Mapping.exe (beheer\nlcs_mapping\), met een
+# skill per export:
+#   /query-bgt              -> NLCS-Mapping.exe bgt
+#   /query-gwsw-mapping     -> NLCS-Mapping.exe gwsw
+#   /query-class            -> NLCS-Mapping.exe class   (GWSW via classificatie-RI)
+#   /viewer-classificatie   -> NLCS-Mapping.exe viewer  (boom-pagina)
 #
-# Gebruik (vanuit deze map):
-#     powershell -ExecutionPolicy Bypass -File .\build.ps1
+# De export-engine ex_core.py blijft hier staan en wordt ONGEWIJZIGD door
+# beheer\nlcs_mapping\nlcs_mapping.py hergebruikt. ex_gui.py / main_mapping.py worden
+# niet meer gebouwd. Bouw de console-tool met: beheer\nlcs_mapping\build.ps1
 #
-# De .rq-queries worden live uit de door de gebruiker gekozen repo-map gelezen;
-# alleen het familie-icoon wordt meegebundeld (voor het venstericoon).
+# (De eerdere NLCS-publicatie-export is al eerder vervangen door NLCS-Query.exe.)
 
-$ErrorActionPreference = "Stop"
-
-$py = "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"
-if (-not (Test-Path $py)) {
-    Write-Error "Python niet gevonden op $py. Pas het pad in build.ps1 aan."
-}
-
-& $py -m pip install --quiet --upgrade pyinstaller requests pillow
-if ($LASTEXITCODE -ne 0) { Write-Error "pip install mislukte." }
-
-# (naam, entrypoint, icoon)
-$targets = @(
-    @{ name = "Mapping-Exporter"; entry = "main_mapping.py"; icon = "E-blue.ico" }
-)
-
-foreach ($t in $targets) {
-    Remove-Item -Recurse -Force build, "$($t.name).spec" -ErrorAction SilentlyContinue
-    Remove-Item -Force "dist\$($t.name).exe" -ErrorAction SilentlyContinue
-
-    $iconArgs = @()
-    if (Test-Path $t.icon) { $iconArgs = @("--icon", $t.icon, "--add-data", "$($t.icon);.") }
-
-    & $py -m PyInstaller `
-        --onefile `
-        --windowed `
-        --name $t.name `
-        --paths "..\nlcs_token" `
-        --hidden-import nlcs_cred `
-        @iconArgs `
-        $t.entry
-    if ($LASTEXITCODE -ne 0) { Write-Error "PyInstaller-build van $($t.name) mislukte." }
-
-    Remove-Item -Recurse -Force build, "$($t.name).spec", __pycache__ -ErrorAction SilentlyContinue
-    Write-Host "Klaar: dist\$($t.name).exe" -ForegroundColor Green
-}
-
-Write-Host ""
-Write-Host "Beide exporters gebouwd in dist\." -ForegroundColor Green
+Write-Host "De Mapping-Exporter-GUI is opgeheven. Bouw in plaats daarvan de console-tool:" -ForegroundColor Yellow
+Write-Host "  cd ..\nlcs_mapping ; .\build.ps1   ->  dist\NLCS-Mapping.exe" -ForegroundColor Yellow

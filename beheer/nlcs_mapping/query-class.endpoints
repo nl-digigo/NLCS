@@ -1,0 +1,11 @@
+# SPARQL-adressen voor /query-class (GWSW -> NLCS via classificatie-RI, met overerving).
+# Formaat: sleutel = waarde. Regels met # zijn commentaar.
+# De skill opent dit bestand en vraagt ALTIJD of de adressen nog actueel zijn
+# voordat de export draait. Pas hieronder aan als een adres verouderd is.
+
+# Classificatie SPARQL-endpoint (de classificatie-RI-publicatie). Nu leeg: vul in bij gebruik.
+# voorbeeld: https://hub.laces.tech/.../test/nlcs-classificatie-ri---kern/versions/v0_0_5/sparql
+classificatie-endpoint =
+
+# NLCS named graph (default-graph-uri) voor de NLCS-namen + ID's.
+nlcs-graph = http://hub.laces.tech/digitalbuildingdata/nlcs/live/nlcs/versions/5_0_2

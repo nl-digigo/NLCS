@@ -1,0 +1,14 @@
+# Locaties voor /taxonomie-riolering (classificatie-RI taxonomie -> HTML).
+# Formaat: sleutel = waarde. Regels met # zijn commentaar.
+# De skill opent dit bestand en vraagt ALTIJD eerst of het endpoint nog actueel is
+# en of de TTL-paden kloppen, voordat de boom gegenereerd wordt.
+
+# Classificatie-RI SPARQL-endpoint. Nu leeg: vul in bij gebruik.
+# voorbeeld: https://hub.laces.tech/.../test/nlcs-classificatie-ri---kern/versions/v0_0_5/sparql
+endpoint =
+
+# GWSW-model-TTL (voor de GWSW-concept-labels / badge-tooltip). Lokaal pad.
+gwsw-ttl =
+
+# IMBOR-kern-2025-TTL (voor de kern-lidmaatschapscheck: welk GWSW-concept in de kern zit).
+imbor-ttl =
