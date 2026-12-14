@@ -128,23 +128,28 @@ def fetch_objects(endpoint, key, secret) -> dict:
 
 
 # -- TTL's parsen -----------------------------------------------------------
-def parse_gwsw_labels(ttl_path, log) -> dict:
-    """{gwswURI: prefLabel} uit de GWSW-model-TTL (voor de badge-tooltip)."""
-    labels = {}
+def parse_gwsw(ttl_path, log):
+    """(labels{uri:prefLabel}, names set) uit de GWSW-model-TTL. Deze TTL is het
+    GWSW 1.7-model (prefix gwsw: .../1.7/totaal/); `names` = de concept-namen (het
+    deel na de laatste '/') die in 1.7 bestaan, om 1.6-exactMatch-termen die ook in
+    1.7 zitten te herkennen (zelfde naam, andere versie in de URI)."""
+    labels, names = {}, set()
     if not ttl_path or not os.path.isfile(ttl_path):
         log(f"  LET OP: GWSW-TTL niet gevonden ({ttl_path or 'leeg'}); "
-            f"GWSW-labels vallen terug op de URI.")
-        return labels
+            f"GWSW 1.7 niet bepaald (alleen 1.6 uit de exactMatch).")
+        return labels, names
     from rdflib import Graph
     from rdflib.namespace import SKOS, RDFS
     g = Graph()
     g.parse(ttl_path)
     for s, _p, o in g:
         su = str(s)
-        if GWSW_NS in su and su not in labels and _p in (SKOS.prefLabel, RDFS.label):
-            labels[su] = str(o)
-    log(f"  GWSW-TTL: {len(labels)} concept-labels.")
-    return labels
+        if GWSW_NS in su:
+            names.add(su.rsplit("/", 1)[-1])
+            if _p in (SKOS.prefLabel, RDFS.label) and su not in labels:
+                labels[su] = str(o)
+    log(f"  GWSW-TTL (1.7): {len(labels)} labels, {len(names)} concept-namen.")
+    return labels, names
 
 
 def parse_imbor_kern_gwsw(ttl_path, log) -> set:
@@ -178,9 +183,13 @@ def ancestors(uri, objs) -> set:
     return seen
 
 
-def build_tree(objs, kern_gwsw, log):
-    """Bepaal getoonde (introducer-)objecten + badges + her-ouderde boom."""
-    shown = {}          # uri -> {"gwsw": bool, "imbor": bool}
+def build_tree(objs, kern_gwsw, gwsw17_names, log):
+    """Bepaal getoonde (introducer-)objecten + badges + her-ouderde boom.
+
+    `gwsw17_names` = de concept-namen die in het GWSW 1.7-model bestaan. De
+    exactMatch-URI's zijn 1.6; een object krijgt daarnaast een GWSW 1.7-badge als
+    de naam (het deel na de laatste '/') van zo'n 1.6-concept ook in 1.7 voorkomt."""
+    shown = {}          # uri -> {"gwsw": bool, "gwsw17": bool, "imbor": bool}
     for uri, o in objs.items():
         anc = ancestors(uri, objs)
         anc_targets = set()
@@ -191,9 +200,11 @@ def build_tree(objs, kern_gwsw, log):
         # IMBOR ook via een GWSW-concept dat in de IMBOR-kern zit
         imbor_via_kern = any(g in kern_gwsw for g in new_gwsw)
         gwsw_badge = bool(new_gwsw)
+        gwsw17_badge = any(g.rsplit("/", 1)[-1] in gwsw17_names for g in new_gwsw)
         imbor_badge = bool(new_imbor) or imbor_via_kern
         if gwsw_badge or imbor_badge:
-            shown[uri] = {"gwsw": gwsw_badge, "imbor": imbor_badge}
+            shown[uri] = {"gwsw": gwsw_badge, "gwsw17": gwsw17_badge,
+                          "imbor": imbor_badge}
 
     # her-ouderen naar dichtstbijzijnde getoonde voorouder (BFS over parents)
     display_parent = {}
@@ -220,32 +231,38 @@ def build_tree(objs, kern_gwsw, log):
         dp = display_parent.get(uri)
         (children[dp] if dp else roots).append(uri)
     n_g = sum(1 for v in shown.values() if v["gwsw"])
+    n_g17 = sum(1 for v in shown.values() if v["gwsw17"])
     n_i = sum(1 for v in shown.values() if v["imbor"])
     log(f"  Getoond: {len(shown)} objecttypen "
-        f"({n_g} met GWSW-, {n_i} met IMBOR-koppeling).")
-    return shown, children, roots, n_g, n_i
+        f"({n_g} met GWSW 1.6-, waarvan {n_g17} ook GWSW 1.7-, "
+        f"{n_i} met IMBOR-koppeling).")
+    return shown, children, roots, n_g, n_g17, n_i
 
 
 # -- HTML -------------------------------------------------------------------
 _CSS = """
-:root{--ink:#1a1a2e;--line:#d7d9e0;--gwsw:#0b7285;--imbor:#8f3f00;--bg:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:15px/1.5 "Segoe UI",system-ui,sans-serif;padding:24px 16px}
-figure{margin:0 auto;max-width:960px}
-h1{font-size:20px;margin:0 0 4px}
-.tree,.tree ul{list-style:none;margin:0;padding:0}
-.tree ul{margin-left:18px;border-left:1px solid var(--line);padding-left:14px}
-.tree li{margin:3px 0}
-.node{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
-.nm{font-weight:600}
-.badge{font:600 10px/1 "Segoe UI";letter-spacing:.04em;padding:3px 6px;border-radius:4px;
-  color:#fff;text-transform:uppercase}
-.badge.gwsw{background:var(--gwsw)}
-.badge.imbor{background:var(--imbor)}
-figcaption{margin-top:16px;font-size:13px;color:#444;border-top:1px solid var(--line);
-  padding-top:10px}
-.count{font-weight:600}
+.nlcs-tax{margin:0 auto;max-width:960px;color:#1a1a2e;
+  font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+.nlcs-tax .tax-legend{display:flex;gap:16px;flex-wrap:wrap;align-items:center;
+  margin:0 0 16px;font-size:13px;color:#555}
+.nlcs-tax .tax-legend .item{display:inline-flex;align-items:center;gap:6px}
+.nlcs-tax .tax-boom ul{list-style:none;margin:0;padding-left:18px;
+  border-left:1px solid #d7d9e0}
+.nlcs-tax .tax-boom>ul{border-left:0;padding-left:0}
+.nlcs-tax .tax-boom li{margin:3px 0}
+.nlcs-tax .tax-boom summary{cursor:pointer}
+.nlcs-tax .tax-boom summary::-webkit-details-marker{color:#8a8a99}
+.nlcs-tax .tax-boom .leaf{list-style:none}
+.nlcs-tax .label{font-weight:600}
+.nlcs-tax .chip{display:inline-block;font:600 10px/1 "Segoe UI";letter-spacing:.04em;
+  padding:3px 6px;border-radius:4px;color:#fff;text-transform:uppercase;
+  margin-left:6px;vertical-align:middle;white-space:nowrap}
+.nlcs-tax .chip.gwsw{background:#0b7285}
+.nlcs-tax .chip.gwsw17{background:#1c7c54}
+.nlcs-tax .chip.imbor{background:#8f3f00}
+.nlcs-tax figcaption{margin-top:16px;font-size:13px;color:#444;
+  border-top:1px solid #d7d9e0;padding-top:10px}
+.nlcs-tax .count{font-weight:600}
 """
 
 
@@ -253,44 +270,56 @@ def _esc(s):
     return html.escape(s or "", quote=True)
 
 
-def render_html(objs, shown, children, roots, n_g, n_i, version, title, caption):
-    def badges(uri):
+def render_html(objs, shown, children, roots, n_g, n_g17, n_i, version, title, caption):
+    def chips(uri):
         b = shown[uri]
         parts = []
         if b["gwsw"]:
-            g = "; ".join(sorted(objs[uri].gwsw))
-            parts.append(f'<span class="badge gwsw" title="{_esc(g)}">GWSW</span>')
+            parts.append('<span class="chip gwsw">GWSW 1.6</span>')
+            if b.get("gwsw17"):
+                parts.append('<span class="chip gwsw17">GWSW 1.7</span>')
         if b["imbor"]:
-            i = "; ".join(sorted(objs[uri].imbor)) or "via GWSW-concept in IMBOR-kern 2025"
-            parts.append(f'<span class="badge imbor" title="{_esc(i)}">IMBOR</span>')
+            parts.append('<span class="chip imbor">IMBOR</span>')
         return "".join(parts)
 
-    def node(uri, depth):
+    def node(uri):
         kids = sorted(children.get(uri, []), key=lambda u: objs[u].name.casefold())
-        li = [f'<li><span class="node"><span class="nm">{_esc(objs[uri].name)}</span>'
-              f'{badges(uri)}</span>']
+        label = f'<span class="label">{_esc(objs[uri].name)}</span>{chips(uri)}'
         if kids:
-            li.append("<ul>")
-            li.extend(node(k, depth + 1) for k in kids)
-            li.append("</ul>")
-        li.append("</li>")
-        return "".join(li)
+            inner = "".join(node(k) for k in kids)
+            return (f'<li><details open><summary>{label}</summary>'
+                    f'<ul>{inner}</ul></details></li>')
+        return f'<li class="leaf">{label}</li>'
 
     roots_sorted = sorted(roots, key=lambda u: objs[u].name.casefold())
-    tree = "".join(node(u, 0) for u in roots_sorted)
+    tree = "".join(node(u) for u in roots_sorted)
+
+    legend = (
+        '<div class="tax-legend">'
+        '<span class="item"><span class="chip gwsw">GWSW 1.6</span>'
+        'koppeling naar GWSW 1.6</span>'
+        '<span class="item"><span class="chip gwsw17">GWSW 1.7</span>'
+        'term ook in GWSW 1.7</span>'
+        '<span class="item"><span class="chip imbor">IMBOR</span>'
+        'koppeling naar IMBOR</span>'
+        '</div>'
+    )
     cap = caption.replace("{n_imbor}", f'<span class="count">{n_i}</span>') \
                  .replace("{n_total}", str(len(shown))) \
-                 .replace("{n_gwsw}", str(n_g))
+                 .replace("{n_gwsw}", str(n_g)) \
+                 .replace("{n_gwsw17}", str(n_g17))
     return f"""<!doctype html>
 <html lang="nl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{_esc(title)}</title>
-<style>{_CSS}</style></head>
-<body><figure>
-<h1>{_esc(title)}</h1>
-<ul class="tree">{tree}</ul>
+<title>{_esc(title)}</title></head>
+<body>
+<figure class="nlcs-tax">
+<style>{_CSS}</style>
+{legend}
+<div class="tax-boom"><ul>{tree}</ul></div>
 <figcaption>{cap}</figcaption>
-</figure></body></html>
+</figure>
+</body></html>
 """
 
 
@@ -345,12 +374,14 @@ def main(argv=None) -> int:
     log("Classificatie queryen (directe exactMatch + boom)...")
     objs = fetch_objects(endpoint, key, secret)
     log(f"  {len(objs)} classificatie-objecten opgehaald.")
-    gwsw_labels = parse_gwsw_labels(gwsw_ttl, log)  # noqa: F841 (tooltip-reserve)
+    _gwsw_labels, gwsw17_names = parse_gwsw(gwsw_ttl, log)
     kern_gwsw = parse_imbor_kern_gwsw(imbor_ttl, log)
-    shown, children, roots, n_g, n_i = build_tree(objs, kern_gwsw, log)
+    shown, children, roots, n_g, n_g17, n_i = build_tree(
+        objs, kern_gwsw, gwsw17_names, log)
 
     caption = DEFAULT_CAPTION.replace("{version}", vdash.replace("-", "."))
-    page = render_html(objs, shown, children, roots, n_g, n_i, vdash, title, caption)
+    page = render_html(objs, shown, children, roots, n_g, n_g17, n_i,
+                       vdash, title, caption)
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         f.write(page)

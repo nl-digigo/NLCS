@@ -5,10 +5,10 @@
 
 # Classificatie-RI SPARQL-endpoint. Nu leeg: vul in bij gebruik.
 # voorbeeld: https://hub.laces.tech/.../test/nlcs-classificatie-ri---kern/versions/v0_0_5/sparql
-endpoint =
+endpoint = https://hub.laces.tech/digitalbuildingdata/nlcs/test/nlcs-classificatie-ri---kern
 
-# GWSW-model-TTL (voor de GWSW-concept-labels / badge-tooltip). Lokaal pad.
-gwsw-ttl =
+# GWSW-model-TTL (1.7; voor de GWSW 1.7-check + concept-labels). Lokaal pad.
+gwsw-ttl = C:\Users\100289\Downloads\ontologie-gwsw-1-7.ttl
 
 # IMBOR-kern-2025-TTL (voor de kern-lidmaatschapscheck: welk GWSW-concept in de kern zit).
-imbor-ttl =
+imbor-ttl = C:\Users\100289\Downloads\IMBOR-2025 (LinkedData zipfile)\imbor2025-kern.ttl
