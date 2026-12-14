@@ -1,0 +1,1194 @@
+<!DOCTYPE html><html lang="nl" data-lastpass-safe-prompts-active=""><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta charset="utf-8">
+<meta name="generator" content="ReSpec 32.3.0">
+<style>
+dfn{cursor:pointer}
+.dfn-panel{position:absolute;z-index:35;min-width:300px;max-width:500px;padding:.5em .75em;margin-top:.6em;font-family:MuseoSans,"Museo Sans",Museo,sans-serif;font-size:small;background:#fff;color:#000;box-shadow:0 1em 3em -.4em rgba(0,0,0,.3),0 0 1px 1px rgba(0,0,0,.05);border-radius:2px}
+.dfn-panel:not(.docked)>.caret{position:absolute;top:-9px}
+.dfn-panel:not(.docked)>.caret::after,.dfn-panel:not(.docked)>.caret::before{content:"";position:absolute;border:10px solid transparent;border-top:0;border-bottom:10px solid #fff;top:0}
+.dfn-panel:not(.docked)>.caret::before{border-bottom:9px solid #a2a9b1}
+.dfn-panel *{margin:0}
+.dfn-panel b{display:block;color:#000;margin-top:.25em}
+.dfn-panel ul a[href]{color:#333}
+.dfn-panel>div{display:flex}
+.dfn-panel a.self-link{font-weight:700;margin-right:auto}
+.dfn-panel .marker{padding:.1em;margin-left:.5em;border-radius:.2em;text-align:center;white-space:nowrap;font-size:90%;color:#040b1c}
+.dfn-panel .marker.dfn-exported{background:#d1edfd;box-shadow:0 0 0 .125em #1ca5f940}
+.dfn-panel .marker.idl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel a:not(:hover){text-decoration:none!important;border-bottom:none!important}
+.dfn-panel a[href]:hover{border-bottom-width:1px}
+.dfn-panel ul{padding:0}
+.dfn-panel li{margin-left:1em}
+.dfn-panel.docked{position:fixed;left:.5em;top:unset;bottom:2em;margin:0 auto;max-width:calc(100vw - .75em * 2 - .5em - .2em * 2);max-height:30vh;overflow:auto}
+</style>
+<link rel="stylesheet" href="https://docs.crow.nl/webfonts/webfonts.css">
+<link rel="stylesheet" href="https://docs.crow.nl/respec-design/stichting-crow/base.min.css">
+<link rel="stylesheet" media="(prefers-color-scheme: dark)" href="https://docs.crow.nl/respec-design/stichting-crow/dark.min.css">
+  
+  
+  
+  
+<title>Toelichting symbolen groeiplaatsen bomen 5.2</title>
+  
+  
+
+<style>
+:is([id*='google_ads_iframe'],[id*='taboola-'],.taboolaHeight,.taboola-placeholder,#top-ad,#credential_picker_container,#credentials-picker-container,#credential_picker_iframe,#onetap_google_intermediate_iframe,[id*='google-one-tap-iframe'],#google-one-tap-popup-container,.google-one-tap__module,.google-one-tap-modal-div,.adthrive-auto-injected-player-container,.adthrive[id^="cls-video-container"]:has(.adthrive-auto-injected-player-container),#amp_floatingAdDiv,#ez-content-blocker-container) {display:none!important;min-height:0!important;height:0!important;}
+</style>
+<style id="respec-mainstyle">
+@keyframes pop{
+0%{transform:scale(1,1)}
+25%{transform:scale(1.25,1.25);opacity:.75}
+100%{transform:scale(1,1)}
+}
+:is(h1,h2,h3,h4,h5,h6,a) abbr{border:none}
+dfn{font-weight:700}
+a.internalDFN{color:inherit;border-bottom:1px solid #99c;text-decoration:none}
+a.externalDFN{color:inherit;border-bottom:1px dotted #ccc;text-decoration:none}
+a.bibref{text-decoration:none}
+.respec-offending-element:target{animation:pop .25s ease-in-out 0s 1}
+.respec-offending-element,a[href].respec-offending-element{text-decoration:red wavy underline}
+@supports not (text-decoration:red wavy underline){
+.respec-offending-element:not(pre){display:inline-block}
+.respec-offending-element{background:url(data:image/gif;base64,R0lGODdhBAADAPEAANv///8AAP///wAAACwAAAAABAADAEACBZQjmIAFADs=) bottom repeat-x}
+}
+#references :target{background:#eaf3ff;animation:pop .4s ease-in-out 0s 1}
+cite .bibref{font-style:normal}
+a[href].orcid{padding-left:4px;padding-right:4px}
+a[href].orcid>svg{margin-bottom:-2px}
+.toc a,.tof a{text-decoration:none}
+a .figno,a .secno{color:#000;color:var(--toclink-text)}
+ol.tof,ul.tof{list-style:none outside none}
+.caption{margin-top:.5em;font-style:italic}
+table.simple{border-spacing:0;border-collapse:collapse;border-bottom:3px solid #005a9c}
+.simple th{background:#005a9c;color:#fff;padding:3px 5px;text-align:left}
+.simple th a{color:#fff;padding:3px 5px;text-align:left}
+.simple th[scope=row]{background:inherit;color:inherit;border-top:1px solid #ddd}
+.simple td{padding:3px 10px;border-top:1px solid #ddd}
+.simple tr:nth-child(even){background:#f0f6ff}
+.section dd>p:first-child{margin-top:0}
+.section dd>p:last-child{margin-bottom:0}
+.section dd{margin-bottom:1em}
+.section dl.attrs dd,.section dl.eldef dd{margin-bottom:0}
+#issue-summary>ul{column-count:2}
+#issue-summary li{list-style:none;display:inline-block}
+details.respec-tests-details{margin-left:1em;display:inline-block;vertical-align:top}
+details.respec-tests-details>*{padding-right:2em}
+details.respec-tests-details[open]{z-index:999999;position:absolute;border:thin solid #cad3e2;border-radius:.3em;background-color:#fff;padding-bottom:.5em}
+details.respec-tests-details[open]>summary{border-bottom:thin solid #cad3e2;padding-left:1em;margin-bottom:1em;line-height:2em}
+details.respec-tests-details>ul{width:100%;margin-top:-.3em}
+details.respec-tests-details>li{padding-left:1em}
+.self-link:hover{opacity:1;text-decoration:none;background-color:transparent}
+aside.example .marker>a.self-link{color:inherit}
+.header-wrapper{display:flex;align-items:baseline}
+:is(h2,h3,h4,h5,h6):not(#toc>h2,#abstract>h2,#sotd>h2,.head>h2){position:relative;left:-.5em}
+:is(h2,h3,h4,h5,h6):not(#toch2)+a.self-link{color:inherit;order:-1;position:relative;left:-1.1em;font-size:1rem;opacity:.5}
+:is(h2,h3,h4,h5,h6)+a.self-link::before{content:"§";text-decoration:none;color:var(--heading-text)}
+:is(h2,h3)+a.self-link{top:-.2em}
+:is(h4,h5,h6)+a.self-link::before{color:#000}
+@media (max-width:767px){
+dd{margin-left:0}
+}
+@media print{
+.removeOnSave{display:none}
+}
+</style>
+<link rel="icon" href="https://www.digigo.nu/files/uploads/2023/11/cropped-fav-32x32.png">
+<style>
+ul.index{columns:30ch;column-gap:1.5em}
+ul.index li{list-style:inherit}
+ul.index li span{color:inherit;cursor:pointer;white-space:normal}
+#index-defined-here ul.index li{font-size:.9rem}
+ul.index code{color:inherit}
+#index-defined-here .print-only{display:none}
+@media print{
+#index-defined-here .print-only{display:initial}
+}
+</style>
+<meta name="description" content="Dit document beschrijft de inhoudelijke en technische uitgangspunten voor de nieuwe NLCS-bibliotheek voor boomsymbolen, opgesteld in afstemming met het Norminstituut Bomen en op basis van het Handboek Bomen 2026.">
+<style>
+var{position:relative;cursor:pointer}
+var[data-type]::after,var[data-type]::before{position:absolute;left:50%;top:-6px;opacity:0;transition:opacity .4s;pointer-events:none}
+var[data-type]::before{content:"";transform:translateX(-50%);border-width:4px 6px 0 6px;border-style:solid;border-color:transparent;border-top-color:#000}
+var[data-type]::after{content:attr(data-type);transform:translateX(-50%) translateY(-100%);background:#000;text-align:center;font-family:"Dank Mono","Fira Code",monospace;font-style:normal;padding:6px;border-radius:3px;color:#daca88;text-indent:0;font-weight:400}
+var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
+</style>
+<script id="initialUserConfig" type="application/json">{
+  "specStatus": "DOC",
+  "subtitle": "Boven- en ondergrondse ruimtes op basis van het Handboek Bomen",
+  "shortName": "NLCS/groeiplaatsen-bomen/5-2",
+  "specType": "technische documentatie",
+  "imprint": "digigo",
+  "editors": [
+    {
+      "name": "Elisabeth de Vries",
+      "company": "DigiGO"
+    }
+  ],
+  "authors": [
+    {
+      "name": "Frank van der Heijden",
+      "company": "ITA Advies"
+    }
+  ],
+  "github": "https://github.com/nl-digigo/NLCS",
+  "license": "cc-by",
+  "lint": {
+    "no-unused-dfns": false
+  },
+  "localBiblio": {},
+  "publishISODate": "2026-12-11T00:00:00.000Z",
+  "generatedSubtitle": "digiGO technische documentatie, document 11 december 2026"
+}</script></head>
+
+<body class="h-entry informative" style="background-image: url(&quot;https://docs.crow.nl/respec-design/stichting-crow/status-nl/DOC.svg&quot;);"><div class="head">
+    <p class="logos"><a class="logo" href="https://www.digigo.nu"><img crossorigin="" alt="digiGO" height="75" src="https://docs.crow.nl/respec-design/stichting-crow/logo/digigo.svg" width="150">
+  </a></p>
+    <h1 id="title" class="title">Toelichting symbolen groeiplaatsen bomen 5.2</h1> <h2 id="subtitle" class="subtitle">Boven- en ondergrondse ruimtes op basis van het Handboek Bomen</h2>
+    <p id="w3c-state">digiGO technische documentatie,
+  document <time style="white-space: pre;" class="dt-published" datetime="2026-12-11">11 december 2026</time></p>
+    <details open="">
+      <summary>Meer informatie over dit document</summary>
+      <dl>
+        
+        
+        
+        <dt>Laatste werkversie:</dt><dd><a href="https://nl-digigo.github.io/NLCS/groeiplaatsen-bomen/5-2">https://nl-digigo.github.io/NLCS/groeiplaatsen-bomen/5-2</a></dd>
+        <dt>Geschiedenis:</dt><dd>
+                    <a href="https://github.com/nl-digigo/NLCS/commits/">Wijzigingsgeschiedenis</a>
+                  </dd>
+        
+        
+        
+        <dt>Redacteur:</dt><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Elisabeth de Vries</span> (<span class="p-org org h-org">DigiGO</span>)
+  </dd>
+        
+        <dt>Auteur:</dt><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Frank van der Heijden</span> (<span class="p-org org h-org">ITA Advies</span>)
+  </dd>
+        <dt>Feedback:</dt><dd>
+        <a href="https://github.com/nl-digigo/NLCS/">GitHub nl-digigo/NLCS</a>
+        (<a href="https://github.com/nl-digigo/NLCS/pulls/">wijzigingsverzoeken</a>,
+        <a href="https://github.com/nl-digigo/NLCS/issues/new/choose">nieuw issue</a>,
+        <a href="https://github.com/nl-digigo/NLCS/issues/">openstaande issues</a>)
+      </dd>
+        
+        
+      </dl>
+    </details>
+    
+    <p class="copyright">
+    Copyright ©
+    2026
+    
+    <a href="https://www.digigo.nu">digiGO</a>.
+    digiGO
+    <a href="https://www.digigo.nu/disclaimer">disclaimer</a>
+      van toepassing en gedistribueerd onder
+      <a rel="license" href="https://creativecommons.org/licenses/by/4.0/" title="Creative Commons Naamsvermelding">CC BY 4.0</a>
+  </p>
+    <hr title="Separator for header">
+  </div>
+  
+  <section id="abstract" class="introductory"><h2>Samenvatting</h2><p>Dit document beschrijft de inhoudelijke en technische uitgangspunten voor de nieuwe <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-1">NLCS</a>-bibliotheek voor boomsymbolen, opgesteld in afstemming met het Norminstituut Bomen en op basis van het Handboek Bomen 2026.</p>
+<p>Het behandelt de statische basissymbolen en hun classificatie en naamgeving, het laaggebruik, de geometrische opbouw, de attribuutinformatie, de arceringen, de toepassing van <a data-link-type="dfn" href="#dfn-status" class="internalDFN" id="ref-for-dfn-status-1">NLCS-status</a>sen en de <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-2">NLCS</a>-objectstructuur. Dynamische symbolen komen aan bod als optionele, applicatiespecifieke aanvulling.</p>
+<p>Het document vormt de basis voor het opstellen, beheren, controleren en uitbreiden van de bibliotheek.</p>
+</section>
+  <section id="sotd" class="introductory"><h2>Status van dit document</h2><p><em>Deze paragraaf
+      beschrijft de status van dit document ten tijde van publicatie. Het is
+      mogelijk dat er actuelere versies van dit document bestaan. Bekijk de
+      lijst van digiGO technische standaarden op
+      <a href="https://www.digigo.nu/">www.digigo.nu</a>
+      en alle digiGO-publicaties via
+      <a href="https://www.digigo.nu">www.digigo.nu</a>.</em></p><p>
+      
+      Een publicatie als document
+          impliceert geen onderschrijven door digiGO.
+    </p>Aan dit document kunnen wijzigingen op elk moment worden
+          doorgevoerd.<p>
+      <a href="https://github.com/nl-digigo/NLCS/issues/">GitHub Issues</a> wordt gebruikt voor de discussie
+      van dit document. Eén issue per onderwerp vereenvoudigt de verwerking.
+    </p></section><nav id="toc"><h2 class="introductory" id="inhoudsopgave">Inhoudsopgave</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Samenvatting</a></li><li class="tocline"><a class="tocxref" href="#sotd">Status van dit document</a></li><li class="tocline"><a class="tocxref" href="#doel-van-dit-document"><bdi class="secno">1. </bdi>Doel van dit document</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#scope"><bdi class="secno">1.1 </bdi>Scope</a></li></ol></li><li class="tocline"><a class="tocxref" href="#brondocumenten-en-actualisatie"><bdi class="secno">2. </bdi>Brondocumenten en actualisatie</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#inhoudelijke-hoofdbron"><bdi class="secno">2.1 </bdi>Inhoudelijke hoofdbron</a></li><li class="tocline"><a class="tocxref" href="#terminologie"><bdi class="secno">2.2 </bdi>Terminologie</a></li><li class="tocline"><a class="tocxref" href="#brontabel"><bdi class="secno">2.3 </bdi>Brontabel</a></li><li class="tocline"><a class="tocxref" href="#actualisatiecyclus"><bdi class="secno">2.4 </bdi>Actualisatiecyclus</a></li><li class="tocline"><a class="tocxref" href="#toepassingsdoel-van-de-symbolen"><bdi class="secno">2.5 </bdi>Toepassingsdoel van de symbolen</a></li></ol></li><li class="tocline"><a class="tocxref" href="#classificatie-en-naamgeving"><bdi class="secno">3. </bdi>Classificatie en naamgeving</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#basisinformatie-voor-symboolnamen"><bdi class="secno">3.1 </bdi>Basisinformatie voor symboolnamen</a></li><li class="tocline"><a class="tocxref" href="#naamopbouw-statische-symbolen"><bdi class="secno">3.2 </bdi>Naamopbouw statische symbolen</a></li><li class="tocline"><a class="tocxref" href="#vorm-en-knotbomen"><bdi class="secno">3.3 </bdi>Vorm- en knotbomen</a></li></ol></li><li class="tocline"><a class="tocxref" href="#laaggebruik-binnen-de-symbolen"><bdi class="secno">4. </bdi>Laaggebruik binnen de symbolen</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#afzonderlijke-entiteiten"><bdi class="secno">4.1 </bdi>Afzonderlijke entiteiten</a></li><li class="tocline"><a class="tocxref" href="#laag-voor-attribuutinformatie"><bdi class="secno">4.2 </bdi>Laag voor attribuutinformatie</a></li><li class="tocline"><a class="tocxref" href="#kleurgebruik-en-plotpresentatie"><bdi class="secno">4.3 </bdi>Kleurgebruik en plotpresentatie</a></li></ol></li><li class="tocline"><a class="tocxref" href="#geometrische-opbouw-van-de-symbolen"><bdi class="secno">5. </bdi>Geometrische opbouw van de symbolen</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#stampositie"><bdi class="secno">5.1 </bdi>Stampositie</a></li><li class="tocline"><a class="tocxref" href="#boomkroondiameter"><bdi class="secno">5.2 </bdi>Boomkroondiameter</a></li><li class="tocline"><a class="tocxref" href="#obstakelvrije-ruimte-bovengronds"><bdi class="secno">5.3 </bdi>Obstakelvrije ruimte bovengronds</a></li><li class="tocline"><a class="tocxref" href="#stabiliteitskluit"><bdi class="secno">5.4 </bdi>Stabiliteitskluit</a></li><li class="tocline"><a class="tocxref" href="#obstakelvrije-ruimte-ondergronds"><bdi class="secno">5.5 </bdi>Obstakelvrije ruimte ondergronds</a></li></ol></li><li class="tocline"><a class="tocxref" href="#attributen"><bdi class="secno">6. </bdi>Attributen</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#algemene-toepassing"><bdi class="secno">6.1 </bdi>Algemene toepassing</a></li><li class="tocline"><a class="tocxref" href="#presentatievolgorde-van-de-attributen"><bdi class="secno">6.2 </bdi>Presentatievolgorde van de attributen</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#inhoudelijke-handboek-bomen-2026-attributen"><bdi class="secno">6.2.1 </bdi>Inhoudelijke Handboek Bomen 2026-attributen</a></li><li class="tocline"><a class="tocxref" href="#gebruiker-specifieke-attributen"><bdi class="secno">6.2.2 </bdi>Gebruiker specifieke attributen</a></li></ol></li><li class="tocline"><a class="tocxref" href="#bkv-en-kroonprojectie"><bdi class="secno">6.3 </bdi>BKV en kroonprojectie</a></li><li class="tocline"><a class="tocxref" href="#afronding-bkv"><bdi class="secno">6.4 </bdi>Afronding BKV</a></li><li class="tocline"><a class="tocxref" href="#afronding-doorwortelbare-ruimte-dwr"><bdi class="secno">6.5 </bdi>Afronding doorwortelbare ruimte (DWR)</a></li><li class="tocline"><a class="tocxref" href="#optionele-grondsoorten"><bdi class="secno">6.6 </bdi>Optionele grondsoorten</a></li><li class="tocline"><a class="tocxref" href="#teksthoogte-attributen"><bdi class="secno">6.7 </bdi>Teksthoogte attributen</a></li></ol></li><li class="tocline"><a class="tocxref" href="#arceringen"><bdi class="secno">7. </bdi>Arceringen</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#technische-inhoud-arceerpatroon"><bdi class="secno">7.1 </bdi>Technische inhoud arceerpatroon</a></li></ol></li><li class="tocline"><a class="tocxref" href="#toepassing-van-nlcs-statussen"><bdi class="secno">8. </bdi>Toepassing van <abbr title="Nederlandse CAD Standaard">NLCS</abbr>-statussen</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#status-nieuw"><bdi class="secno">8.1 </bdi>Status Nieuw</a></li><li class="tocline"><a class="tocxref" href="#status-bestaand"><bdi class="secno">8.2 </bdi>Status Bestaand</a></li><li class="tocline"><a class="tocxref" href="#status-vervallen"><bdi class="secno">8.3 </bdi>Status Vervallen</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#laag-van-het-vervallenkruis"><bdi class="secno">8.3.1 </bdi>Laag van het vervallenkruis</a></li></ol></li><li class="tocline"><a class="tocxref" href="#status-tijdelijk"><bdi class="secno">8.4 </bdi>Status Tijdelijk</a></li><li class="tocline"><a class="tocxref" href="#status-revisie"><bdi class="secno">8.5 </bdi>Status Revisie</a></li></ol></li><li class="tocline"><a class="tocxref" href="#nlcs-objectstructuur-voor-beoogde-omloop"><bdi class="secno">9. </bdi><abbr title="Nederlandse CAD Standaard">NLCS</abbr>-objectstructuur voor beoogde omloop</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#object-en-subobjecten"><bdi class="secno">9.1 </bdi>Object en subobjecten</a></li><li class="tocline"><a class="tocxref" href="#plaatsing-van-symbolen"><bdi class="secno">9.2 </bdi>Plaatsing van symbolen</a></li></ol></li><li class="tocline"><a class="tocxref" href="#dynamische-symbolen"><bdi class="secno">10. </bdi>Dynamische symbolen</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#doel"><bdi class="secno">10.1 </bdi>Doel</a></li><li class="tocline"><a class="tocxref" href="#naamgeving"><bdi class="secno">10.2 </bdi>Naamgeving</a></li><li class="tocline"><a class="tocxref" href="#keuzemogelijkheden"><bdi class="secno">10.3 </bdi>Keuzemogelijkheden</a></li></ol></li><li class="tocline"><a class="tocxref" href="#bestaande-nlcs-symbolen"><bdi class="secno">11. </bdi>Bestaande <abbr title="Nederlandse CAD Standaard">NLCS</abbr>-symbolen</a></li><li class="tocline"><a class="tocxref" href="#toepassing-op-overige-nlcs-boomsymbolen"><bdi class="secno">12. </bdi>Toepassing op overige <abbr title="Nederlandse CAD Standaard">NLCS</abbr>-boomsymbolen</a></li><li class="tocline"><a class="tocxref" href="#beheer-en-kwaliteitsborging"><bdi class="secno">13. </bdi>Beheer- en kwaliteitsborging</a></li><li class="tocline"><a class="tocxref" href="#wijzigingen-in-uitgangspunten-symbolen"><bdi class="secno">14. </bdi>Wijzigingen in uitgangspunten symbolen</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#laagindeling-attributen"><bdi class="secno">14.1 </bdi>Laagindeling attributen</a></li><li class="tocline"><a class="tocxref" href="#boomnummer"><bdi class="secno">14.2 </bdi>Boomnummer</a></li><li class="tocline"><a class="tocxref" href="#kleurgebruik-en-plotpresentatie-0"><bdi class="secno">14.3 </bdi>Kleurgebruik en plotpresentatie</a></li><li class="tocline"><a class="tocxref" href="#teksthoogte-attributen-0"><bdi class="secno">14.4 </bdi>Teksthoogte attributen</a></li></ol></li><li class="tocline"><a class="tocxref" href="#bevestigde-en-aanvullende-uitgangspunten"><bdi class="secno">15. </bdi>Bevestigde en aanvullende uitgangspunten</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#beoogde-eindbeelden"><bdi class="secno">15.1 </bdi>Beoogde eindbeelden</a></li><li class="tocline"><a class="tocxref" href="#dynamische-symbolen-0"><bdi class="secno">15.2 </bdi>Dynamische symbolen</a></li><li class="tocline"><a class="tocxref" href="#attribuutwaarden-en-brongegevens"><bdi class="secno">15.3 </bdi>Attribuutwaarden en brongegevens</a></li><li class="tocline"><a class="tocxref" href="#omlooptijd-en-generieke-boomsymbolen"><bdi class="secno">15.4 </bdi>OMLOOPTIJD en generieke boomsymbolen</a></li><li class="tocline"><a class="tocxref" href="#presentatie-statussen-b-n-en-v"><bdi class="secno">15.5 </bdi>Presentatie statussen B, N en V</a></li></ol></li><li class="tocline"><a class="tocxref" href="#openstaande-besluit-en-bespreekpunten"><bdi class="secno">16. </bdi>Openstaande besluit- en bespreekpunten</a></li><li class="tocline"><a class="tocxref" href="#overkoepelend-uitgangspunt"><bdi class="secno">17. </bdi>Overkoepelend uitgangspunt</a></li><li class="tocline"><a class="tocxref" href="#definities"><bdi class="secno">18. </bdi>Definities</a></li><li class="tocline"><a class="tocxref" href="#index"><bdi class="secno">A. </bdi>Index</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#index-defined-here"><bdi class="secno">A.1 </bdi>Termen gedefinieerd door deze specificatie</a></li><li class="tocline"><a class="tocxref" href="#index-defined-elsewhere"><bdi class="secno">A.2 </bdi>Termen gedefinieerd door referentie</a></li></ol></li></ol></nav>
+    <section class="informative" id="doel-van-dit-document"><div class="header-wrapper"><h2 id="x1-doel-van-dit-document"><bdi class="secno">1. </bdi>Doel van dit document</h2><a class="self-link" href="#doel-van-dit-document" aria-label="Permalink for Section 1."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<p>Dit document bevat de inhoudelijke en technische uitgangspunten voor de definitieve uitwerking van de nieuwe <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-3">NLCS</a>-bibliotheek voor boomsymbolen. De uitgangspunten zijn gevormd in afstemming met het Norminstituut Bomen.</p>
+<p>Het document geldt als basis voor:</p>
+<ul>
+<li><p>het opstellen en beheren van de statische boomsymbolen;</p>
+</li>
+<li><p>het inrichten van de bijbehorende <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-4">NLCS</a>-objecten, subobjecten, lagen en arceringen;</p>
+</li>
+<li><p>het controleren en valideren van de bibliotheek;</p>
+</li>
+<li><p>toekomstige wijzigingen en uitbreidingen.</p>
+</li>
+</ul>
+<p>Daarnaast als optionele basis voor</p>
+<ul>
+<li>het samenstellen van de dynamische AutoCAD-symbolen;</li>
+</ul>
+<p>Afwijkingen van deze uitgangspunten worden doorgevoerd nadat hierover inhoudelijke afstemming heeft plaatsgevonden en de wijziging als nieuw besluit is vastgelegd.</p>
+<section id="scope"><div class="header-wrapper"><h3 id="x1-1-scope"><bdi class="secno">1.1 </bdi>Scope</h3><a class="self-link" href="#scope" aria-label="Permalink for Section 1.1"></a></div>
+<p>Dit document heeft betrekking op de statische basissymbolen, de bijbehorende attribuutinformatie, laagstructuur, arceringen en <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-5">NLCS</a>-objectstructuur.</p>
+<p>Dynamische symbolen worden als optionele, applicatiespecifieke aanvulling beschreven. De toepassing op overige bestaande <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-6">NLCS</a>-boomsymbolen valt buiten de initiële release.</p>
+<p>De beoogde toepassing van deze bibliotheekrelease is <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-7">NLCS</a> 5.2. De statische basissymbolen vormen de softwareonafhankelijke basis van de bibliotheek. Dynamische symbolen maken vooralsnog geen onderdeel uit van de standaard <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-8">NLCS</a>-uitlevering.</p>
+</section></section>
+  <section class="informative" id="brondocumenten-en-actualisatie"><div class="header-wrapper"><h2 id="x2-brondocumenten-en-actualisatie"><bdi class="secno">2. </bdi>Brondocumenten en actualisatie</h2><a class="self-link" href="#brondocumenten-en-actualisatie" aria-label="Permalink for Section 2."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<section id="inhoudelijke-hoofdbron"><div class="header-wrapper"><h3 id="x2-1-inhoudelijke-hoofdbron"><bdi class="secno">2.1 </bdi>Inhoudelijke hoofdbron</h3><a class="self-link" href="#inhoudelijke-hoofdbron" aria-label="Permalink for Section 2.1"></a></div>
+<p>Het hoofduitgangspunt voor de bibliotheek is:</p>
+<p><strong>Handboek Bomen 2026 –</strong> <strong>Bijlage 1.2 Kengetallen bomenontwerp, Handboek Bomen 2026</strong><strong>.</strong></p>
+<p>De waarden en classificaties uit deze bijlage vormen de basis voor de geometrie, kenmerken en attribuutwaarden van de boomsymbolen.</p>
+</section><section id="terminologie"><div class="header-wrapper"><h3 id="x2-2-terminologie"><bdi class="secno">2.2 </bdi>Terminologie</h3><a class="self-link" href="#terminologie" aria-label="Permalink for Section 2.2"></a></div>
+<p>Het Handboek Bomen 2026 is leidend voor de inhoudelijke terminologie, classificaties en kengetallen. De Formele beschrijving <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-9">NLCS</a> is leidend voor de technische naamgeving, codering, laagopbouw en presentatie binnen de <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-10">NLCS</a>-bibliotheek.</p>
+</section><section id="brontabel"><div class="header-wrapper"><h3 id="x2-3-brontabel"><bdi class="secno">2.3 </bdi>Brontabel</h3><a class="self-link" href="#brontabel" aria-label="Permalink for Section 2.3"></a></div>
+<p>De voor de bibliotheek benodigde kengetallen worden vastgelegd in één (gevalideerd) Excelbestand, KENGETALLEN BOMENONTWERP_2NLCS_v1.0.xlsx.</p>
+<p>Dit bestand geldt als centrale brontabel voor het genereren en controleren van de symbolen.</p>
+<p>De brontabel bevat:</p>
+<ul>
+<li><p>de combinaties van boomgrootte, beoogde omloop, kroontype en groeitype;</p>
+</li>
+<li><p>de bijbehorende geometrische waarden;</p>
+</li>
+<li><p>de attribuutwaarden;</p>
+</li>
+<li><p>de toegepaste afrondingsregels;</p>
+</li>
+<li><p>de afgeleide rekenwaarden;</p>
+</li>
+<li><p>de unieke <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-11">NLCS</a>-symboolnaam.</p>
+</li>
+</ul>
+<p>De symbolen worden vanuit deze gevalideerde brontabel gegenereerd. Handmatige afwijkingen in afzonderlijke symbolen zijn niet toegestaan.</p>
+</section><section id="actualisatiecyclus"><div class="header-wrapper"><h3 id="x2-4-actualisatiecyclus"><bdi class="secno">2.4 </bdi>Actualisatiecyclus</h3><a class="self-link" href="#actualisatiecyclus" aria-label="Permalink for Section 2.4"></a></div>
+<p>Het Norminstituut Bomen hanteert in beginsel een releasecyclus van <strong>vier jaar</strong>. Tussentijdse inhoudelijke aanpassingen zijn niet gebruikelijk. Ook op basis van de ervaringen van de afgelopen jaren is het niet gebruikelijk dat wijzigingen worden aangebracht in de brondata die voor deze toepassing wordt gebruikt.</p>
+<p>De bibliotheek is gekoppeld aan een concrete versie van het Handboek Bomen en de bijbehorende brontabel. Een wijziging van de brongegevens leidt niet automatisch tot aanpassing van een reeds gepubliceerde bibliotheek, maar wordt verwerkt in een nieuwe bibliotheekrelease en kan in de basis met iedere versie van <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-12">NLCS</a> bibliotheek worden verwerkt.</p>
+</section><section id="toepassingsdoel-van-de-symbolen"><div class="header-wrapper"><h3 id="x2-5-toepassingsdoel-van-de-symbolen"><bdi class="secno">2.5 </bdi>Toepassingsdoel van de symbolen</h3><a class="self-link" href="#toepassingsdoel-van-de-symbolen" aria-label="Permalink for Section 2.5"></a></div>
+<p>De boomsymbolen zijn primair bedoeld voor het presenteren van beoogde <strong>eindbeelden</strong> van bomen en de daarbij behorende boven- en ondergrondse ruimteclaims, overeenkomstig het Handboek Bomen 2026, binnen ontwerp-, uitvoerings- en beheertekeningen.</p>
+<p>Ieder inhoudelijk onderdeel wordt als afzonderlijke entiteit in het symbool opgenomen. Hierdoor kunnen onderdelen onafhankelijk van elkaar worden in- en uitgeschakeld. De gebruiker kan de grafische presentatie daarmee afstemmen op de projectfase en het doel van de tekening.</p>
+<p><em>Voorbeelden:</em></p>
+<ul>
+<li><p>in een <strong>technisch ontwerp</strong> kunnen ook boven- en ondergrondse ruimtereserveringen worden getoond;</p>
+</li>
+<li><p>in een <strong>beheeromgeving</strong> kunnen aanvullende kenmerken en attribuutwaarden zichtbaar worden gemaakt.</p>
+</li>
+</ul>
+<p>De statische basissymbolen vormen altijd de inhoudelijke en technische basis. Dynamische functionaliteit wordt uitsluitend als aanvullend gebruiksmiddel toegepast voor een specifieke CAD-applicatie zoals bijvoorbeeld AutoCAD of Microstation.</p>
+</section></section>
+  <section class="informative" id="classificatie-en-naamgeving"><div class="header-wrapper"><h2 id="x3-classificatie-en-naamgeving"><bdi class="secno">3. </bdi>Classificatie en naamgeving</h2><a class="self-link" href="#classificatie-en-naamgeving" aria-label="Permalink for Section 3."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<section id="basisinformatie-voor-symboolnamen"><div class="header-wrapper"><h3 id="x3-1-basisinformatie-voor-symboolnamen"><bdi class="secno">3.1 </bdi>Basisinformatie voor symboolnamen</h3><a class="self-link" href="#basisinformatie-voor-symboolnamen" aria-label="Permalink for Section 3.1"></a></div>
+<p>Ieder statisch boomsymbool heeft een symboolnaam op basis van één unieke combinatie van:
+1.	beoogde omloop;
+2.	boomgrootte;
+3.	kroontype;
+4.	groeitype.</p>
+</section><section id="naamopbouw-statische-symbolen"><div class="header-wrapper"><h3 id="x3-2-naamopbouw-statische-symbolen"><bdi class="secno">3.2 </bdi>Naamopbouw statische symbolen</h3><a class="self-link" href="#naamopbouw-statische-symbolen" aria-label="Permalink for Section 3.2"></a></div>
+<p>Voor de statische basissymbolen wordt de volgende naamopbouw toegepast:</p>
+<ul>
+<li>SGR-BOOM_[Beoogde omloop]<em>[Boomgrootte]</em>[Kroontype]_[Groeitype]</li>
+</ul>
+<p>De onderdelen zijn in deze vaste volgorde opgenomen.
+De beoogde omloop staat vooraan in de inhoudelijke typering, omdat het Norminstituut Bomen nadrukkelijk wil sturen op een bewuste keuze voor de levensduur en duurzaamheid van de aanplant. </p>
+<p>Daarbij heeft een langere beoogde omloop, bijvoorbeeld 60 jaar, de voorkeur boven een keuze voor een jonger eindbeeld wanneer de beschikbare ruimte en omstandigheden dit toelaten.</p>
+</section><section id="vorm-en-knotbomen"><div class="header-wrapper"><h3 id="x3-3-vorm-en-knotbomen"><bdi class="secno">3.3 </bdi>Vorm- en knotbomen</h3><a class="self-link" href="#vorm-en-knotbomen" aria-label="Permalink for Section 3.3"></a></div>
+<p>Vormbomen en knotbomen worden binnen de bibliotheek gezamenlijk ondergebracht onder de overkoepelende term: Vormbomen</p>
+<p>Hiermee wordt voorkomen dat inhoudelijk vergelijkbare categorieën als afzonderlijke hoofdtypen worden beheerd.</p>
+</section></section>
+  <section class="informative" id="laaggebruik-binnen-de-symbolen"><div class="header-wrapper"><h2 id="x4-laaggebruik-binnen-de-symbolen"><bdi class="secno">4. </bdi>Laaggebruik binnen de symbolen</h2><a class="self-link" href="#laaggebruik-binnen-de-symbolen" aria-label="Permalink for Section 4."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<section id="afzonderlijke-entiteiten"><div class="header-wrapper"><h3 id="x4-1-afzonderlijke-entiteiten"><bdi class="secno">4.1 </bdi>Afzonderlijke entiteiten</h3><a class="self-link" href="#afzonderlijke-entiteiten" aria-label="Permalink for Section 4.1"></a></div>
+<p>De verschillende geometrische onderdelen worden als afzonderlijke entiteiten en op de daarvoor vastgestelde lagen opgenomen.</p>
+<table>
+<thead>
+<tr>
+<th>Onderdeel</th>
+<th>Laagnaamopbouw</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Boomkroon</td>
+<td>[NLCSstatus]-GV-GR-BOOM_KROON-G</td>
+</tr>
+<tr>
+<td>Boomkroon (arcering)</td>
+<td>[NLCSstatus]-GV-GR-BOOM_KROON-V</td>
+</tr>
+<tr>
+<td>Obstakelvrije ruimte bovengronds</td>
+<td>[NLCSstatus]-GV-GR-BOOM_OBSTAKELVRIJ_BOVENGRONDS-G</td>
+</tr>
+<tr>
+<td>Obstakelvrije ruimte ondergronds (arcering)</td>
+<td>[NLCSstatus]-GV-GR-BOOM_OBSTAKELVRIJ_ONDERGRONDS-A</td>
+</tr>
+<tr>
+<td>Obstakelvrije ruimte ondergronds</td>
+<td>[NLCSstatus]-GV-GR-BOOM_OBSTAKELVRIJ_ONDERGRONDS-G</td>
+</tr>
+<tr>
+<td>Stabiliteitskluit (arcering)</td>
+<td>[NLCSstatus]-GV-GR-BOOM_STABILITEITSKLUIT-A</td>
+</tr>
+<tr>
+<td>Stabiliteitskluit</td>
+<td>[NLCSstatus]-GV-GR-BOOM_STABILITEITSKLUIT-G</td>
+</tr>
+<tr>
+<td>Stampositie</td>
+<td>[NLCSstatus]-GV-GR-BOOM_STAMPOSITIE-G</td>
+</tr>
+<tr>
+<td>Attribuutinformatie</td>
+<td>[NLCSstatus]-GV-GR-BOOM_ATT-T[Grootte]</td>
+</tr>
+<tr>
+<td>Gebruiker specifieke attributen</td>
+<td>Gebruiker specifieke attributen</td>
+</tr>
+<tr>
+<td>Boomnummer</td>
+<td>[NLCSstatus]-GV-GR-BOOM_NUMMER_ATT-T[Grootte]</td>
+</tr>
+<tr>
+<td>Boomsoort</td>
+<td>[NLCSstatus]- GV-GR-BOOM_SOORT_ATT-T[Grootte]</td>
+</tr>
+<tr>
+<td>Boomkroondiameter actueel</td>
+<td>[NLCSstatus]-GV-GR-BOOM_KROONDIAMETER_ACTUEEL_ATT-T[Grootte]</td>
+</tr>
+</tbody></table>
+<p>De lagenstructuur moet het selectief tonen van bovengrondse, ondergrondse en tekstuele informatie ondersteunen.</p>
+</section><section id="laag-voor-attribuutinformatie"><div class="header-wrapper"><h3 id="x4-2-laag-voor-attribuutinformatie"><bdi class="secno">4.2 </bdi>Laag voor attribuutinformatie</h3><a class="self-link" href="#laag-voor-attribuutinformatie" aria-label="Permalink for Section 4.2"></a></div>
+<p>Attribuutinformatie wordt opgenomen op specifiek daarvoor bedoelde <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-13">NLCS</a>-lagen, herkenbaar aan de toevoeging _ATT. Hiermee wordt voorkomen dat attribuutinformatie conflicteert met reguliere tekstuele informatie. Afhankelijk van de <a data-link-type="dfn" href="#dfn-status" class="internalDFN" id="ref-for-dfn-status-2">NLCS-status</a> wordt de elementcode T18 of T25 toegepast.</p>
+<p>De elementcode T[Grootte] blijft gehandhaafd. De toepassing van de toevoeging _ATT dient formeel te worden vastgelegd in de Formele beschrijving <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-14">NLCS</a>.</p>
+<p>Hierdoor kan aanvullende boom gerelateerde informatie in een ontwerptekening centraal worden in- of uitgeschakeld.</p>
+</section><section id="kleurgebruik-en-plotpresentatie"><div class="header-wrapper"><h3 id="x4-3-kleurgebruik-en-plotpresentatie"><bdi class="secno">4.3 </bdi>Kleurgebruik en plotpresentatie</h3><a class="self-link" href="#kleurgebruik-en-plotpresentatie" aria-label="Permalink for Section 4.3"></a></div>
+<p>Voor <strong>vlakvullingen</strong> worden RGB-kleuren toegepast om een correcte plotpresentatie in combinatie met de standaard gecombineerde <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-15">NLCS</a> color/non-color-pentabel mogelijk te maken.</p>
+<p>Voor de overige geometrische onderdelen blijven de bestaande <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-16">NLCS</a>-kleurinstellingen gehandhaafd.</p>
+</section></section>
+  <section class="informative" id="geometrische-opbouw-van-de-symbolen"><div class="header-wrapper"><h2 id="x5-geometrische-opbouw-van-de-symbolen"><bdi class="secno">5. </bdi>Geometrische opbouw van de symbolen</h2><a class="self-link" href="#geometrische-opbouw-van-de-symbolen" aria-label="Permalink for Section 5."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<p>Ieder statisch CAD-symbool bevat de hieronder beschreven geometrische onderdelen.</p>
+<figure id="fig-geometrische-opbouw-van-een-statisch-boomsymbool-de-stampositie-kruis-in-het-hart-de-boomkroon-groene-vlakvulling-de-centrale-ondergrondse-ruimte-en-de-obstakelvrije-ruimte-buitenste-cirkel">
+<img src="../../media/boomsymbool-geometrische-opbouw.png" alt="Boomsymbool met een centraal kruis als stampositie, een gearceerd centraal cirkeltje, een groen gevulde boomkroon en een dunne buitenste contourcirkel." height="426" width="404">
+<figcaption>Figuur <bdi class="figno">1</bdi> <span class="fig-title">Geometrische opbouw van een statisch boomsymbool: de stampositie (kruis in het hart), de boomkroon (groene vlakvulling), de centrale ondergrondse ruimte en de obstakelvrije ruimte (buitenste cirkel).</span></figcaption>
+</figure>
+
+<section id="stampositie"><div class="header-wrapper"><h3 id="x5-1-stampositie"><bdi class="secno">5.1 </bdi>Stampositie</h3><a class="self-link" href="#stampositie" aria-label="Permalink for Section 5.1"></a></div>
+<p>Het hart van de stam wordt weergegeven door middel van een kruis.</p>
+<p>Dit punt geldt als:</p>
+<ul>
+<li><p>invoegpunt van het symbool;</p>
+</li>
+<li><p>middelpunt van de boomkroon;</p>
+</li>
+<li><p>referentiepunt voor de boven- en ondergrondse ruimtereserveringen.</p>
+</li>
+</ul>
+</section><section id="boomkroondiameter"><div class="header-wrapper"><h3 id="x5-2-boomkroondiameter"><bdi class="secno">5.2 </bdi>Boomkroondiameter</h3><a class="self-link" href="#boomkroondiameter" aria-label="Permalink for Section 5.2"></a></div>
+<p>De geometrische boomkroondiameter wordt bepaald op basis van de waarden uit</p>
+<p><strong>Bijlage 1.2 Kengetallen bomenontwerp, Handboek Bomen 2026</strong><strong>.</strong></p>
+<p>Wanneer in de brontabel een diameterklasse als bereik is opgenomen, wordt voor het CAD-symbool de <strong>vastgestelde gemiddelde waarde</strong> uit de gevalideerde brontabel toegepast.</p>
+<p>Deze waarde bepaalt de diameter van de weergegeven boomkroon in het symbool.</p>
+<p>Voor gesloten diameterklassen wordt het rekenkundig gemiddelde van de onder- en bovengrens toegepast. Voor waarden met uitsluitend een bovengrens wordt deze bovengrens als representatieve waarde toegepast. Voor waarden met uitsluitend een ondergrens wordt deze ondergrens als representatieve waarde toegepast.</p>
+<p>Daarbij geldt als voorbeeld:</p>
+<ul>
+<li><p>(10–15) wordt 12,5;</p>
+</li>
+<li><p>≥25 wordt 25;</p>
+</li>
+<li><p>&lt;5 wordt 5.</p>
+</li>
+</ul>
+<p>De <strong>geometrisch</strong> weergegeven boomkroondiameter heeft uitsluitend betrekking op het beoogde <strong>eindbeeld</strong>. Actuele boomkroondiameter wordt enkel als attribuut informatie en onafhankelijk van de eindbeeldsymboliek vastgelegd.</p>
+</section><section id="obstakelvrije-ruimte-bovengronds"><div class="header-wrapper"><h3 id="x5-3-obstakelvrije-ruimte-bovengronds"><bdi class="secno">5.3 </bdi>Obstakelvrije ruimte bovengronds</h3><a class="self-link" href="#obstakelvrije-ruimte-bovengronds" aria-label="Permalink for Section 5.3"></a></div>
+<p>De obstakelvrije ruimte bovengronds wordt afgeleid van de boomkroondiameter volgens de formule:</p>
+<p><strong>Obstakelvrije ruimte bovengronds = boomkroondiameter × 0,6</strong></p>
+<p>De uitkomst wordt vanuit het hart van de stam geometrisch in het symbool verwerkt.</p>
+<p>De ruimte bovengronds wordt weergegeven met een continuous lijntype.</p>
+<figure id="fig-de-obstakelvrije-ruimte-bovengronds-buitenste-cirkel-afgeleid-van-de-boomkroondiameter-en-weergegeven-met-een-continuous-lijntype">
+<img src="../../media/boomsymbool-geometrische-opbouw.png" alt="Boomsymbool waarbij de buitenste cirkel de obstakelvrije ruimte bovengronds markeert rondom de groen gevulde boomkroon." height="426" width="404">
+<figcaption>Figuur <bdi class="figno">2</bdi> <span class="fig-title">De obstakelvrije ruimte bovengronds (buitenste cirkel), afgeleid van de boomkroondiameter en weergegeven met een continuous lijntype.</span></figcaption>
+</figure>
+
+</section><section id="stabiliteitskluit"><div class="header-wrapper"><h3 id="x5-4-stabiliteitskluit"><bdi class="secno">5.4 </bdi>Stabiliteitskluit</h3><a class="self-link" href="#stabiliteitskluit" aria-label="Permalink for Section 5.4"></a></div>
+<p>De afmeting van de stabiliteitskluit wordt rechtstreeks overgenomen uit de gevalideerde brontabel.</p>
+<p>De stabiliteitskluit wordt als afzonderlijke geometrische entiteit opgenomen, zodat deze onafhankelijk zichtbaar kan worden gemaakt.</p>
+</section><section id="obstakelvrije-ruimte-ondergronds"><div class="header-wrapper"><h3 id="x5-5-obstakelvrije-ruimte-ondergronds"><bdi class="secno">5.5 </bdi>Obstakelvrije ruimte ondergronds</h3><a class="self-link" href="#obstakelvrije-ruimte-ondergronds" aria-label="Permalink for Section 5.5"></a></div>
+<p>De straal van de ondergrondse obstakelvrije ruimte is gelijk aan de straal van de stabiliteitskluit.</p>
+</section></section>
+  <section class="informative" id="attributen"><div class="header-wrapper"><h2 id="x6-attributen"><bdi class="secno">6. </bdi>Attributen</h2><a class="self-link" href="#attributen" aria-label="Permalink for Section 6."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<section id="algemene-toepassing"><div class="header-wrapper"><h3 id="x6-1-algemene-toepassing"><bdi class="secno">6.1 </bdi>Algemene toepassing</h3><a class="self-link" href="#algemene-toepassing" aria-label="Permalink for Section 6.1"></a></div>
+<p>Aan ieder boomsymbool worden alle vastgestelde attributen vanuit het Handboek Bomen 2026 gekoppeld. De attribuutdefinities en hun volgorde zijn voor alle symbolen gelijk.</p>
+<p>De inhoudelijke attribuutwaarden zijn gebaseerd op het Handboek Bomen 2026 en mogen niet zelfstandig worden gewijzigd. De samenhang tussen geometrie, attribuutwaarden en brongegevens dient behouden te blijven.</p>
+<p>Gebruikersspecifieke attributen, zoals het boomnummer, -soort en -kroondiameter_actueel, vallen buiten dit uitgangspunt.</p>
+</section><section id="presentatievolgorde-van-de-attributen"><div class="header-wrapper"><h3 id="x6-2-presentatievolgorde-van-de-attributen"><bdi class="secno">6.2 </bdi>Presentatievolgorde van de attributen</h3><a class="self-link" href="#presentatievolgorde-van-de-attributen" aria-label="Permalink for Section 6.2"></a></div>
+<section id="inhoudelijke-handboek-bomen-2026-attributen"><div class="header-wrapper"><h4 id="x6-2-1-inhoudelijke-handboek-bomen-2026-attributen"><bdi class="secno">6.2.1 </bdi>Inhoudelijke Handboek Bomen 2026-attributen</h4><a class="self-link" href="#inhoudelijke-handboek-bomen-2026-attributen" aria-label="Permalink for Section 6.2.1"></a></div>
+<p>De attributen worden in onderstaande vaste volgorde aan ieder symbool gekoppeld:</p>
+<ul>
+<li><p>BKV;</p>
+</li>
+<li><p>kroonprojectie;</p>
+</li>
+<li><p>doorwortelbare ruimte grondwaterprofiel, afgekort als DWR GW;</p>
+</li>
+<li><p>doorwortelbare ruimte hangwaterprofiel, afgekort als DWR HW;</p>
+</li>
+<li><p>boomgrootte;</p>
+</li>
+<li><p>beoogde omloop;</p>
+</li>
+<li><p>groeitype;</p>
+</li>
+<li><p>kroontype;</p>
+</li>
+<li><p>boomhoogteklasse;</p>
+</li>
+<li><p>boomkroonvolumeklasse.</p>
+</li>
+</ul>
+<p>Deze volgorde geldt zowel voor de attribuutdefinities in het bronbestand als voor de volgorde waarin de kenmerken aan gebruikers worden aangeboden.</p>
+</section><section id="gebruiker-specifieke-attributen"><div class="header-wrapper"><h4 id="x6-2-2-gebruiker-specifieke-attributen"><bdi class="secno">6.2.2 </bdi>Gebruiker specifieke attributen</h4><a class="self-link" href="#gebruiker-specifieke-attributen" aria-label="Permalink for Section 6.2.2"></a></div>
+<p>Gebruiker specifieke attributen zijn naast de inhoudelijke attributen vanuit het Handboek Bomen beschikbaar:</p>
+<ul>
+<li><p>Boomnummer:</p>
+</li>
+<li><p>Boomsoort:</p>
+</li>
+<li><p>Actuele boomkroondiameter.</p>
+</li>
+</ul>
+</section></section><section id="bkv-en-kroonprojectie"><div class="header-wrapper"><h3 id="x6-3-bkv-en-kroonprojectie"><bdi class="secno">6.3 </bdi>BKV en kroonprojectie</h3><a class="self-link" href="#bkv-en-kroonprojectie" aria-label="Permalink for Section 6.3"></a></div>
+<p>De waarden voor BKV en kroonprojectie worden onder elkaar weergegeven.</p>
+<p>De kroonprojectie:</p>
+<ul>
+<li><p>wordt berekend op basis van de toegepaste boomkroondiameter;</p>
+</li>
+<li><p>wordt direct onder de BKV-waarde geplaatst;</p>
+</li>
+<li><p>vormt samen met de BKV-waarde een inhoudelijk samenhangende informatieweergave.</p>
+</li>
+</ul>
+<p>Het Norminstituut Bomen beschouwt de combinatie van BKV en kroonprojectie als relevante informatie voor ontwerp en beoordeling.</p>
+</section><section id="afronding-bkv"><div class="header-wrapper"><h3 id="x6-4-afronding-bkv"><bdi class="secno">6.4 </bdi>Afronding BKV</h3><a class="self-link" href="#afronding-bkv" aria-label="Permalink for Section 6.4"></a></div>
+<p>De attribuutwaarde voor het BoomKroonVolume (BKV) wordt afgerond op gehele kubieke meters, hier worden dus geen decimalen weergegeven.</p>
+</section><section id="afronding-doorwortelbare-ruimte-dwr"><div class="header-wrapper"><h3 id="x6-5-afronding-doorwortelbare-ruimte-dwr"><bdi class="secno">6.5 </bdi>Afronding doorwortelbare ruimte (DWR)</h3><a class="self-link" href="#afronding-doorwortelbare-ruimte-dwr" aria-label="Permalink for Section 6.5"></a></div>
+<p>De attribuutwaarden voor de doorwortelbare ruimte worden met decimalen weergegeven.</p>
+<p>Het vaste aantal decimalen wordt in de brontabel en de attribuutdefinitie vastgelegd en voor alle symbolen gelijk toegepast.</p>
+</section><section id="optionele-grondsoorten"><div class="header-wrapper"><h3 id="x6-6-optionele-grondsoorten"><bdi class="secno">6.6 </bdi>Optionele grondsoorten</h3><a class="self-link" href="#optionele-grondsoorten" aria-label="Permalink for Section 6.6"></a></div>
+<p>Optionele waarden voor afzonderlijke grondsoorten worden in deze bibliotheekrelease niet in de symbolen opgenomen.</p>
+<p>De structuur van de symbolen en brontabel moet een toekomstige uitbreiding met grondsoortafhankelijke waarden echter niet onmogelijk maken.</p>
+</section><section id="teksthoogte-attributen"><div class="header-wrapper"><h3 id="x6-7-teksthoogte-attributen"><bdi class="secno">6.7 </bdi>Teksthoogte attributen</h3><a class="self-link" href="#teksthoogte-attributen" aria-label="Permalink for Section 6.7"></a></div>
+<p>De teksthoogte van de attributen wordt gebaseerd op de geldende <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-17">NLCS</a>-presentatieregels. Omdat de boomsymbolen op schaal 1 worden geplaatst, wordt een referentieschaal van 1:200 gehanteerd.</p>
+<p>De hoogte en bijbehorende elementcode worden op basis van <a data-link-type="dfn" href="#dfn-status" class="internalDFN" id="ref-for-dfn-status-3">NLCS-status</a> vastgesteld.</p>
+<table>
+<thead>
+<tr>
+<th>Presentatiehoogte</th>
+<th>Teksthoogte in symbool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1,8 mm (<abbr title="Nederlandse CAD Standaard">NLCS</abbr> status Bestaand)</td>
+<td>0,36 m</td>
+</tr>
+<tr>
+<td>2,5 mm (Overige <abbr title="Nederlandse CAD Standaard">NLCS</abbr> Statussen)</td>
+<td>0,50 m</td>
+</tr>
+</tbody></table>
+</section></section>
+  <section class="informative" id="arceringen"><div class="header-wrapper"><h2 id="x7-arceringen"><bdi class="secno">7. </bdi>Arceringen</h2><a class="self-link" href="#arceringen" aria-label="Permalink for Section 7."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<p>Naast de boomsymbolen worden twee nieuwe afzonderlijke <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-18">NLCS</a>-arceringen toegevoegd voor het ondergrondse ruimtebeslag:</p>
+<ul>
+<li><p><strong>Stabiliteitskluit</strong>.</p>
+</li>
+<li><p><strong>Obstakelvrij ondergronds</strong>;</p>
+</li>
+</ul>
+<figure id="fig-de-twee-nieuwe-arceerpatronen-voor-het-ondergrondse-ruimtebeslag-stabiliteitskluit-en-obstakelvrij-ondergronds-en-de-herkenbare-kruisende-arcering-die-bij-gelijktijdige-toepassing-ontstaat">
+<img src="../../media/boomsymbool-arceringen.png" alt="Drie arceervlakken: schuine lijnen in één richting voor de stabiliteitskluit, schuine lijnen in de andere richting voor obstakelvrij ondergronds, en een kruisende combinatie van beide patronen." height="295" width="789">
+<figcaption>Figuur <bdi class="figno">3</bdi> <span class="fig-title">De twee nieuwe arceerpatronen voor het ondergrondse ruimtebeslag — stabiliteitskluit en obstakelvrij ondergronds — en de herkenbare kruisende arcering die bij gelijktijdige toepassing ontstaat.</span></figcaption>
+</figure>
+
+<p>De arceringen worden overeenkomstig de <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-19">NLCS</a>-systematiek benoemd, opgebouwd en aan de bijbehorende objecten gekoppeld.</p>
+<p>De arceringen zijn bedoeld om het ondergrondse ruimtebeslag zichtbaar te maken zonder dat daarvoor een afzonderlijk boomsymbool hoeft te worden toegepast.</p>
+<p>De patronen verschillen in arceerhoek en lijnafstand. Bij gelijktijdige toepassing ontstaat een herkenbare kruisende arcering.</p>
+<section id="technische-inhoud-arceerpatroon"><div class="header-wrapper"><h3 id="x7-1-technische-inhoud-arceerpatroon"><bdi class="secno">7.1 </bdi>Technische inhoud arceerpatroon</h3><a class="self-link" href="#technische-inhoud-arceerpatroon" aria-label="Permalink for Section 7.1"></a></div>
+<p>*AGR-OBSTAKELVRIJ_ONDERGRONDS-SO,OBSTAKELVRIJONDERGRONDS</p>
+<p>135,0,0,0,.2</p>
+<p>*AGR-STABILITEITSKLUIT-SO,STABILITEITSKLUIT</p>
+<p>45,0,0,0,.25</p>
+</section></section>
+  <section class="informative" id="toepassing-van-nlcs-statussen"><div class="header-wrapper"><h2 id="x8-toepassing-van-nlcs-statussen"><bdi class="secno">8. </bdi>Toepassing van <abbr title="Nederlandse CAD Standaard">NLCS</abbr>-statussen</h2><a class="self-link" href="#toepassing-van-nlcs-statussen" aria-label="Permalink for Section 8."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<section id="status-nieuw"><div class="header-wrapper"><h3 id="x8-1-status-nieuw"><bdi class="secno">8.1 </bdi>Status Nieuw</h3><a class="self-link" href="#status-nieuw" aria-label="Permalink for Section 8.1"></a></div>
+<p>De standaarduitvoering van het boomsymbool is ontwikkeld voor de <a data-link-type="dfn" href="#dfn-status" class="internalDFN" id="ref-for-dfn-status-4">status</a>:</p>
+<p><strong>N – Nieuw</strong></p>
+<p>Deze uitvoering bevat de volledige vastgestelde geometrische presentatie.</p>
+<figure id="fig-boomsymbool-in-de-status-nieuw-n-de-volledige-vastgestelde-geometrische-presentatie">
+<img src="../../media/boomsymbool-status-nieuw.png" alt="Boomsymbool met een gevulde groene kroon, rode kroonprojectiecirkel en gearceerde stamkluit, met de kengetallen ernaast." height="707" width="708">
+<figcaption>Figuur <bdi class="figno">4</bdi> <span class="fig-title">Boomsymbool in de status Nieuw (N): de volledige vastgestelde geometrische presentatie.</span></figcaption>
+</figure>
+
+</section><section id="status-bestaand"><div class="header-wrapper"><h3 id="x8-2-status-bestaand"><bdi class="secno">8.2 </bdi>Status Bestaand</h3><a class="self-link" href="#status-bestaand" aria-label="Permalink for Section 8.2"></a></div>
+<p>De uitvoering voor de <a data-link-type="dfn" href="#dfn-status" class="internalDFN" id="ref-for-dfn-status-5">status</a>: <strong>B – Bestaand</strong></p>
+<p>Is inhoudelijk gelijk voor wat betreft de presentatie aan de uitvoering voor Nieuw. De lijndikte voor de onderdelen in de symbooldefinitie hebben een waarde van 0.18.</p>
+<figure id="fig-boomsymbool-in-de-status-bestaand-b-qua-presentatie-gelijk-aan-nieuw-met-een-lijndikte-van-0-18-voor-de-onderdelen-in-de-symbooldefinitie">
+<img src="../../media/boomsymbool-status-bestaand.png" alt="Boomsymbool gelijk aan de nieuw-uitvoering maar met dunnere lijnen (lijndikte 0,18)." height="644" width="600">
+<figcaption>Figuur <bdi class="figno">5</bdi> <span class="fig-title">Boomsymbool in de status Bestaand (B): qua presentatie gelijk aan Nieuw, met een lijndikte van 0,18 voor de onderdelen in de symbooldefinitie.</span></figcaption>
+</figure>
+
+</section><section id="status-vervallen"><div class="header-wrapper"><h3 id="x8-3-status-vervallen"><bdi class="secno">8.3 </bdi>Status Vervallen</h3><a class="self-link" href="#status-vervallen" aria-label="Permalink for Section 8.3"></a></div>
+<p>De uitvoering voor de <a data-link-type="dfn" href="#dfn-status" class="internalDFN" id="ref-for-dfn-status-6">status</a>: <strong>V – Vervallen</strong></p>
+<p>Is gebaseerd op de uitvoering voor Bestaand en voorzien van een kruis. De vlakvulling voor de kroonprojectie is bij de <a data-link-type="dfn" href="#dfn-status" class="internalDFN" id="ref-for-dfn-status-7">status</a> Vervallen weggelaten.</p>
+<figure id="fig-boomsymbool-in-de-status-vervallen-v-gebaseerd-op-bestaand-voorzien-van-een-kruis-en-zonder-vlakvulling-van-de-kroonprojectie">
+<img src="../../media/boomsymbool-status-vervallen.png" alt="Boomsymbool met een kruis door de kroon en zonder groene vlakvulling, alleen de contourcirkels en de kengetallen ernaast." height="708" width="689">
+<figcaption>Figuur <bdi class="figno">6</bdi> <span class="fig-title">Boomsymbool in de status Vervallen (V): gebaseerd op Bestaand, voorzien van een kruis en zonder vlakvulling van de kroonprojectie.</span></figcaption>
+</figure>
+
+<section id="laag-van-het-vervallenkruis"><div class="header-wrapper"><h4 id="x8-3-1-laag-van-het-vervallenkruis"><bdi class="secno">8.3.1 </bdi>Laag van het vervallenkruis</h4><a class="self-link" href="#laag-van-het-vervallenkruis" aria-label="Permalink for Section 8.3.1"></a></div>
+<p>Het vervallenkruis wordt op laag 0 opgenomen, zodat het de eigenschappen van de invoeglaag van het blocksymbool overneemt. Dit vormt een bewuste uitzondering op de inhoudelijke laagindeling van de overige geometrische onderdelen.</p>
+<p>De overige interne entiteiten behouden hun vastgestelde inhoudelijke lagen.</p>
+<p>Hiermee blijft de interne informatiescheiding van het symbool behouden.</p>
+</section></section><section id="status-tijdelijk"><div class="header-wrapper"><h3 id="x8-4-status-tijdelijk"><bdi class="secno">8.4 </bdi>Status Tijdelijk</h3><a class="self-link" href="#status-tijdelijk" aria-label="Permalink for Section 8.4"></a></div>
+<p>Voor de <a data-link-type="dfn" href="#dfn-status" class="internalDFN" id="ref-for-dfn-status-8">status</a> Tijdelijk wordt voorgesteld dezelfde presentatieprincipes toe te passen als voor de <a data-link-type="dfn" href="#dfn-status" class="internalDFN" id="ref-for-dfn-status-9">status</a> Nieuw.</p>
+</section><section id="status-revisie"><div class="header-wrapper"><h3 id="x8-5-status-revisie"><bdi class="secno">8.5 </bdi>Status Revisie</h3><a class="self-link" href="#status-revisie" aria-label="Permalink for Section 8.5"></a></div>
+<p>De toepassing van de <a data-link-type="dfn" href="#dfn-status" class="internalDFN" id="ref-for-dfn-status-10">status</a> <a data-link-type="dfn" href="#dfn-revisie" class="internalDFN" id="ref-for-dfn-revisie-1">Revisie</a> binnen de boomsymbolenbibliotheek vereist nadere afstemming, specifiek ten aanzien van de <a data-link-type="dfn" href="#dfn-status" class="internalDFN" id="ref-for-dfn-status-11">status</a> gebonden lagen binnen de symbooldefinities.</p>
+</section></section>
+  <section class="informative" id="nlcs-objectstructuur-voor-beoogde-omloop"><div class="header-wrapper"><h2 id="x9-nlcs-objectstructuur-voor-beoogde-omloop"><bdi class="secno">9. </bdi><abbr title="Nederlandse CAD Standaard">NLCS</abbr>-objectstructuur voor beoogde omloop</h2><a class="self-link" href="#nlcs-objectstructuur-voor-beoogde-omloop" aria-label="Permalink for Section 9."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<section id="object-en-subobjecten"><div class="header-wrapper"><h3 id="x9-1-object-en-subobjecten"><bdi class="secno">9.1 </bdi>Object en subobjecten</h3><a class="self-link" href="#object-en-subobjecten" aria-label="Permalink for Section 9.1"></a></div>
+<p>Om de beoogde omloop nadrukkelijk beschikbaar te maken binnen de <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-20">NLCS</a>-keuzestructuur wordt het object OMLOOPTIJD op basis van Beoogde omloop toegevoegd.</p>
+<p>Daaronder worden de volgende subobjecten opgenomen:</p>
+<ul>
+<li><p>10JR;</p>
+</li>
+<li><p>20JR;</p>
+</li>
+<li><p>30JR;</p>
+</li>
+<li><p>40JR;</p>
+</li>
+<li><p>60JR;</p>
+</li>
+<li><p>80JR.</p>
+</li>
+</ul>
+</section><section id="plaatsing-van-symbolen"><div class="header-wrapper"><h3 id="x9-2-plaatsing-van-symbolen"><bdi class="secno">9.2 </bdi>Plaatsing van symbolen</h3><a class="self-link" href="#plaatsing-van-symbolen" aria-label="Permalink for Section 9.2"></a></div>
+<p>De statische boomsymbolen worden primair opgenomen onder:</p>
+<p>SGR-BOOM</p>
+<p>Daarnaast worden dezelfde symbolen beschikbaar gemaakt bij het bijbehorende subobject van OMLOOPTIJD.</p>
+<p>De inhoudelijke term uit het Handboek Bomen is ‘beoogde omloop’. Binnen de <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-21">NLCS</a>-objectstructuur wordt hiervoor bewust de technische objectnaam OMLOOPTIJD toegepast.</p>
+<p>Hiermee:</p>
+<ul>
+<li><p>blijven alle boomsymbolen centraal beschikbaar onder SGR-BOOM;</p>
+</li>
+<li><p>kan een gebruiker ook rechtstreeks vanuit de gewenste beoogde omloop zoeken;</p>
+</li>
+<li><p>wordt de beoogde omlooptijd nadrukkelijker onderdeel van het ontwerpproces.</p>
+</li>
+</ul>
+<p>De symbolen worden eenmaal aangemaakt en daarmee vanuit één centrale definitie op meerdere plaatsen in de keuzestructuur ontsloten. Er worden geen afzonderlijk te beheren kopieën aangemaakt.</p>
+</section></section>
+  <section class="informative" id="dynamische-symbolen"><div class="header-wrapper"><h2 id="x10-dynamische-symbolen"><bdi class="secno">10. </bdi>Dynamische symbolen</h2><a class="self-link" href="#dynamische-symbolen" aria-label="Permalink for Section 10."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<section id="doel"><div class="header-wrapper"><h3 id="x10-1-doel"><bdi class="secno">10.1 </bdi>Doel</h3><a class="self-link" href="#doel" aria-label="Permalink for Section 10.1"></a></div>
+<p>De dynamische symbolen zijn een aanvullend hulpmiddel voor CAD-gebruikers. Zij vereenvoudigen het selecteren van de juiste statische variant.</p>
+<p>Dynamische symbolen vormen een aanvullende, softwarespecifieke toepassing van de statische basissymbolen. Vanwege het AutoCAD-specifieke karakter maken deze vooralsnog geen onderdeel uit van de standaard <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-22">NLCS</a>-uitlevering.</p>
+</section><section id="naamgeving"><div class="header-wrapper"><h3 id="x10-2-naamgeving"><bdi class="secno">10.2 </bdi>Naamgeving</h3><a class="self-link" href="#naamgeving" aria-label="Permalink for Section 10.2"></a></div>
+<p>De dynamische symbolen dienen per beoogde omloop opgebouwd en krijgen de volgende naamgeving:</p>
+<ul>
+<li><p>SGR-BOOM-10JR-DYN;</p>
+</li>
+<li><p>SGR-BOOM-20JR-DYN;</p>
+</li>
+<li><p>SGR-BOOM-30JR-DYN;</p>
+</li>
+<li><p>SGR-BOOM-40JR-DYN;</p>
+</li>
+<li><p>SGR-BOOM-60JR-DYN;</p>
+</li>
+<li><p>SGR-BOOM-80JR-DYN.</p>
+</li>
+</ul>
+<p>Er is een voorbeeld uitwerking voor SGR-BOOM-60JR-DYN.</p>
+</section><section id="keuzemogelijkheden"><div class="header-wrapper"><h3 id="x10-3-keuzemogelijkheden"><bdi class="secno">10.3 </bdi>Keuzemogelijkheden</h3><a class="self-link" href="#keuzemogelijkheden" aria-label="Permalink for Section 10.3"></a></div>
+<p>Binnen ieder dynamisch symbool kan de gebruiker vervolgens de toepasselijke combinatie kiezen van:</p>
+<ul>
+<li><p>boomgrootte;</p>
+</li>
+<li><p>groeitype;</p>
+</li>
+<li><p>kroontype.</p>
+</li>
+</ul>
+<p>Iedere keuze verwijst naar een vooraf gedefinieerd statisch basissymbool. Geometrie of kengetallen worden niet vrij door de gebruiker ingevoerd.</p>
+<figure id="fig-voorbeeld-van-het-dynamische-symbool-sgr-boom-60jr-dyn-via-keuzelijsten-selecteert-de-gebruiker-de-boomgrootte-het-groeitype-en-het-kroontype-elke-keuze-verwijst-naar-een-vooraf-gedefinieerd-statisch-basissymbool">
+<img src="../../media/boomsymbool-dynamisch.png" alt="Dynamisch boomsymbool met twee uitklapmenu's voor het kiezen van de grootte en de kroonvorm, met de bijbehorende kengetallen ernaast." height="1030" width="1180">
+<figcaption>Figuur <bdi class="figno">7</bdi> <span class="fig-title">Voorbeeld van het dynamische symbool SGR-BOOM-60JR-DYN: via keuzelijsten selecteert de gebruiker de boomgrootte, het groeitype en het kroontype; elke keuze verwijst naar een vooraf gedefinieerd statisch basissymbool.</span></figcaption>
+</figure></section></section>
+  <section class="informative" id="bestaande-nlcs-symbolen"><div class="header-wrapper"><h2 id="x11-bestaande-nlcs-symbolen"><bdi class="secno">11. </bdi>Bestaande <abbr title="Nederlandse CAD Standaard">NLCS</abbr>-symbolen</h2><a class="self-link" href="#bestaande-nlcs-symbolen" aria-label="Permalink for Section 11."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<p>Voorgesteld wordt de bestaande generieke <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-23">NLCS</a>-boomsymbolen te behouden voor overige toepassingen bijvoorbeeld wanneer onvoldoende informatie beschikbaar is om een beoogd eindbeeld te bepalen.</p>
+<p>Binnen de <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-24">NLCS</a>-bibliotheek wordt hiermee onderscheid gemaakt tussen:</p>
+<ul>
+<li><p>Generieke boomsymbolen zonder specifiek bepaald eindbeeld;</p>
+</li>
+<li><p>Boomsymbolen gebaseerd op de beoogde omloop en de bijbehorende eindbeelden uit het Handboek Bomen 2026.</p>
+</li>
+</ul>
+</section>
+  <section class="informative" id="toepassing-op-overige-nlcs-boomsymbolen"><div class="header-wrapper"><h2 id="x12-toepassing-op-overige-nlcs-boomsymbolen"><bdi class="secno">12. </bdi>Toepassing op overige <abbr title="Nederlandse CAD Standaard">NLCS</abbr>-boomsymbolen</h2><a class="self-link" href="#toepassing-op-overige-nlcs-boomsymbolen" aria-label="Permalink for Section 12."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<p>Het Norminstituut Bomen heeft de voorkeur uitgesproken om de vastgestelde werkwijze uiteindelijk toe te passen op alle boomsymbolen die binnen de <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-25">NLCS</a>-bibliotheek zijn opgenomen.</p>
+<p>Dit betekent dat toekomstige boomgerelateerde symbolen waar mogelijk volgens</p>
+<p>dezelfde principes worden ingericht:</p>
+<ul>
+<li><p>terminologie conform het Handboek Bomen;</p>
+</li>
+<li><p>vaste classificatie en naamopbouw;</p>
+</li>
+<li><p>centrale gevalideerde brontabel;</p>
+</li>
+<li><p>afzonderlijke geometrische onderdelen;</p>
+</li>
+<li><p>vaste attribuutstructuur;</p>
+</li>
+<li><p>eenduidige laagopbouw;</p>
+</li>
+<li><p>statische basissymbolen als technische bron;</p>
+</li>
+<li><p>dynamische symbolen uitsluitend als aanvullend gebruiksmiddel.</p>
+</li>
+</ul>
+<p>Deze verbreding valt buiten de initiële uitwerking, tenzij de betreffende symbolen expliciet binnen de scope van de release worden opgenomen.</p>
+</section>
+  <section class="informative" id="beheer-en-kwaliteitsborging"><div class="header-wrapper"><h2 id="x13-beheer-en-kwaliteitsborging"><bdi class="secno">13. </bdi>Beheer- en kwaliteitsborging</h2><a class="self-link" href="#beheer-en-kwaliteitsborging" aria-label="Permalink for Section 13."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<p>Voor iedere bibliotheekrelease worden minimaal de volgende onderdelen vastgelegd:</p>
+<ul>
+<li><p>versie van het Handboek Bomen;</p>
+</li>
+<li><p>versie en datum van de gevalideerde brontabel;</p>
+</li>
+<li><p>versie van de <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-26">NLCS</a> waarop de bibliotheek is gebaseerd;</p>
+</li>
+<li><p>overzicht van toegevoegde, gewijzigde en vervallen symbolen;</p>
+</li>
+<li><p>overzicht van toegevoegde objecten, subobjecten, lagen en arceringen;</p>
+</li>
+<li><p>gebruikte rekenregels;</p>
+</li>
+<li><p>toegepaste afrondingsregels;</p>
+</li>
+</ul>
+<p>De gevalideerde brontabel en de gegenereerde symbolen moeten onderling herleidbaar zijn. Ieder symbool moet op basis van de symboolnaam eenduidig kunnen worden teruggevonden in de brontabel.</p>
+<p>Aanvullende gebruikerswensen dienen beoordeeld te worden op de bijdrage aan de doelstelling van deze bibliotheek, de inhoudelijke aansluiting op het Handboek Bomen 2026, de eenduidigheid van informatie en de softwareonafhankelijke toepasbaarheid binnen de <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-27">NLCS</a>.</p>
+</section>
+  <section class="informative" id="wijzigingen-in-uitgangspunten-symbolen"><div class="header-wrapper"><h2 id="x14-wijzigingen-in-uitgangspunten-symbolen"><bdi class="secno">14. </bdi>Wijzigingen in uitgangspunten symbolen</h2><a class="self-link" href="#wijzigingen-in-uitgangspunten-symbolen" aria-label="Permalink for Section 14."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<p>Deze boomsymbolen brengen enkele wijzigingen met zich mee ten opzichte van de uitgangspunten voor symbolen in <abbr title="Nederlandse CAD Standaard">NLCS</abbr> 5.0 en eerder. Dit zal verwerkt moeten worden in de technische documentatie.</p>
+<section id="laagindeling-attributen"><div class="header-wrapper"><h3 id="x14-1-laagindeling-attributen"><bdi class="secno">14.1 </bdi>Laagindeling attributen</h3><a class="self-link" href="#laagindeling-attributen" aria-label="Permalink for Section 14.1"></a></div>
+<p>De attributen worden ondergebracht op afzonderlijke, specifiek voor attributen bedoelde <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-28">NLCS</a>-lagen. Hiermee wordt voorkomen dat attribuutinformatie conflicteert met reguliere tekstuele informatie die door gebruikers wordt toegevoegd.</p>
+<ul>
+<li><p>Voor attribuutlagen wordt de toevoeging _ATT gehanteerd.</p>
+</li>
+<li><p>De elementcode blijft T18.</p>
+</li>
+<li><p>De toepassing van _ATT dient te worden beschreven in de Formele beschrijving <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-29">NLCS</a>.</p>
+</li>
+</ul>
+<p>Voorbeeld: N-GV-GR-BOOM_ATT-T18.</p>
+</section><section id="boomnummer"><div class="header-wrapper"><h3 id="x14-2-boomnummer"><bdi class="secno">14.2 </bdi>Boomnummer</h3><a class="self-link" href="#boomnummer" aria-label="Permalink for Section 14.2"></a></div>
+<p>De bibliotheek wordt uitgebreid met een attribuut voor het vastleggen van het boomnummer.</p>
+<p>Het attribuut wordt ondergebracht op een afzonderlijke laag, zodat de presentatie onafhankelijk van de overige attribuutinformatie kan worden ingesteld.</p>
+<p>Voorbeeld: N-GV-GR-BOOM_NUMMER_ATT-T18.</p>
+</section><section id="kleurgebruik-en-plotpresentatie-0"><div class="header-wrapper"><h3 id="x14-3-kleurgebruik-en-plotpresentatie"><bdi class="secno">14.3 </bdi>Kleurgebruik en plotpresentatie</h3><a class="self-link" href="#kleurgebruik-en-plotpresentatie-0" aria-label="Permalink for Section 14.3"></a></div>
+<p>De kleurinstellingen van de vlakvullingen worden aangepast naar RGB-kleuren om een correcte en leesbare plotpresentatie in combinatie met de standaard gecombineerde <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-30">NLCS</a> color/non-color-pentabel mogelijk te maken.</p>
+<p>Voor de overige geometrische onderdelen blijven de bestaande <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-31">NLCS</a>-kleurinstellingen gehandhaafd, zodat wordt aangesloten op de huidige inrichting van de <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-32">NLCS</a>.</p>
+</section><section id="teksthoogte-attributen-0"><div class="header-wrapper"><h3 id="x14-4-teksthoogte-attributen"><bdi class="secno">14.4 </bdi>Teksthoogte attributen</h3><a class="self-link" href="#teksthoogte-attributen-0" aria-label="Permalink for Section 14.4"></a></div>
+<p>De teksthoogte van attributen wordt bepaald op basis van de geldende <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-33">NLCS</a>-presentatieregels, waarbij rekening wordt gehouden met het feit dat de boomsymbolen op schaal 1 worden geplaatst.</p>
+<p>Als referentieschaal wordt 1:200 gehanteerd.</p>
+<table>
+<thead>
+<tr>
+<th>Presentatiehoogte</th>
+<th>Teksthoogte in symbool</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1,8 mm</td>
+<td>0,36 m</td>
+</tr>
+<tr>
+<td>2,5 mm</td>
+<td>0,50 m</td>
+</tr>
+</tbody></table>
+<p>De toepasselijke presentatiehoogte per <a data-link-type="dfn" href="#dfn-status" class="internalDFN" id="ref-for-dfn-status-12">status</a> dient nog definitief te worden vastgesteld.</p>
+</section></section>
+  <section class="informative" id="bevestigde-en-aanvullende-uitgangspunten"><div class="header-wrapper"><h2 id="x15-bevestigde-en-aanvullende-uitgangspunten"><bdi class="secno">15. </bdi>Bevestigde en aanvullende uitgangspunten</h2><a class="self-link" href="#bevestigde-en-aanvullende-uitgangspunten" aria-label="Permalink for Section 15."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<section id="beoogde-eindbeelden"><div class="header-wrapper"><h3 id="x15-1-beoogde-eindbeelden"><bdi class="secno">15.1 </bdi>Beoogde eindbeelden</h3><a class="self-link" href="#beoogde-eindbeelden" aria-label="Permalink for Section 15.1"></a></div>
+<p>De nieuwe boomsymbolenbibliotheek is nadrukkelijk bedoeld voor het presenteren van beoogde eindbeelden van bomen en de daarbij behorende boven- en ondergrondse ruimteclaims, overeenkomstig het Handboek Bomen 2026.</p>
+<p>Het opnemen van de actuele boomkroondiameter als aanvullend attribuut binnen deze symbolen kan verwarring veroorzaken in verband met het ontstaan van twee verschillende waarden binnen hetzelfde symbool: de geometrisch weergegeven kroondiameter van het beoogde eindbeeld en de actuele kroondiameter als attribuutwaarde.</p>
+<p><strong>De geometrie en de bijbehorende inhoudelijke attribuutwaarden dienen betrekking te hebben op hetzelfde beoogde eindbeeld.</strong></p>
+</section><section id="dynamische-symbolen-0"><div class="header-wrapper"><h3 id="x15-2-dynamische-symbolen"><bdi class="secno">15.2 </bdi>Dynamische symbolen</h3><a class="self-link" href="#dynamische-symbolen-0" aria-label="Permalink for Section 15.2"></a></div>
+<p>De losse symbolen en afzonderlijke geometrische onderdelen vormen de softwareonafhankelijke basis van de <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-34">NLCS</a>-boomsymbolenbibliotheek.</p>
+<p>Dynamische symbolen worden beschouwd als een aanvullende, softwarespecifieke toepassing van deze bibliotheek. Vanwege het AutoCAD-specifieke karakter maken deze vooralsnog geen onderdeel uit van de standaard <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-35">NLCS</a>-uitlevering.</p>
+<p>Hiermee wordt voorkomen dat de toepassing van de bibliotheek afhankelijk wordt van specifieke CAD-software.</p>
+<figure id="fig-voorbeeld-van-een-dynamisch-boomsymbool-waarbij-de-grootte-1e-2e-of-3e-grootte-of-vormboom-en-de-kroonvorm-breed-normaal-of-smal-via-keuzelijsten-instelbaar-zijn">
+<img src="../../media/voorbeeld-dynamisch-boomsymbool.png" alt="Boomsymbool met twee uitklapmenu's waarmee de boomgrootte en de kroonvorm gekozen kunnen worden.">
+<figcaption>Figuur <bdi class="figno">8</bdi> <span class="fig-title">Voorbeeld van een dynamisch boomsymbool waarbij de grootte (1e, 2e of 3e grootte of vormboom) en de kroonvorm (breed, normaal of smal) via keuzelijsten instelbaar zijn.</span></figcaption>
+</figure>
+
+</section><section id="attribuutwaarden-en-brongegevens"><div class="header-wrapper"><h3 id="x15-3-attribuutwaarden-en-brongegevens"><bdi class="secno">15.3 </bdi>Attribuutwaarden en brongegevens</h3><a class="self-link" href="#attribuutwaarden-en-brongegevens" aria-label="Permalink for Section 15.3"></a></div>
+<p>De inhoudelijke attribuutwaarden van de eindbeeldsymbolen zijn gebaseerd op de gegevens en uitgangspunten uit het Handboek Bomen 2026.</p>
+<p>Het zelfstandig wijzigen van deze waarden is niet het beoogde gebruik van de bibliotheek. De samenhang tussen geometrie, attribuutwaarden en brongegevens dient behouden te blijven.</p>
+<p>Dit geldt zowel voor de losse als voor de samengestelde en dynamische symbolen. Gebruikersspecifieke attributen, zoals het boomnummer, vallen buiten dit uitgangspunt.</p>
+</section><section id="omlooptijd-en-generieke-boomsymbolen"><div class="header-wrapper"><h3 id="x15-4-omlooptijd-en-generieke-boomsymbolen"><bdi class="secno">15.4 </bdi>OMLOOPTIJD en generieke boomsymbolen</h3><a class="self-link" href="#omlooptijd-en-generieke-boomsymbolen" aria-label="Permalink for Section 15.4"></a></div>
+<p>De nieuwe serie boomsymbolen met de toevoeging OMLOOPTIJD is specifiek ontwikkeld voor toepassing in combinatie met het Handboek Bomen 2026.</p>
+<p>Voor toepassingen waarbij onvoldoende informatie beschikbaar is om een beoogd eindbeeld te bepalen, bijvoorbeeld tijdens de SO- en VO-fase, kunnen de bestaande generieke <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-36">NLCS</a>-boomsymbolen behouden blijven.</p>
+<p>Hiermee ontstaat een duidelijk onderscheid tussen:</p>
+<p>Generieke boomsymbolen zonder specifiek bepaald eindbeeld;</p>
+<p>Boomsymbolen gebaseerd op de beoogde omlooptijd en de bijbehorende eindbeelden uit het Handboek Bomen 2026.</p>
+</section><section id="presentatie-statussen-b-n-en-v"><div class="header-wrapper"><h3 id="x15-5-presentatie-statussen-b-n-en-v"><bdi class="secno">15.5 </bdi>Presentatie statussen B, N en V</h3><a class="self-link" href="#presentatie-statussen-b-n-en-v" aria-label="Permalink for Section 15.5"></a></div>
+<p>De huidige presentatie van de statussen B, N en V blijft gehandhaafd.</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Presentatie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B – Bestaand</td>
+<td>Inclusief kroonvlakvulling, met een lijndikte van 0,18 mm voor de betreffende geometrische onderdelen.</td>
+</tr>
+<tr>
+<td>N – Nieuw</td>
+<td>Inclusief kroonvlakvulling, conform de presentatie voor nieuwe objecten.</td>
+</tr>
+<tr>
+<td>V – Vervallen</td>
+<td>Zonder kroonvlakvulling en aanvullend voorzien van een kruis waarmee het vervallen wordt aangeduid.</td>
+</tr>
+<tr>
+<td>T – Tijdelijk</td>
+<td>Gelijk aan nieuw</td>
+</tr>
+</tbody></table>
+<p>Het weglaten van de vlakvulling bij de <a data-link-type="dfn" href="#dfn-status" class="internalDFN" id="ref-for-dfn-status-13">status</a> V sluit aan op de presentatieprincipes die ook bij andere bestaande <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-37">NLCS</a>-symbolen worden toegepast.</p>
+</section></section>
+  <section class="informative" id="openstaande-besluit-en-bespreekpunten"><div class="header-wrapper"><h2 id="x16-openstaande-besluit-en-bespreekpunten"><bdi class="secno">16. </bdi>Openstaande besluit- en bespreekpunten</h2><a class="self-link" href="#openstaande-besluit-en-bespreekpunten" aria-label="Permalink for Section 16."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<p>Onderstaande onderwerpen vereisen aanvullende afstemming en worden vooralsnog niet als definitief vastgesteld uitgangspunt beschouwd.</p>
+<table>
+<thead>
+<tr>
+<th>Nr.</th>
+<th>Onderwerp</th>
+<th>Bespreekpunt</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01</td>
+<td>Formele beschrijving</td>
+<td>Formeel vastleggen van attribuutlagen met de toevoeging _ATT binnen symbooldefinities.</td>
+</tr>
+<tr>
+<td>02</td>
+<td>Elementcode attributen</td>
+<td>Eventuele toekomstige introductie van een afzonderlijke elementcode voor attributen, bijvoorbeeld A18.</td>
+</tr>
+<tr>
+<td>03</td>
+<td>Dynamische symbolen</td>
+<td>Wel of niet standaard uitleveren van dynamische symbolen binnen de <abbr title="Nederlandse CAD Standaard">NLCS</abbr>.</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Block-in-block</td>
+<td>Vastleggen van de technische mogelijkheden en beperkingen bij samengestelde en dynamische symbolen.</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Teksthoogte</td>
+<td>Definitieve bepaling van de presentatiehoogte van attributen per status.</td>
+</tr>
+<tr>
+<td>06</td>
+<td>Status V</td>
+<td>Eventuele toekomstige herziening van het presentatieprincipe voor vervallen objecten door de Expertcommissie <abbr title="Nederlandse CAD Standaard">NLCS</abbr>.</td>
+</tr>
+<tr>
+<td>07</td>
+<td>Status T</td>
+<td>Uitbreiding van de boomsymbolenbibliotheek met de status Tijdelijk.</td>
+</tr>
+<tr>
+<td>08</td>
+<td>Status R</td>
+<td>Bepalen van de omgang met statusgebonden lagen binnen symbooldefinities in relatie tot de status Revisie.</td>
+</tr>
+<tr>
+<td>09</td>
+<td>Actuele boomafmetingen</td>
+<td>Bepalen op welke wijze actuele boomafmetingen onafhankelijk van de eindbeeldsymboliek kunnen worden vastgelegd.</td>
+</tr>
+</tbody></table>
+</section>
+  <section class="informative" id="overkoepelend-uitgangspunt"><div class="header-wrapper"><h2 id="x17-overkoepelend-uitgangspunt"><bdi class="secno">17. </bdi>Overkoepelend uitgangspunt</h2><a class="self-link" href="#overkoepelend-uitgangspunt" aria-label="Permalink for Section 17."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+<p>Aanvullende gebruikerswensen dienen te worden beoordeeld op hun bijdrage aan de oorspronkelijke doelstelling van de bibliotheek, de inhoudelijke aansluiting op het Handboek Bomen 2026, de eenduidigheid van de informatie en de softwareonafhankelijke toepasbaarheid binnen de <a data-link-type="dfn" href="#dfn-nlcs" class="internalDFN" id="ref-for-dfn-nlcs-38">NLCS</a>.</p>
+</section>
+  <section class="informative" id="definities"><div class="header-wrapper"><h2 id="x18-definities"><bdi class="secno">18. </bdi>Definities</h2><a class="self-link" href="#definities" aria-label="Permalink for Section 18."></a></div><p><em>Dit onderdeel is niet normatief.</em></p>
+
+
+<dl data-sort=""><dt><dfn data-lt="NLCS|Nederlandse CAD Standaard|Nederlandse CAD-standaard" id="dfn-nlcs" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn"><abbr title="Nederlandse CAD Standaard">NLCS</abbr></dfn></dt>
+<dd>
+De <abbr title="Nederlandse CAD Standaard">NLCS</abbr> is een 2D-tekenstandaard voor de openbare ruimte en infrastructuur. Deze open standaard bevat afspraken voor het omgaan met metadata, digitaal tekenen, het uiterlijk van de tekening en de coderingssystematiek en lagenstructuur van tekenwerk.
+</dd>
+
+<dt><dfn data-lt="STATUS|Status|NLCS-status|NLCS-statussen|NLCS_Status|statusletter" id="dfn-status" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn"><abbr title="Nederlandse CAD Standaard">NLCS</abbr>-status</dfn></dt>
+<dd>
+De <abbr title="Nederlandse CAD Standaard">NLCS</abbr>-status geeft per object de situatie binnen het project aan. Waarden: B (Bestaand) — bestaande situatie die binnen het project ongewijzigd wordt gehandhaafd; N (Nieuw) — nieuwe situatie ten opzichte van de startsituatie, nog niet als gerealiseerd vastgelegd; G (Te wijzigen) — bestaande situatie met een voorgenomen wijziging, met behoud van objectidentiteit; V (Te verwijderen) — bestaande situatie waarvan verwijdering is voorgenomen; R (Revisie) — vastgestelde en vastgelegde toevoeging, wijziging of verwijdering; T (Tijdelijk) — situatie die tijdelijk binnen het project wordt aangebracht; X (Onafhankelijk) — onafhankelijk van status of fase. Status G is in de netbeheer-uitbreiding (<abbr title="Nederlandse CAD Standaard">NLCS</abbr>++) toegevoegd; een numerieke substatus (01–99) is toegestaan.
+</dd>
+
+<dt><dfn data-lt="Revisie" id="dfn-revisie" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">Revisie</dfn></dt>
+<dd>
+De vastlegging van de feitelijke situatie na uitvoering van werkzaamheden, gerelateerd aan de startsituatie van het project. Een revisie als informatieproduct kan zowel B- als R-objecten bevatten.
+</dd></dl></section>
+  <section id="index" class="appendix"><div class="header-wrapper"><h2 id="a-index"><bdi class="secno">A. </bdi>Index</h2><a class="self-link" href="#index" aria-label="Permalink for Appendix A."></a></div><section id="index-defined-here"><div class="header-wrapper"><h3 id="a-1-termen-gedefinieerd-door-deze-specificatie"><bdi class="secno">A.1 </bdi>Termen gedefinieerd door deze specificatie</h3><a class="self-link" href="#index-defined-here" aria-label="Permalink for Appendix A.1"></a></div>
+    
+    <ul class="index">
+    <li>
+      <a class="index-term" href="#dfn-nlcs">NLCS</a> 
+    <span class="print-only">§18.</span></li><li>
+      <a class="index-term" href="#dfn-status">NLCS-status</a> 
+    <span class="print-only">§18.</span></li><li>
+      <a class="index-term" href="#dfn-revisie">Revisie</a> 
+    <span class="print-only">§18.</span></li>
+  </ul>
+  </section><section id="index-defined-elsewhere"><div class="header-wrapper"><h3 id="a-2-termen-gedefinieerd-door-referentie"><bdi class="secno">A.2 </bdi>Termen gedefinieerd door referentie</h3><a class="self-link" href="#index-defined-elsewhere" aria-label="Permalink for Appendix A.2"></a></div>
+    
+    <ul class="index">
+    
+  </ul>
+  </section></section>
+
+
+
+<p role="navigation" id="back-to-top">
+    <a href="#title"><abbr title="Back to Top">↑</abbr></a>
+  </p><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-nlcs" aria-label="Links in this document to definition: NLCS">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-nlcs" aria-label="Permalink for definition: NLCS. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+    <a href="#ref-for-dfn-nlcs-1" title="§ Samenvatting">§ Samenvatting</a> <a href="#ref-for-dfn-nlcs-2" title="Reference 2">(2)</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-3" title="§ 1. Doel van dit document">§ 1. Doel van dit document</a> <a href="#ref-for-dfn-nlcs-4" title="Reference 2">(2)</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-5" title="§ 1.1 Scope">§ 1.1 Scope</a> <a href="#ref-for-dfn-nlcs-6" title="Reference 2">(2)</a> <a href="#ref-for-dfn-nlcs-7" title="Reference 3">(3)</a> <a href="#ref-for-dfn-nlcs-8" title="Reference 4">(4)</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-9" title="§ 2.2 Terminologie">§ 2.2 Terminologie</a> <a href="#ref-for-dfn-nlcs-10" title="Reference 2">(2)</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-11" title="§ 2.3 Brontabel">§ 2.3 Brontabel</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-12" title="§ 2.4 Actualisatiecyclus">§ 2.4 Actualisatiecyclus</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-13" title="§ 4.2 Laag voor attribuutinformatie">§ 4.2 Laag voor attribuutinformatie</a> <a href="#ref-for-dfn-nlcs-14" title="Reference 2">(2)</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-15" title="§ 4.3 Kleurgebruik en plotpresentatie">§ 4.3 Kleurgebruik en plotpresentatie</a> <a href="#ref-for-dfn-nlcs-16" title="Reference 2">(2)</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-17" title="§ 6.7 Teksthoogte attributen">§ 6.7 Teksthoogte attributen</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-18" title="§ 7. Arceringen">§ 7. Arceringen</a> <a href="#ref-for-dfn-nlcs-19" title="Reference 2">(2)</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-20" title="§ 9.1 Object en subobjecten">§ 9.1 Object en subobjecten</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-21" title="§ 9.2 Plaatsing van symbolen">§ 9.2 Plaatsing van symbolen</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-22" title="§ 10.1 Doel">§ 10.1 Doel</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-23" title="§ 11. Bestaande NLCS-symbolen">§ 11. Bestaande NLCS-symbolen</a> <a href="#ref-for-dfn-nlcs-24" title="Reference 2">(2)</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-25" title="§ 12. Toepassing op overige NLCS-boomsymbolen">§ 12. Toepassing op overige NLCS-boomsymbolen</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-26" title="§ 13. Beheer- en kwaliteitsborging">§ 13. Beheer- en kwaliteitsborging</a> <a href="#ref-for-dfn-nlcs-27" title="Reference 2">(2)</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-28" title="§ 14.1 Laagindeling attributen">§ 14.1 Laagindeling attributen</a> <a href="#ref-for-dfn-nlcs-29" title="Reference 2">(2)</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-30" title="§ 14.3 Kleurgebruik en plotpresentatie">§ 14.3 Kleurgebruik en plotpresentatie</a> <a href="#ref-for-dfn-nlcs-31" title="Reference 2">(2)</a> <a href="#ref-for-dfn-nlcs-32" title="Reference 3">(3)</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-33" title="§ 14.4 Teksthoogte attributen">§ 14.4 Teksthoogte attributen</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-34" title="§ 15.2 Dynamische symbolen">§ 15.2 Dynamische symbolen</a> <a href="#ref-for-dfn-nlcs-35" title="Reference 2">(2)</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-36" title="§ 15.4 OMLOOPTIJD en generieke boomsymbolen">§ 15.4 OMLOOPTIJD en generieke boomsymbolen</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-37" title="§ 15.5 Presentatie statussen B, N en V">§ 15.5 Presentatie statussen B, N en V</a> 
+  </li><li>
+    <a href="#ref-for-dfn-nlcs-38" title="§ 17. Overkoepelend uitgangspunt">§ 17. Overkoepelend uitgangspunt</a> 
+  </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-status" aria-label="Links in this document to definition: NLCS-status">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-status" aria-label="Permalink for definition: NLCS-status. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+    <a href="#ref-for-dfn-status-1" title="§ Samenvatting">§ Samenvatting</a> 
+  </li><li>
+    <a href="#ref-for-dfn-status-2" title="§ 4.2 Laag voor attribuutinformatie">§ 4.2 Laag voor attribuutinformatie</a> 
+  </li><li>
+    <a href="#ref-for-dfn-status-3" title="§ 6.7 Teksthoogte attributen">§ 6.7 Teksthoogte attributen</a> 
+  </li><li>
+    <a href="#ref-for-dfn-status-4" title="§ 8.1 Status Nieuw">§ 8.1 Status Nieuw</a> 
+  </li><li>
+    <a href="#ref-for-dfn-status-5" title="§ 8.2 Status Bestaand">§ 8.2 Status Bestaand</a> 
+  </li><li>
+    <a href="#ref-for-dfn-status-6" title="§ 8.3 Status Vervallen">§ 8.3 Status Vervallen</a> <a href="#ref-for-dfn-status-7" title="Reference 2">(2)</a> 
+  </li><li>
+    <a href="#ref-for-dfn-status-8" title="§ 8.4 Status Tijdelijk">§ 8.4 Status Tijdelijk</a> <a href="#ref-for-dfn-status-9" title="Reference 2">(2)</a> 
+  </li><li>
+    <a href="#ref-for-dfn-status-10" title="§ 8.5 Status Revisie">§ 8.5 Status Revisie</a> <a href="#ref-for-dfn-status-11" title="Reference 2">(2)</a> 
+  </li><li>
+    <a href="#ref-for-dfn-status-12" title="§ 14.4 Teksthoogte attributen">§ 14.4 Teksthoogte attributen</a> 
+  </li><li>
+    <a href="#ref-for-dfn-status-13" title="§ 15.5 Presentatie statussen B, N en V">§ 15.5 Presentatie statussen B, N en V</a> 
+  </li>
+  </ul>
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-revisie" aria-label="Links in this document to definition: Revisie">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-revisie" aria-label="Permalink for definition: Revisie. Activate to close this dialog.">Permalink</a>
+         
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul>
+    <li>
+    <a href="#ref-for-dfn-revisie-1" title="§ 8.5 Status Revisie">§ 8.5 Status Revisie</a> 
+  </li>
+  </ul>
+    </div><script id="respec-dfn-panel">(() => {
+// @ts-check
+if (document.respec) {
+  document.respec.ready.then(setupPanel);
+} else {
+  setupPanel();
+}
+
+function setupPanel() {
+  const listener = panelListener();
+  document.body.addEventListener("keydown", listener);
+  document.body.addEventListener("click", listener);
+}
+
+function panelListener() {
+  /** @type {HTMLElement} */
+  let panel = null;
+  return event => {
+    const { target, type } = event;
+
+    if (!(target instanceof HTMLElement)) return;
+
+    // For keys, we only care about Enter key to activate the panel
+    // otherwise it's activated via a click.
+    if (type === "keydown" && event.key !== "Enter") return;
+
+    const action = deriveAction(event);
+
+    switch (action) {
+      case "show": {
+        hidePanel(panel);
+        /** @type {HTMLElement} */
+        const dfn = target.closest("dfn, .index-term");
+        panel = document.getElementById(`dfn-panel-for-${dfn.id}`);
+        const coords = deriveCoordinates(event);
+        displayPanel(dfn, panel, coords);
+        break;
+      }
+      case "dock": {
+        panel.style.left = null;
+        panel.style.top = null;
+        panel.classList.add("docked");
+        break;
+      }
+      case "hide": {
+        hidePanel(panel);
+        panel = null;
+        break;
+      }
+    }
+  };
+}
+
+/**
+ * @param {MouseEvent|KeyboardEvent} event
+ */
+function deriveCoordinates(event) {
+  const target = /** @type HTMLElement */ (event.target);
+
+  // We prevent synthetic AT clicks from putting
+  // the dialog in a weird place. The AT events sometimes
+  // lack coordinates, so they have clientX/Y = 0
+  const rect = target.getBoundingClientRect();
+  if (
+    event instanceof MouseEvent &&
+    event.clientX >= rect.left &&
+    event.clientY >= rect.top
+  ) {
+    // The event probably happened inside the bounding rect...
+    return { x: event.clientX, y: event.clientY };
+  }
+
+  // Offset to the middle of the element
+  const x = rect.x + rect.width / 2;
+  // Placed at the bottom of the element
+  const y = rect.y + rect.height;
+  return { x, y };
+}
+
+/**
+ * @param {Event} event
+ */
+function deriveAction(event) {
+  const target = /** @type {HTMLElement} */ (event.target);
+  const hitALink = !!target.closest("a");
+  if (target.closest("dfn:not([data-cite]), .index-term")) {
+    return hitALink ? "none" : "show";
+  }
+  if (target.closest(".dfn-panel")) {
+    if (hitALink) {
+      return target.classList.contains("self-link") ? "hide" : "dock";
+    }
+    const panel = target.closest(".dfn-panel");
+    return panel.classList.contains("docked") ? "hide" : "none";
+  }
+  if (document.querySelector(".dfn-panel:not([hidden])")) {
+    return "hide";
+  }
+  return "none";
+}
+
+/**
+ * @param {HTMLElement} dfn
+ * @param {HTMLElement} panel
+ * @param {{ x: number, y: number }} clickPosition
+ */
+function displayPanel(dfn, panel, { x, y }) {
+  panel.hidden = false;
+  // distance (px) between edge of panel and the pointing triangle (caret)
+  const MARGIN = 20;
+
+  const dfnRects = dfn.getClientRects();
+  // Find the `top` offset when the `dfn` can be spread across multiple lines
+  let closestTop = 0;
+  let minDiff = Infinity;
+  for (const rect of dfnRects) {
+    const { top, bottom } = rect;
+    const diffFromClickY = Math.abs((top + bottom) / 2 - y);
+    if (diffFromClickY < minDiff) {
+      minDiff = diffFromClickY;
+      closestTop = top;
+    }
+  }
+
+  const top = window.scrollY + closestTop + dfnRects[0].height;
+  const left = x - MARGIN;
+  panel.style.left = `${left}px`;
+  panel.style.top = `${top}px`;
+
+  // Find if the panel is flowing out of the window
+  const panelRect = panel.getBoundingClientRect();
+  const SCREEN_WIDTH = Math.min(window.innerWidth, window.screen.width);
+  if (panelRect.right > SCREEN_WIDTH) {
+    const newLeft = Math.max(MARGIN, x + MARGIN - panelRect.width);
+    const newCaretOffset = left - newLeft;
+    panel.style.left = `${newLeft}px`;
+    /** @type {HTMLElement} */
+    const caret = panel.querySelector(".caret");
+    caret.style.left = `${newCaretOffset}px`;
+  }
+
+  // As it's a dialog, we trap focus.
+  // TODO: when <dialog> becomes a implemented, we should really
+  // use that.
+  trapFocus(panel, dfn);
+}
+
+/**
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function trapFocus(panel, dfn) {
+  /** @type NodeListOf<HTMLAnchorElement> elements */
+  const anchors = panel.querySelectorAll("a[href]");
+  // No need to trap focus
+  if (!anchors.length) return;
+
+  // Move focus to first anchor element
+  const first = anchors.item(0);
+  first.focus();
+
+  const trapListener = createTrapListener(anchors, panel, dfn);
+  panel.addEventListener("keydown", trapListener);
+
+  // Hiding the panel releases the trap
+  const mo = new MutationObserver(records => {
+    const [record] = records;
+    const target = /** @type HTMLElement */ (record.target);
+    if (target.hidden) {
+      panel.removeEventListener("keydown", trapListener);
+      mo.disconnect();
+    }
+  });
+  mo.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+}
+
+/**
+ *
+ * @param {NodeListOf<HTMLAnchorElement>} anchors
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function createTrapListener(anchors, panel, dfn) {
+  const lastIndex = anchors.length - 1;
+  let currentIndex = 0;
+  return event => {
+    switch (event.key) {
+      // Hitting "Tab" traps us in a nice loop around elements.
+      case "Tab": {
+        event.preventDefault();
+        currentIndex += event.shiftKey ? -1 : +1;
+        if (currentIndex < 0) {
+          currentIndex = lastIndex;
+        } else if (currentIndex > lastIndex) {
+          currentIndex = 0;
+        }
+        anchors.item(currentIndex).focus();
+        break;
+      }
+
+      // Hitting "Enter" on an anchor releases the trap.
+      case "Enter":
+        hidePanel(panel);
+        break;
+
+      // Hitting "Escape" returns focus to dfn.
+      case "Escape":
+        hidePanel(panel);
+        dfn.focus();
+        return;
+    }
+  };
+}
+
+/** @param {HTMLElement} panel */
+function hidePanel(panel) {
+  if (!panel) return;
+  panel.hidden = true;
+  panel.classList.remove("docked");
+}
+})()</script><script src="https://docs.crow.nl/respec-design/fixup.js"></script></body></html>

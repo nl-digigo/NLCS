@@ -20,6 +20,7 @@ Iedereen die de afgelopen jaren heeft meegewerkt aan de totstandkoming van deze 
 * [Functionele specificatie NLCS 5.2](https://nl-digigo.github.io/NLCS/functionalspecification/5-2/index.html) — vastgesteld (DEF) 
 * De [Formele Beschrijving 5.0](https://github.com/nl-digigo/NLCS/tree/acceptance/docs/Formele_beschrijving_NLCS_versie_5_0_V1_0.pdf) blijft gelden voor releae 5.2.
 * [Voorbeeldtekeningen](https://github.com/nl-digigo/NLCS/tree/main/docs/voorbeeldtekeningen)
+* [Toelichting op symbolen groeiplaatsen bomen](https://nl-digigo.github.io/NLCS/groeiplaatsen-bomen)
 
 ## Zelf applicatie inrichten
 Voor gebruikers die zelf hun CAD applicatie inrichten, is de publicatie van NLCS is ook beschikbaar in tabellen:
