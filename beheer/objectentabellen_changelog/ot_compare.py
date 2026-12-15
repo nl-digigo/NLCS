@@ -2197,9 +2197,10 @@ def check_fase_visualisatie(src: str, name_col: str = "omschrijving",
             continue
         ni = headers.index(name_col)
         hi = headers.index(hoofdgroep_col) if hoofdgroep_col in headers else -1
-        # kolomindex per fase-veld (alleen bestaande kolommen)
-        fase_idx = {
-            fase: [headers.index(c) for c in cols if c in headers]
+        # kolom (naam + index) per fase-veld (alleen bestaande kolommen), zodat
+        # we per ontbrekende fase ook de lege veldnaam (bijv. lt_b) kunnen melden
+        fase_cols = {
+            fase: [(c, headers.index(c)) for c in cols if c in headers]
             for fase, cols in FASE_VELDEN.items()
         }
         code_fn = hoofdgroep_code(path)
@@ -2215,17 +2216,21 @@ def check_fase_visualisatie(src: str, name_col: str = "omschrijving",
                     or code_fn).upper()
             expected = ("B",) if code in only_b else FASE_VOLGORDE
 
+            def _empty_fields(fase: str) -> list:
+                return [c for c, i in fase_cols.get(fase, ())
+                        if not (r[i] if i < len(r) else "").strip()]
+
             def _has(fase: str) -> bool:
                 return any((r[i] if i < len(r) else "").strip()
-                           for i in fase_idx.get(fase, ()))
+                           for _c, i in fase_cols.get(fase, ()))
 
             def _complete(fase: str) -> bool:
-                idxs = fase_idx.get(fase, ())
-                return bool(idxs) and all(
-                    (r[i] if i < len(r) else "").strip() for i in idxs)
+                cols = fase_cols.get(fase, ())
+                return bool(cols) and all(
+                    (r[i] if i < len(r) else "").strip() for _c, i in cols)
 
             # Een verwachte fase moet VOLLEDIG gevuld zijn (alle velden); een fase
-            # met één of meer lege velden wordt gemeld.
+            # met één of meer lege velden wordt gemeld — met de lege veldnaam erbij.
             miss = [f for f in expected if not _complete(f)]
             # Onverwachte fasen: een alleen-B-hoofdgroep met N/V/T gevuld. De
             # codes in extra_ok (standaard ZZ) zijn hiervan vrijgesteld — die
@@ -2234,9 +2239,18 @@ def check_fase_visualisatie(src: str, name_col: str = "omschrijving",
                       if f not in expected and _has(f)]
                      if code in only_b and code not in extra_ok else [])
             if miss:
+                miss_empty = {f: _empty_fields(f) for f in miss}
                 missing.append({
                     "name": name, "hoofdgroep": code, "file": fn,
-                    "missing": [FASE_LABELS[f] for f in miss],
+                    # per ontbrekende fase het label + de lege veldnaam/-namen,
+                    # bijv. "Bestaand (lt_b)"; meerdere velden kommagescheiden
+                    "missing": [
+                        (f"{FASE_LABELS[f]} ({', '.join(miss_empty[f])})"
+                         if miss_empty[f] else FASE_LABELS[f])
+                        for f in miss],
+                    # platte lijst van alle lege velden (handig voor filteren)
+                    "missing_fields": sorted(
+                        {c for f in miss for c in miss_empty[f]}),
                     "expected": [FASE_LABELS[f] for f in expected],
                 })
             if extra:

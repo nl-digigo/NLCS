@@ -52,7 +52,28 @@ def _load():
 _pm = _load()
 
 PUBLICATIONS = list(_pm.PUBLICATIONS)
-DEFAULT_OUTPUT = _pm.OUTPUT_PATH
+
+
+def _default_output():
+    """Standaard-uitvoerpad voor het gemergede bestand: in de NLCSacc-repo
+    (naast NLCSdev), map code/nlcs. Werkt zowel als los script (python -I main.py)
+    als in de bevroren .exe (pad t.o.v. sys.executable in dist/)."""
+    if getattr(sys, "frozen", False):
+        # exe: NLCSdev/beheer/publicatie_merger/dist/<exe> -> NLCSdev = ../../..
+        root = os.path.abspath(
+            os.path.join(os.path.dirname(os.path.abspath(sys.executable)),
+                         "..", "..", ".."))
+    else:
+        # script: beheer/publicatie_merger/pm_core.py -> NLCSdev = ../..
+        root = os.path.abspath(
+            os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+    return os.path.normpath(os.path.join(
+        root, "..", "NLCSacc", "code", "nlcs", "merged_publications.ttl"))
+
+
+# De gemergede publicatie hoort voortaan in de NLCSacc-repo (code/nlcs), niet in
+# NLCSdev. Overschrijfbaar met --out / de GUI-uitvoermap.
+DEFAULT_OUTPUT = _default_output()
 fetch_publication_graph = _pm.fetch_publication_graph
 save_graph = _pm.save_graph
 

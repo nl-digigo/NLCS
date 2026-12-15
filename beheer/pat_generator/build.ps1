@@ -46,6 +46,11 @@ $iconArgs = @()
 if (Test-Path "M-red.ico") { $iconArgs = @("--icon", "M-red.ico") }
 elseif (Test-Path "geel.ico") { $iconArgs = @("--icon", "geel.ico") }
 
+# De kluismodules worden als ECHTE modules meegenomen (niet als losse data-bestanden),
+# zodat `import nlcs_sparql` / `import nlcs_cred` in de exe de JUISTE versie uit
+# ..\nlcs_token pakt en niet een verouderde kopie elders op het zoekpad.
+$tokenDir = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\nlcs_token"))
+
 & $py -m PyInstaller `
     --onefile `
     --windowed `
@@ -53,8 +58,9 @@ elseif (Test-Path "geel.ico") { $iconArgs = @("--icon", "geel.ico") }
     --add-data "$query;." `
     --add-data "pat-endpoint.txt;." `
     --add-data "$versies;." `
-    --add-data "$sparql;." `
-    --add-data "$cred;." `
+    --paths "$tokenDir" `
+    --hidden-import nlcs_sparql `
+    --hidden-import nlcs_cred `
     @iconArgs `
     main.py
 if ($LASTEXITCODE -ne 0) { Write-Error "PyInstaller-build mislukte." }

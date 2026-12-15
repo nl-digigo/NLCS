@@ -1,0 +1,12 @@
+# Locaties voor /taxonomie-gwsw-in-imbor (GWSW-concepten in de IMBOR-kern 2025).
+# Formaat: sleutel = waarde. De skill opent dit bestand en vraagt ALTIJD eerst of
+# het TTL-pad en het endpoint nog actueel zijn voordat de tool draait.
+
+# Lokale IMBOR-kern-2025-TTL (rdflib leest dit bestand).
+imbor-ttl = C:\Users\100289\Downloads\IMBOR-2025 (LinkedData zipfile)\imbor2025-kern.ttl
+
+# Classificatie-RI SPARQL-endpoint (publicatielink) voor de NLCS-overlap:
+# de GWSW-concepten waar de NLCS-rioleringsclassificatie met skos:exactMatch naar
+# verwijst. http -> https en /sparql worden automatisch toegevoegd. Login uit de
+# Windows-kluis (/nlcs-token) op basis van de omgeving in de link.
+classificatie-endpoint = https://hub.laces.tech/digitalbuildingdata/nlcs/test/nlcs-classificatie-ri---kern
