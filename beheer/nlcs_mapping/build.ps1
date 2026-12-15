@@ -28,6 +28,7 @@ Remove-Item -Force "dist\$name.exe" -ErrorAction SilentlyContinue
     --hidden-import gen_classificatie_html `
     --hidden-import nlcs_sparql --hidden-import nlcs_cred `
     --hidden-import requests `
+    --add-data "..\objectentabellen_changelog\classificatie-prototype.html;." `
     nlcs_mapping.py
 if ($LASTEXITCODE -ne 0) { Write-Error "PyInstaller-build mislukte." }
 

@@ -147,6 +147,29 @@ def cmd_class(args) -> None:
 
 def cmd_viewer(args) -> None:
     import gen_classificatie_html  # alleen hier nodig
+
+    # CSV-modus: bouw de pagina uit een BESTAANDE export-CSV (geen login/query).
+    if args.from_csv:
+        csv_path = args.from_csv
+        if not os.path.isfile(csv_path):
+            print(f"FOUT: CSV niet gevonden ({csv_path}).", file=sys.stderr)
+            raise SystemExit(2)
+        # versie uit de bestandsnaam NLCS-<versie>-classificatie.csv, anders --version
+        import re
+        m = re.search(r"NLCS-([0-9][0-9._-]*?)-classificatie", os.path.basename(csv_path))
+        vdash = (m.group(1).replace(".", "-").replace("_", "-") if m
+                 else (args.version or "5-0").replace(".", "-"))
+        vlabel = vdash.replace("-", ".")
+        out_html = args.out_html or os.path.join(default_docs_changelog(),
+                                                 f"classificatie-{vdash}.html")
+        os.makedirs(os.path.dirname(out_html), exist_ok=True)
+        n, roots = gen_classificatie_html.build(csv_path, out_html,
+                                                args.title, vlabel)
+        print(f"Pagina: {out_html}  ({n} objecten, {roots} roots)  [uit CSV]")
+        if not args.no_open:
+            webbrowser.open(os.path.abspath(out_html))
+        return
+
     epf = _endpoints_path("viewer-classificatie", args.endpoints)
     cfg = read_endpoints(epf)
     endpoint = _require(args.endpoint or cfg.get("classificatie-endpoint", ""),
@@ -215,6 +238,9 @@ def main(argv=None) -> int:
     _add_common(p, "classificatie SPARQL-endpoint")
     p.add_argument("--version", default="5-0", help="NLCS-versielabel (default 5-0)")
     p.add_argument("--imbor", default="", help="IMBOR CombiGraph-endpoint (optioneel)")
+    p.add_argument("--from-csv", default="",
+                   help="bouw de pagina uit een BESTAANDE NLCS-<v>-classificatie.csv "
+                        "(geen login/query)")
     p.add_argument("--out-html", default="", help="pad naar de uitvoer-HTML")
     p.add_argument("--title", default="Classificatie RI", help="paginatitel")
     p.add_argument("--no-open", action="store_true", help="de pagina niet openen")

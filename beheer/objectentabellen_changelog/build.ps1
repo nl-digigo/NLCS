@@ -1,13 +1,20 @@
-# build.ps1 - Bouw de changelog-tool tot TWEE losse .exe's (twee families):
+# build.ps1 - Bouw de changelog-GUI (rode C-familie) tot één .exe:
 #   dist\NLCS-Changelog.exe      (rode C)  - objecten/symbolen/lijntypes/
 #                                             arceringen + Controles + Overzicht
-#   dist\Mapping-Changelog.exe   (blauwe C) - classificatie-pagina + BGT-mapping
-#                                             (tabelpagina + changelog)
+#
+# De vroegere Mapping-Changelog-GUI (blauwe C: classificatie-pagina + BGT-/GWSW-
+# mapping + GWSW-URI-check) is OPGEHEVEN en vervangen door console-skills:
+#   - /viewer-bgt-mapping, /viewer-gwsw-mapping, /check-gwsw-uri  ->
+#     beheer/nlcs_mapping_changelog/NLCS-Mapping-Changelog.exe
+#   - de classificatie-pagina -> /viewer-classificatie (beheer/nlcs_mapping,
+#     subcommando 'viewer', ook met --from-csv voor een bestaande CSV).
+# De engine-modules (bgt_changelog, gwsw_check, gen_classificatie_html, ...)
+# blijven hier en worden door die console-tools ONGEWIJZIGD hergebruikt.
 #
 # Gebruik (vanuit deze map):
 #     powershell -ExecutionPolicy Bypass -File .\build.ps1
 #
-# config-nlcs.json / config-mapping.json worden naast de .exe aangemaakt.
+# config-nlcs.json wordt naast de .exe aangemaakt.
 
 $ErrorActionPreference = "Stop"
 
@@ -16,8 +23,7 @@ if (-not (Test-Path $py)) {
     Write-Error "Python niet gevonden op $py. Pas het pad in build.ps1 aan."
 }
 
-# rdflib: nodig voor de GWSW-URI-check (TTL-parsing) in de Mapping-Changelog.
-& $py -m pip install --quiet --upgrade pyinstaller openpyxl pillow rdflib
+& $py -m pip install --quiet --upgrade pyinstaller openpyxl pillow
 if ($LASTEXITCODE -ne 0) { Write-Error "pip install mislukte." }
 
 # Prototype-HTML dat gen_classificatie_html.py als sjabloon leest (classificatie-
@@ -27,11 +33,10 @@ if (Test-Path "classificatie-prototype.html") {
     $dataArgs = @("--add-data", "classificatie-prototype.html;.")
 }
 
-# (naam, entrypoint, icoon, rdflib nodig?). Alleen de Mapping-Changelog gebruikt
-# de GWSW-URI-check (rdflib); de NLCS-Changelog roept die nooit aan.
+# Alleen nog de NLCS-Changelog-GUI (de Mapping-Changelog is vervangen door
+# console-skills, zie de kop van dit bestand).
 $targets = @(
-    @{ name = "NLCS-Changelog";    entry = "main_nlcs.py";    icon = "C-red.ico";  rdf = $false },
-    @{ name = "Mapping-Changelog"; entry = "main_mapping.py"; icon = "C-blue.ico"; rdf = $true  }
+    @{ name = "NLCS-Changelog";    entry = "main_nlcs.py";    icon = "C-red.ico";  rdf = $false }
 )
 
 foreach ($t in $targets) {
@@ -60,4 +65,4 @@ foreach ($t in $targets) {
 }
 
 Write-Host ""
-Write-Host "Beide changelog-apps gebouwd in dist\." -ForegroundColor Green
+Write-Host "NLCS-Changelog-GUI gebouwd in dist\." -ForegroundColor Green

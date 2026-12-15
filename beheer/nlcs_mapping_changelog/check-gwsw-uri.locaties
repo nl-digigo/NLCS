@@ -1,0 +1,7 @@
+# Locaties voor /check-gwsw-uri (GWSW-URI-check tegen een GWSW-ontologie).
+# Formaat: sleutel = waarde. Regels met # zijn commentaar.
+# De skill opent dit bestand en vraagt ALTIJD eerst of het TTL-pad nog klopt,
+# voordat de check draait. De te checken CSV geef je bij het draaien mee (--csv).
+
+# GWSW-ontologie-TTL (bv. het Totaal-model van de GWSW-release). Lokaal pad.
+gwsw-ttl = C:\Users\100289\Downloads\ontologie-gwsw-1-7.ttl
