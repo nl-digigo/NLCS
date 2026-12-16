@@ -3133,6 +3133,57 @@ def _c_lijntype_usage(result) -> str:
     return "\n".join(c)
 
 
+def _c_lijnstijl_inhoud(result) -> str:
+    """Kaart voor de lijnstijl-inhoud-controle (autocaddef-syntax + tekststijl).
+    result met total/ok, errors[...] (FOUTEN: tekststijl ≠ standard of ongeldige
+    syntax) en warnings[...] (hoofdletter-/quote-inconsistentie, onbekende
+    transform-sleutel, lege definitie). Fouten tellen mee in het overzicht
+    (hg_class 'hg'); waarschuwingen niet (hg_class 'hg info')."""
+    title = "Lijnstijl-inhoud"
+    if not result:
+        return _skip_card(title)
+    errors = result.get("errors", []) or []
+    warnings = result.get("warnings", []) or []
+    total, ok = result.get("total", 0), result.get("ok", 0)
+    kpi = _kpi_boxes(
+        (total, "lijntypes", ""),
+        (len(errors), "fout", "bad" if errors else "free"),
+        (len(warnings), "waarschuwing (opmaak)", "warn" if warnings else "free"))
+    c = [f'<div class="card"><h2>{_esc(title)}</h2>{kpi}',
+         '<p class="info">Controle op de inhoud van de AutoCAD-lijnstijldefinitie '
+         '(<code>autocaddef</code>): alleen de tekststijl <code>standard</code> is '
+         'toegestaan, en de definitie-syntax moet kloppen (begint met '
+         '<code>A</code>, gebalanceerde <code>[&nbsp;]</code>, elk segment compleet, '
+         'shape-bestand op <code>.shx</code>, numerieke lengtes/transforms). '
+         'Hoofdletter- en quote-inconsistentie (canoniek <code>NLCS.SHX</code>, '
+         'sleutels <code>S/R/A/U/X/Y</code>, <code>standard</code>, gewone quotes) '
+         'telt als <b>waarschuwing</b>, niet als fout.</p>']
+    if not errors and not warnings:
+        c.append('<p class="ok">✓ Elke lijnstijldefinitie is syntactisch correct, '
+                 'gebruikt alleen tekststijl <code>standard</code> en de canonieke '
+                 'schrijfwijze.</p>')
+    if errors:
+        c.append(f'<p class="warn">✗ {len(errors)} <b>fout(en)</b> (verboden '
+                 'tekststijl of ongeldige definitie-syntax):</p>')
+        c.append(_hg_table(
+            '<th>lijntype</th><th>gevonden</th><th>rij</th>', errors,
+            [lambda m: f'<td>{_esc(m.get("name",""))}</td>',
+             lambda m: f'<td class="loc">{_esc(m.get("found",""))}</td>',
+             lambda m: f'<td class="loc">r{_esc(m.get("row",""))}</td>']))
+    if warnings:
+        c.append(f'<p class="warn">⚠ {len(warnings)} <b>waarschuwing(en)</b> '
+                 '(hoofdletter-/quote-inconsistentie of onbekende transform-'
+                 'sleutel) — telt niet als fout:</p>')
+        c.append(_hg_table(
+            '<th>lijntype</th><th>gevonden</th><th>rij</th>', warnings,
+            [lambda m: f'<td>{_esc(m.get("name",""))}</td>',
+             lambda m: f'<td class="loc">{_esc(m.get("found",""))}</td>',
+             lambda m: f'<td class="loc">r{_esc(m.get("row",""))}</td>'],
+            hg_class="hg info"))
+    c.append('</div>')
+    return "\n".join(c)
+
+
 def _c_missing(result, title, kpi_labels, warn, name_head) -> str:
     """Generieke kaart voor een 'X zonder Y'-controle (arcering-verklaring,
     lijntype-autocaddef): result met total/ok/missing[{name,file,row}]."""
@@ -3798,6 +3849,16 @@ _D_AUTOCADDEF = (
     "AutoCAD-definitie: elk lijntype heeft een definitiestring in de kolom "
     "<code>autocaddef</code> (de generieke lijnen CONTINUOUS/V-CONTINUOUS-SO "
     "worden overgeslagen).")
+_D_LIJNSTIJL = (
+    "Lijnstijl-inhoud: controleer de AutoCAD-lijnstijldefinitie (kolom "
+    "<code>autocaddef</code>). FOUT bij een tekststijl &ne; <code>standard</code> "
+    "(alleen 'standard' toegestaan, bv. niet <code>NLCS-ISO</code>) of ongeldige "
+    "syntax (begint met <code>A</code>, gebalanceerde <code>[&nbsp;]</code>, elk "
+    "segment heeft een 2e element, shape-bestand eindigt op <code>.shx</code>, "
+    "numerieke streep/gat-lengtes en transform-waarden, <code>U=</code> is 0/1). "
+    "WAARSCHUWING (geen fout) bij hoofdletter-inconsistentie (canoniek "
+    "<code>NLCS.SHX</code>, sleutels <code>S/R/A/U/X/Y</code>, <code>standard</code>), "
+    "backslash-escapete quotes of een onbekende transform-sleutel.")
 
 _D_LTV = (
     "Vervallen lijntype (lt_v): de kolom <code>lt_v</code> in de objectentabel "
@@ -4006,7 +4067,7 @@ def build_all_checks_html(data: dict, version_new: str = "") -> str:
     heeft een sorteerbare kolom 'hoofdgroep' vooraan.
 
     `data` bevat de ruwe controle-resultaten (zie ot_gui.ControlesTab._gather):
-      tree, fasevis, elemlink, elemfill, ltvmis, verbkleur, lijnusage, arcverkl, arclen, vrklkort, lijndef, verwscale, dwg  -> dict|None
+      tree, fasevis, elemlink, elemfill, ltvmis, verbkleur, lijnusage, arcverkl, arclen, vrklkort, lijndef, lijnstijl, verwscale, dwg  -> dict|None
       id       -> {soort: id-section|None}
       optie    -> {soort: optie-section|None}
       nameuri  -> {soort: analyze_name_uri-dict|None}
@@ -4091,7 +4152,8 @@ def build_all_checks_html(data: dict, version_new: str = "") -> str:
                              ("lijntypes", "met definitie", "zonder definitie"),
                              "Elk lijntype heeft een AutoCAD-definitie (autocaddef); "
                              "CONTINUOUS/V-CONTINUOUS-SO overgeslagen.",
-                             "<th>lijntype</th>"), _D_AUTOCADDEF)]
+                             "<th>lijntype</th>"), _D_AUTOCADDEF),
+            _desc(_c_lijnstijl_inhoud(data.get("lijnstijl")), _D_LIJNSTIJL)]
     sections.append("\n".join(lijn))
 
     # -- WAARSCHUWINGEN (apart, helemaal onderaan) -------------------------

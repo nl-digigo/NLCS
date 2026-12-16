@@ -3046,6 +3046,222 @@ def check_verwijderen_scale(src: str, name_col: str = "omschrijving",
             "missing": errors + warnings}
 
 
+# --- Lijnstijl-inhoud (autocaddef-syntax + tekststijl) ----------------------
+# Canonieke schrijfwijze binnen een autocaddef: shape-bestanden in HOOFDLETTERS
+# (NLCS.SHX), de transform-sleutels in HOOFDLETTERS (S/R/A/U/X/Y), de tekststijl
+# 'standard' (kleine letters) en gewone, niet-escapete quotes rond de tekst
+# ("WMB"). Alleen 'standard' is als tekststijl toegestaan; andere stijlen
+# (bv. NLCS-ISO) zijn FOUT.
+_LS_VALID_KEYS = {"S", "R", "A", "U", "X", "Y"}
+
+
+def _ls_split_top(s: str) -> list:
+    """Split een autocaddef op top-level komma's; respecteer [..]-segmenten en
+    quotes (ook backslash-escaped \\")."""
+    out, buf, depth, inq, i = [], "", 0, False, 0
+    while i < len(s):
+        c = s[i]
+        if c == "\\" and i + 1 < len(s):
+            buf += s[i:i + 2]; i += 2; continue
+        if c == '"':
+            inq = not inq; buf += c; i += 1; continue
+        if not inq:
+            if c == "[":
+                depth += 1; buf += c; i += 1; continue
+            if c == "]":
+                depth -= 1; buf += c; i += 1; continue
+            if c == "," and depth == 0:
+                out.append(buf); buf = ""; i += 1; continue
+        buf += c; i += 1
+    out.append(buf)
+    return out
+
+
+def _ls_split_inner(s: str) -> list:
+    """Split de binnenkant van een [..]-segment op komma's; respecteer quotes."""
+    out, buf, inq, i = [], "", False, 0
+    while i < len(s):
+        c = s[i]
+        if c == "\\" and i + 1 < len(s):
+            buf += s[i:i + 2]; i += 2; continue
+        if c == '"':
+            inq = not inq; buf += c; i += 1; continue
+        if c == "," and not inq:
+            out.append(buf); buf = ""; i += 1; continue
+        buf += c; i += 1
+    out.append(buf)
+    return out
+
+
+def _ls_is_number(tok: str) -> bool:
+    try:
+        float((tok or "").strip())
+        return True
+    except (TypeError, ValueError):
+        return False
+
+
+def _ls_dedup(xs: list) -> list:
+    seen, out = set(), []
+    for x in xs:
+        if x not in seen:
+            seen.add(x); out.append(x)
+    return out
+
+
+def check_lijnstijl_inhoud(src: str, name_col: str = "omschrijving",
+                           def_col: str = "autocaddef",
+                           exclude_names=()) -> dict:
+    """Controleer de INHOUD van de AutoCAD-lijnstijldefinitie (autocaddef).
+
+    Per lijntype wordt de definitiestring ontleed in top-level tokens (de
+    alignment 'A', de streep/gat-lengtes en de [..]-segmenten) en elk
+    [..]-segment in zijn elementen (tekst/shape, stijl/bestand, transforms).
+
+    FOUTEN (`errors`):
+      - de tekststijl in een tekstsegment is niet 'standard' (alleen 'standard'
+        is toegestaan; bv. 'NLCS-ISO');
+      - C1: de definitie begint niet met 'A';
+      - C2: de blokhaken [ ] zijn niet gebalanceerd;
+      - C3: een [..]-segment heeft geen 2e element (stijl/shape-bestand ontbreekt);
+      - C4: een shape-segment verwijst naar een bestand dat niet op '.shx' eindigt;
+      - C6: een streep/gat-lengte of een transform-waarde (S=/R=/A=/X=/Y=) is niet
+        numeriek, of U= is niet 0/1.
+
+    WAARSCHUWINGEN (`warnings`, tellen niet als fout):
+      - hoofdletter-inconsistentie t.o.v. de canonieke schrijfwijze (shape-bestand
+        NLCS.SHX in hoofdletters, transform-sleutels S/R/A/U/X/Y in hoofdletters,
+        tekststijl 'standard' in kleine letters);
+      - de tekst staat tussen backslash-escapete quotes (\\"..\\") i.p.v. gewone
+        quotes ("..");
+      - C5: een onbekende transform-sleutel (geen van S/R/A/U/X/Y);
+      - C7: een lege autocaddef (behalve de overgeslagen CONTINUOUS-lijnen).
+
+    `exclude_names`: namen die worden overgeslagen (CONTINUOUS/V-CONTINUOUS-SO).
+    `src` mag een MAP met CSV's of één CSV-bestand zijn.
+
+    Geeft een dict terug: {total, ok, errors[...], warnings[...], missing=err+warn}
+    met per melding {name, file, row, found, hoofdgroep}.
+    """
+    empty = {"total": 0, "ok": 0, "errors": [], "warnings": [], "missing": []}
+    if not src:
+        return empty
+    if os.path.isdir(src):
+        paths = sorted(glob.glob(os.path.join(src, "*.csv")))
+    elif os.path.isfile(src):
+        paths = [src]
+    else:
+        return empty
+
+    skip = {(n or "").strip().upper() for n in exclude_names}
+    total = ok = 0
+    errors: list = []
+    warnings: list = []
+    for path in paths:
+        headers, rows = read_table(path)
+        if name_col not in headers or def_col not in headers:
+            continue
+        ni = headers.index(name_col)
+        di = headers.index(def_col)
+        fn = os.path.basename(path)
+        fn_hg = hoofdgroep_code(fn)
+        for i, r in enumerate(rows):
+            name = (r[ni] if ni < len(r) else "").strip()
+            if not name or name.upper() in skip:
+                continue
+            ad = (r[di] if di < len(r) else "").strip()
+            total += 1
+            hg = hoofdgroep_from_coded_name(name) or fn_hg
+            errs: list = []
+            warns: list = []
+
+            # C7: lege definitie (CONTINUOUS is al overgeslagen) -> waarschuwing
+            if not ad:
+                warnings.append({"name": name, "file": fn, "row": i + 2,
+                                 "found": "lege autocaddef", "hoofdgroep": hg})
+                continue
+
+            # C2: gebalanceerde haken
+            if ad.count("[") != ad.count("]"):
+                errs.append("ongebalanceerde [ ]")
+
+            toks = _ls_split_top(ad)
+            # C1: begint met 'A'
+            if not toks or toks[0].strip().upper() != "A":
+                errs.append("begint niet met 'A'")
+
+            for t in toks[1:]:
+                t = t.strip()
+                if not t:
+                    continue
+                if t.startswith("["):
+                    inner = t[1:-1] if t.endswith("]") else t[1:]
+                    els = _ls_split_inner(inner)
+                    # C3: >= 2 niet-lege elementen
+                    if len([e for e in els if e.strip()]) < 2:
+                        errs.append("segment zonder 2e element")
+                        continue
+                    first = els[0].strip()
+                    second = els[1].strip()
+                    is_text = first.lstrip("\\").startswith('"')
+                    if is_text:
+                        # quote-stijl (backslash-escaped i.p.v. gewoon)
+                        if '\\"' in els[0] or '\\"' in els[1]:
+                            warns.append("escaped quotes")
+                        # tekststijl: alleen 'standard'
+                        if second.lower() != "standard":
+                            errs.append(f"tekststijl '{second}' (alleen "
+                                        "'standard')")
+                        elif second != "standard":
+                            warns.append(f"tekststijl-casing '{second}'")
+                    else:
+                        # shape-segment: C4 (.shx) + hoofdletter-casing
+                        if not second.lower().endswith(".shx"):
+                            errs.append(f"shape-bestand '{second}' niet .shx")
+                        elif second != second.upper():
+                            warns.append(f"shape-casing '{second}'")
+                    # transforms (vanaf element 3)
+                    for e in els[2:]:
+                        e = e.strip()
+                        if not e:
+                            continue
+                        m = re.match(r"([A-Za-z]+)\s*=\s*(.*)$", e)
+                        if not m:
+                            warns.append(f"onbekende transform '{e}'")
+                            continue
+                        k, v = m.group(1), m.group(2).strip()
+                        if k.upper() not in _LS_VALID_KEYS:
+                            warns.append(f"onbekende transform-sleutel '{k}'")
+                            continue
+                        if k != k.upper():
+                            warns.append("sleutel-casing (kleine letter)")
+                        # C6: numeriek; U= moet 0/1
+                        if not _ls_is_number(v):
+                            errs.append(f"{k}= niet numeriek ('{v}')")
+                        elif k.upper() == "U" and float(v) not in (0.0, 1.0):
+                            errs.append(f"U={v} (moet 0 of 1)")
+                else:
+                    # streep/gat-lengte: C6 numeriek
+                    if not _ls_is_number(t):
+                        errs.append(f"lengte niet numeriek ('{t}')")
+
+            errs = _ls_dedup(errs)
+            warns = _ls_dedup(warns)
+            if errs:
+                errors.append({"name": name, "file": fn, "row": i + 2,
+                               "found": " · ".join(errs), "hoofdgroep": hg})
+            elif warns:
+                warnings.append({"name": name, "file": fn, "row": i + 2,
+                                 "found": " · ".join(warns), "hoofdgroep": hg})
+            else:
+                ok += 1
+
+    errors.sort(key=lambda d: (d["file"], d["name"].casefold()))
+    warnings.sort(key=lambda d: (d["file"], d["name"].casefold()))
+    return {"total": total, "ok": ok, "errors": errors, "warnings": warnings,
+            "missing": errors + warnings}
+
+
 # lt_v-WAARDEN die bewust zijn toegestaan ook al beginnen ze niet met 'V-':
 # BC-SLOOPLIJN-SO (sloop-lijntype) en VH-MATERIAALGRENS-SO (de materiaalgrens in
 # hoofdgroep VH heeft als vervallen lijntype het gewone VH-MATERIAALGRENS-SO).

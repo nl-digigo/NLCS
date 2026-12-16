@@ -5,7 +5,7 @@ kwaliteitscontroles op objecten, symbolen, arceringen en lijntypes.
 
 - **Objectentabellen:** `C:\Users\100289\OneDrive - CROW\Documents\GitHub\NLCSacc\tabellen\objectentabellen`
 - **Tabellen:** `C:\Users\100289\OneDrive - CROW\Documents\GitHub\NLCSacc\tabellen`
-- **DWG-symbolen:** ``
+- **DWG-symbolen:** `C:\Users\100289\OneDrive - CROW\Documents\GitHub\NLCSacc\symbolen\autocad`
 - **Versie:** `5-2`
 
 > **Objectentabellen** = de map met de per-hoofdgroep `objecten-<HG>-<versie>.csv`.

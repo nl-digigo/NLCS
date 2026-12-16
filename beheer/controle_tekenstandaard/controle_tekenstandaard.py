@@ -310,6 +310,9 @@ def _gather(oc, src) -> dict:
         "lijndef":     (_safe(oc.check_lijntype_autocaddef, src("lijn_new"),
                               exclude_names=_LIJN_DEF_EXCLUDE)
                         if _valid(src("lijn_new")) else None),
+        "lijnstijl":   (_safe(oc.check_lijnstijl_inhoud, src("lijn_new"),
+                              exclude_names=_LIJN_DEF_EXCLUDE)
+                        if _valid(src("lijn_new")) else None),
         "verwscale":   (_safe(oc.check_verwijderen_scale, src("lijn_new"))
                         if _valid(src("lijn_new")) else None),
         "dwg":         (_safe(oc.check_dwg_symbols, src("sym_new"), dwg_dir)
@@ -371,6 +374,7 @@ def _summary(data, src):
     add("Naamlengte (arc)",    _nfind(data.get("arclen"), _ERR_KEYS))
     add("vrkl_kort (arc)",     _nfind(data.get("vrklkort"), _ERR_KEYS))
     add("AutoCAD-definitie (lijn)", _nfind(data.get("lijndef"), ("missing",)))
+    add("Lijnstijl-inhoud",    _nfind(data.get("lijnstijl"), ("errors",)))
     # per soort
     add("ID-controle",         sum(_nfind(s.get("res"), _ERR_KEYS)
                                    for s in data.get("id", {}).values()))
@@ -387,6 +391,8 @@ def _summary(data, src):
     add("Speciale tekens",     sum(_nfind(s, ("violations",))
                                    for s in data.get("special", {}).values()))
     # waarschuwingen (tellen niet als fout)
+    add("Lijnstijl-inhoud (opmaak)", _nfind(data.get("lijnstijl"), ("warnings",)),
+        warn=True)
     add("Vervallen lijntype lt_v", _nfind(data.get("ltv"), ("missing",)), warn=True)
     add("Verwijderen-schaal",  _nfind(data.get("verwscale"), _ERR_KEYS), warn=True)
     add("Speciale tekens (HG-uitzondering)",

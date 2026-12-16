@@ -105,6 +105,7 @@ CATALOG = [
     (23, "AutoCAD-definitie (lijntype)",     "_D_AUTOCADDEF",   False),
     (24, "Vervallen lijntype lt_v (waarschuwing)", "_D_LTV",    True),
     (25, "VERWIJDEREN2-schaal (waarschuwing)", "_D_VERWSCALE",  True),
+    (26, "Lijnstijl-inhoud (autocaddef-syntax + tekststijl)", "_D_LIJNSTIJL", False),
 ]
 
 # Fallback-beschrijvingen als een _D_-constante ontbreekt in ot_html.
@@ -154,7 +155,7 @@ TABLES = [
     ("Lijntypes", "lijntypes-&lt;versie&gt;.csv", [
         (["omschrijving"], [6, 14, 22, 7, 25], "lijntypenaam + gebruik"),
         (["finalCleanName", "fase", "optie"], [15], "naam ↔ fase/optie"),
-        (["autocaddef"], [23], "AutoCAD-definitie aanwezig"),
+        (["autocaddef"], [23, 26], "AutoCAD-definitie aanwezig + inhoud/syntax"),
         (["id"], [5], None),
         (["lijntypeURI"], [6, 7], "identiteit"),
         (["hoofdgroep"], [], "context"),
