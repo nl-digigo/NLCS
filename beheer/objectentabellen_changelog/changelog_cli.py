@@ -50,6 +50,11 @@ DEF_OLD_LIJN = os.path.join(_GH, "NLCSdev", "tabellen", "publicatie",
 DEF_OUT = os.path.join(_GH, "NLCSdev", "docs", "changelog")
 DEF_VNEW = "5.2"
 DEF_VOLD = "5.0"
+# Extra velden voor /overzichten (publicatie-kaart + mappingen).
+DEF_BASE_URL = ""
+DEF_KAART = os.path.join(DEF_OUT, "index.html")
+DEF_MAP_NEW = os.path.join(DEF_NEW_TABELLEN, "mappingen")
+DEF_MAP_OLD = ""
 
 SOORTEN = ("obj", "sym", "arc", "lijn")
 _LABEL = {"obj": "objecten", "sym": "symbolen", "arc": "arceringen",
@@ -81,6 +86,13 @@ def _default_config_text():
         f"- **Uitvoer (publicatie-root):** `{DEF_OUT}`\n"
         f"- **Versie nieuw:** `{DEF_VNEW}`\n"
         f"- **Versie vorig:** `{DEF_VOLD}`\n"
+        "\n"
+        "## Overzichten (alleen voor /overzichten)\n"
+        "\n"
+        f"- **Basis-URL (GitHub Pages):** `{DEF_BASE_URL}`\n"
+        f"- **Publicatie-overzicht (uitvoerbestand):** `{DEF_KAART}`\n"
+        f"- **Mappingen nieuwe versie (map):** `{DEF_MAP_NEW}`\n"
+        f"- **Mappingen vorige versie (map):** `{DEF_MAP_OLD}`\n"
         "\n"
         "> **Nieuwe tabellen** = de map met de gecombineerde "
         "`symbolen-<versie>.csv`,\n"
@@ -119,6 +131,8 @@ def _parse_config(path):
         "old_obj": DEF_OLD_OBJ, "old_sym": DEF_OLD_SYM, "old_arc": DEF_OLD_ARC,
         "old_lijn": DEF_OLD_LIJN, "out": DEF_OUT,
         "vnew": DEF_VNEW, "vold": DEF_VOLD,
+        "base_url": DEF_BASE_URL, "kaart": DEF_KAART,
+        "map_new": DEF_MAP_NEW, "map_old": DEF_MAP_OLD,
     }
     patterns = [
         ("new_tab", r"Nieuwe tabellen[^:]*:\**\s*(.*)"),
@@ -130,9 +144,13 @@ def _parse_config(path):
         ("old_sym", r"Vorige symbolen[^:]*:\**\s*(.*)"),
         ("old_arc", r"Vorige arceringen[^:]*:\**\s*(.*)"),
         ("old_lijn", r"Vorige lijntypes[^:]*:\**\s*(.*)"),
-        ("out", r"Uitvoer[^:]*:\**\s*(.*)"),
+        ("out", r"Uitvoer \(publicatie-root\)[^:]*:\**\s*(.*)"),
         ("vnew", r"Versie nieuw\s*:\**\s*(.*)"),
         ("vold", r"Versie vorig\s*:\**\s*(.*)"),
+        ("base_url", r"Basis-URL[^:]*:\**\s*(.*)"),
+        ("kaart", r"Publicatie-overzicht[^:]*:\**\s*(.*)"),
+        ("map_new", r"Mappingen nieuwe[^:]*:\**\s*(.*)"),
+        ("map_old", r"Mappingen vorige[^:]*:\**\s*(.*)"),
     ]
     with open(path, encoding="utf-8") as fh:
         for line in fh:

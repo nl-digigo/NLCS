@@ -15,6 +15,13 @@ Pas hieronder de paden aan en **sla op**. Gebruikt door /changelog-symbolen,
 - **Versie nieuw:** `5.2`
 - **Versie vorig:** `5.0`
 
+## Overzichten (alleen voor /overzichten)
+
+- **Basis-URL (GitHub Pages):** ``
+- **Publicatie-overzicht (uitvoerbestand):** `C:\Users\100289\OneDrive - CROW\Documents\GitHub\NLCSdev\docs\changelog\index.html`
+- **Mappingen nieuwe versie (map):** `C:\Users\100289\OneDrive - CROW\Documents\GitHub\NLCSacc\tabellen\mappingen`
+- **Mappingen vorige versie (map):** ``
+
 > **Nieuwe tabellen** = de map met de gecombineerde `symbolen-<versie>.csv`,
 > `arceringen-<versie>.csv`, `lijntypes-<versie>.csv` (uit /query-all).
 > **Objectentabellen** = de per-hoofdgroep `objecten-<HG>-<versie>.csv` (zoekfilter
