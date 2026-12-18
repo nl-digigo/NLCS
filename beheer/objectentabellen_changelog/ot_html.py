@@ -880,7 +880,7 @@ document.addEventListener('click', function (e) {
 def build_index_html(groups, general, title: str = "NLCS publicatie-overzicht",
                      version: str = "", base_url: str = "",
                      checkmarks=None, expertcommissie=None,
-                     mappingen=None) -> str:
+                     mappingen=None, region_title: str = "NLCS Tekenstandaard") -> str:
     """Overzichtspagina ('kaart') met één blok per hoofdgroep en knoppen naar de
     gepubliceerde tabellen en changelogs.
 
@@ -990,7 +990,7 @@ def build_index_html(groups, general, title: str = "NLCS publicatie-overzicht",
 
     regions = []
     if cards:
-        regions.append(_region("NLCS Tekenstandaard", "\n".join(cards)))
+        regions.append(_region(region_title, "\n".join(cards)))
     if teken_maps:
         mc = [_card(f, f"{len(e)} bestand(en)", e, True) for f, e in teken_maps]
         regions.append(_region("Mappingen Tekenstandaard", "\n".join(mc),

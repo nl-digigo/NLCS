@@ -17,7 +17,7 @@ Pas hieronder de paden aan en **sla op**. Gebruikt door /changelog-symbolen,
 
 ## Overzichten (alleen voor /overzichten)
 
-- **Basis-URL (GitHub Pages):** ``
+- **Basis-URL (GitHub Pages):** `https://nl-digigo.github.io/NLCS/`
 - **Publicatie-overzicht (uitvoerbestand):** `C:\Users\100289\OneDrive - CROW\Documents\GitHub\NLCSdev\docs\changelog\index.html`
 - **Mappingen nieuwe versie (map):** `C:\Users\100289\OneDrive - CROW\Documents\GitHub\NLCSacc\tabellen\mappingen`
 - **Mappingen vorige versie (map):** ``

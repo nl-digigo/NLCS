@@ -78,54 +78,94 @@ def _expert(out_root, stem, vdash):
 
 
 # --- de losse generators (1-op-1 met de GUI-knoppen) ------------------------
+def _checkmarks(cfg, version, root, groups, log):
+    """Kwaliteitsvinkjes uit het rapport (optioneel; niet-blokkerend)."""
+    vdash = _vdash(version)
+    rep = os.path.join(root, f"kwaliteitscontroles-{vdash}.html" if vdash
+                       else "kwaliteitscontroles.html")
+    if not os.path.isfile(rep):
+        log("  geen kwaliteitsrapport gevonden - zonder vinkjes.")
+        return None
+    try:
+        with open(rep, encoding="utf-8") as fh:
+            report_html = fh.read()
+    except OSError:
+        return None
+    codes = [c for c, _ in groups]
+    marks = ot_compare.quality_checkmarks(report_html, cfg["objecten"], codes) or None
+    if marks:
+        n_ok = sum(1 for m in marks.values() if not m["errors"])
+        log(f"  kwaliteitsrapport gebruikt: {n_ok} groen, "
+            f"{len(marks) - n_ok} met fouten.")
+    return marks
+
+
 def gen_kaart(cfg, version, out_file, log):
+    """Drie losse publicatie-overzichten in dezelfde map:
+      index.html                 -> NLCS Tekenstandaard (per-hoofdgroep + algemeen)
+      index-objectgericht.html   -> NLCS Objectgericht (map docs/changelog/objectgericht)
+      index-expertcommissie.html -> Voor de expertcommissie (map .../expertcommissie)
+    Geen mappingen-blok (er is geen hoofdgroep 'mappingen')."""
     root = cfg["out"]
     if not os.path.isdir(root):
         log(f"OVERGESLAGEN: publicatie-root bestaat niet: {root}")
         return None
-    exclude = {os.path.basename(out_file)} if out_file else set()
-    data = ot_compare.scan_publication(root, version, exclude_names=exclude)
-    if data["count"] == 0:
-        log(f"OVERGESLAGEN: geen gepubliceerde bestanden voor versie {version} "
-            f"in {root}.")
-        return None
-    # Kwaliteitsvinkjes uit het rapport (optioneel; niet-blokkerend).
-    vdash = _vdash(version)
-    rep = os.path.join(root, f"kwaliteitscontroles-{vdash}.html" if vdash
-                       else "kwaliteitscontroles.html")
-    checkmarks = None
-    if os.path.isfile(rep):
-        try:
-            with open(rep, encoding="utf-8") as fh:
-                report_html = fh.read()
-            codes = [c for c, _ in data["groups"]]
-            checkmarks = ot_compare.quality_checkmarks(
-                report_html, cfg["objecten"], codes) or None
-            if checkmarks:
-                n_ok = sum(1 for m in checkmarks.values() if not m["errors"])
-                log(f"  kwaliteitsrapport gebruikt: {n_ok} groen, "
-                    f"{len(checkmarks) - n_ok} met fouten.")
-        except OSError:
-            checkmarks = None
-    else:
-        log("  geen kwaliteitsrapport gevonden - kaart zonder vinkjes.")
-
     base_url = cfg["base_url"]
-    title = f"NLCS publicatie-overzicht {version}".strip()
-    html_txt = ot_html.build_index_html(
-        data["groups"], data["general"], title=title, version=version,
+    out_dir = os.path.dirname(os.path.abspath(out_file))
+    tek_file = out_file
+    obj_file = os.path.join(out_dir, "index-objectgericht.html")
+    exp_file = os.path.join(out_dir, "index-expertcommissie.html")
+    exclude = {os.path.basename(p) for p in (tek_file, obj_file, exp_file)}
+
+    data = ot_compare.scan_publication(root, version, exclude_names=exclude)
+    # De objectgericht-submap krijgt een EIGEN overzicht -> niet in de
+    # tekenstandaard-groepen laten lekken. 'MAPPINGEN' is geen hoofdgroep (de
+    # mappingen staan in hun eigen regio) -> ook eruit, zodat er geen onzinnige
+    # 'Hoofdgroep Mappingen'-kop verschijnt.
+    _skip = {"OBJECTGERICHT", "MAPPINGEN"}
+    groups = [(c, e) for c, e in data["groups"] if c.upper() not in _skip]
+
+    # 1) Tekenstandaard (per-hoofdgroep + algemeen + mappingen-regio; GEEN
+    #    expertcommissie-blok -> dat is een eigen pagina).
+    checkmarks = _checkmarks(cfg, version, root, groups, log)
+    mappingen = data.get("mappingen")
+    title_t = f"NLCS publicatie-overzicht tekenstandaard {version}".strip()
+    _write(tek_file, ot_html.build_index_html(
+        groups, data["general"], title=title_t, version=version,
         base_url=base_url, checkmarks=checkmarks,
-        expertcommissie=data.get("expertcommissie"),
-        mappingen=data.get("mappingen"))
-    _write(out_file, html_txt, log)
-    md_txt = ot_html.build_index_markdown(
-        data["groups"], data["general"], title=title, version=version,
+        expertcommissie=None, mappingen=mappingen), log)
+    _write(os.path.splitext(tek_file)[0] + ".md", ot_html.build_index_markdown(
+        groups, data["general"], title=title_t, version=version,
         base_url=base_url, checkmarks=checkmarks,
-        expertcommissie=data.get("expertcommissie"),
-        mappingen=data.get("mappingen"))
-    _write(os.path.splitext(out_file)[0] + ".md", md_txt, log)
-    log(f"  {data['count']} bestand(en) in het overzicht.")
-    return os.path.abspath(out_file)
+        expertcommissie=None, mappingen=mappingen), log)
+    n_map = sum(len(v) for _f, v in (mappingen or []))
+    log(f"  tekenstandaard: {len(groups)} hoofdgroep(en), {n_map} mapping(en).")
+
+    # 2) Expertcommissie (eigen pagina met alleen de expertcommissie-bestanden).
+    experts = data.get("expertcommissie") or []
+    title_e = f"NLCS expertcommissie-overzicht {version}".strip()
+    _write(exp_file, ot_html.build_index_html(
+        [], [], title=title_e, version=version, base_url=base_url,
+        expertcommissie=experts), log)
+    log(f"  expertcommissie: {len(experts)} bestand(en).")
+
+    # 3) NLCS Objectgericht (aparte map docs/changelog/objectgericht; nu leeg).
+    obj_root = os.path.join(root, "objectgericht")
+    if os.path.isdir(obj_root):
+        odata = ot_compare.scan_publication(
+            obj_root, version, exclude_names={os.path.basename(obj_file)})
+        ogroups, ogeneral = odata["groups"], odata["general"]
+    else:
+        ogroups, ogeneral = [], []
+        log(f"  objectgericht-map nog niet aanwezig ({obj_root}); lege pagina.")
+    title_o = f"NLCS Objectgericht-overzicht {version}".strip()
+    _write(obj_file, ot_html.build_index_html(
+        ogroups, ogeneral, title=title_o, version=version, base_url=base_url,
+        region_title="NLCS Objectgericht"), log)
+    n_o = sum(len(e) for _c, e in ogroups) + len(ogeneral)
+    log(f"  objectgericht: {n_o} bestand(en).")
+
+    return os.path.abspath(tek_file)
 
 
 def gen_boom(cfg, version, out_root, log, mark_ltv=False):
@@ -265,7 +305,10 @@ def gen_mappingen(cfg, version, version_old, out_root, log):
         for p in sorted(glob.glob(os.path.join(old_src, "*.csv"))):
             old_by_name.setdefault(ot_compare.mapping_name_from_filename(p), p)
     vdash = _vdash(version)
-    out_dir = os.path.join(out_root, "mappingen")
+    # Elke mapping in ZIJN eigen map (BGT/GWSW/RI-object/NDW/VH-objectgericht),
+    # zodat scan_publication ze als mappingen-regio herkent (niet als
+    # pseudo-hoofdgroep 'MAPPINGEN').
+    _disp = {f.upper(): f for f in ot_compare.MAPPING_FOLDERS}
     csvs = sorted(glob.glob(os.path.join(src, "*.csv")))
     if not csvs:
         log(f"OVERGESLAGEN: geen CSV-bestanden in {src}.")
@@ -274,6 +317,7 @@ def gen_mappingen(cfg, version, version_old, out_root, log):
     for csv_path in csvs:
         try:
             naam = ot_compare.mapping_name_from_filename(csv_path)
+            out_dir = os.path.join(out_root, _disp.get(naam.upper(), naam))
             headers, rows = ot_compare.read_mapping(csv_path)
             out = os.path.join(out_dir, f"NLCS-{vdash}-{naam}.html" if vdash
                                else f"NLCS-{naam}.html")

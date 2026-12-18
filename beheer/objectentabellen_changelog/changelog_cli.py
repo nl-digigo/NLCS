@@ -51,7 +51,9 @@ DEF_OUT = os.path.join(_GH, "NLCSdev", "docs", "changelog")
 DEF_VNEW = "5.2"
 DEF_VOLD = "5.0"
 # Extra velden voor /overzichten (publicatie-kaart + mappingen).
-DEF_BASE_URL = ""
+# Alles onder docs/ wordt gepubliceerd op nl-digigo.github.io/NLCS; de kaart-links
+# plakken dit v00r het subpad (moet dus op '/' eindigen).
+DEF_BASE_URL = "https://nl-digigo.github.io/NLCS/"
 DEF_KAART = os.path.join(DEF_OUT, "index.html")
 DEF_MAP_NEW = os.path.join(DEF_NEW_TABELLEN, "mappingen")
 DEF_MAP_OLD = ""
