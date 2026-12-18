@@ -157,8 +157,8 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
       "publisher": "NEN"
     }
   },
-  "publishISODate": "2026-07-13T00:00:00.000Z",
-  "generatedSubtitle": "digiGO toelichting op het beoogd doel en de werking van de standaard, vastgesteld 13 juli 2026"
+  "publishISODate": "2026-12-03T00:00:00.000Z",
+  "generatedSubtitle": "digiGO toelichting op het beoogd doel en de werking van de standaard, vastgesteld 3 december 2026"
 }</script></head>
 
 <body class="h-entry" style="background-image: url(&quot;https://docs.crow.nl/respec-design/stichting-crow/status-nl/DEF.svg&quot;);"><div class="head">
@@ -166,7 +166,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
   </a></p>
     <h1 id="title" class="title">Functionele specificatie NLCS 5.2</h1> 
     <p id="w3c-state">digiGO toelichting op het beoogd doel en de werking van de standaard,
-  vastgesteld <time style="white-space: pre;" class="dt-published" datetime="2026-07-13">13 juli 2026</time></p>
+  vastgesteld <time style="white-space: pre;" class="dt-published" datetime="2026-12-03">3 december 2026</time></p>
     <details open="">
       <summary>Meer informatie over dit document</summary>
       <dl>
@@ -215,9 +215,7 @@ var[data-type]:hover::after,var[data-type]:hover::before{opacity:1}
   
   <section id="abstract" class="introductory"><h2>Samenvatting</h2><table>
   <tbody><tr>
-    <td><figure class="respec-offending-element" title="Found a `&lt;figure&gt;` without a `&lt;figcaption&gt;`." id="respec-offender-found-a-figure-without-a-figcaption">
-<img src="media/NLCSlogoklein.png" alt="NLCS logo" width="50%">
-</figure></td>
+    <td><img src="media/NLCSlogoklein.png" alt="NLCS logo" width="50%"></td>
     <td>Dit document bevat de uitleg van de standaard met daarin de toelichting op het beoogd doel en de werking van de standaard.</td>
   </tr>
 </tbody></table>
@@ -299,7 +297,8 @@ De <abbr title="Nederlandse CAD Standaard">NLCS</abbr> is nog niet geschikt om g
 
 </section></section><section id="functionele-werking"><div class="header-wrapper"><h3 id="x3-3-functionele-werking"><bdi class="secno">3.3 </bdi>Functionele werking</h3><a class="self-link" href="#functionele-werking" aria-label="Permalink for Section 3.3"></a></div>
 <section id="harmonicamodel"><div class="header-wrapper"><h4 id="x3-3-1-harmonicamodel"><bdi class="secno">3.3.1 </bdi>Harmonicamodel</h4><a class="self-link" href="#harmonicamodel" aria-label="Permalink for Section 3.3.1"></a></div>
-<p>De <abbr title="Nederlandse CAD Standaard">NLCS</abbr> geeft een harmonicamodel, waarbij eerst een heel generiek objecttype kan worden getekend, bijvoorbeeld een 'GESLOTENVERHARDING', en later (in een detailuitwerking van het ontwerp) kan worden gekozen om dit object op een andere laag te zetten waarbij een specifiekere keuze is gemaakt voor het type object, in het voorbeeld 'GESLOTENVERHARDING_ASFALT'. De ontwerper kan daarbij van grof naar fijn ontwerpen en steeds meer details uitwerken. </p>
+<p>De <abbr title="Nederlandse CAD Standaard">NLCS</abbr> geeft een harmonicamodel, waarbij eerst een heel generiek objecttype kan worden getekend, bijvoorbeeld een 'GESLOTENVERHARDING', en later (in een detailuitwerking van het ontwerp) kan worden gekozen om dit object op een andere laag te zetten waarbij een specifiekere keuze is gemaakt voor het type object, in het voorbeeld 'GESLOTENVERHARDING_ASFALT'. De ontwerper kan daarbij van grof naar fijn ontwerpen en steeds meer details uitwerken.</p>
+<p>Merk op, dat de laagnamen zijn opgebouwd uit meer verplichte elementen, waaronder de naam van de hoofdgroep (deze staat vast bij keuze van een object uit de standaard) en een vrij te kiezen discipline (er is een lijst met disciplines, de standaard schrijft niet voor wanneer welke discipline gebruikt wordt). De volledige toelichting op laagnamen staat in de formele beschrijving.</p>
 </section><section id="statusmodel"><div class="header-wrapper"><h4 id="x3-3-2-statusmodel"><bdi class="secno">3.3.2 </bdi>Statusmodel</h4><a class="self-link" href="#statusmodel" aria-label="Permalink for Section 3.3.2"></a></div>
 <p><dfn id="dfn-status" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn">STATUS</dfn>
 <d>De STATUS geeft weer wat de situatie van de objecten is na uitvoering van het werk waar de tekening voor gemaakt is: Bestaand (ongewijzigd), Nieuw (voor een nieuw of te verplaatsen object, of een object waar onderhoudswerkzaamheden aan worden uitgevoerd), Vervallen (voor een object dat vervalt tijdens het project), Tijdelijk, voor een tijdelijk te plaatsen object, en R voor een object dat na uitvoering is ingemeten voor oplevering. De statussen zijn bedoeld om aan te duiden aan welke objecten gewerkt gaat worden (ontwerp) of gewerkt is (revisie).<br><br></d></p>
@@ -378,19 +377,19 @@ Deze hoofdgroep bestaat vooral, om in tekeningen ten behoeve van een specialisme
 NB Voor riolering werkt het anders; omdat riolering een eigen hoofdgroep heeft geldt dat het type net (riolering) niet te worden genoemd, het subtype (stelseltype genoemd bij rioleringen, bijvoorbeeld HWA, DWA) zit onder HOOFDOBJECT1 met naamgeving gebaseerd op GWSW. </p>
 <figure id="fig-standaard-laagnaamindeling-voor-lijnobjecten-in-het-netwerk">
 <img src="media/laagnaamkabels.png" alt="Een spreadsheet waarin de posities van type net, thema, netwerktype, voltage en eventueel materiaal en diameter worden getoond" width="100%">
-<figcaption>Figuur <bdi class="figno">2</bdi> <span class="fig-title">Standaard laagnaamindeling voor lijnobjecten in het netwerk
+<figcaption>Figuur <bdi class="figno">1</bdi> <span class="fig-title">Standaard laagnaamindeling voor lijnobjecten in het netwerk
 </span></figcaption></figure>
 
 </section><section id="laagnaam-overige-objecten"><div class="header-wrapper"><h4 id="x5-3-2-laagnaam-overige-objecten"><bdi class="secno">5.3.2 </bdi>Laagnaam overige objecten</h4><a class="self-link" href="#laagnaam-overige-objecten" aria-label="Permalink for Section 5.3.2"></a></div>
 <p>De overige objecten krijgen ook altijd eerste de aanduiding van type net en thema, dan de naam van het objecttype en eventuele subtypes, dan materiaal, dan diameter. </p>
 <figure id="fig-standaard-laagnaamindeling-voor-knopen-in-het-netwerk">
 <img src="media/laagnaamnetwerkknopen.png" alt="Een spreadsheet waarin de posities van type net, thema, en type knoop worden getoond" width="100%">
-<figcaption>Figuur <bdi class="figno">3</bdi> <span class="fig-title">Standaard laagnaamindeling voor knopen in het netwerk
+<figcaption>Figuur <bdi class="figno">2</bdi> <span class="fig-title">Standaard laagnaamindeling voor knopen in het netwerk
 </span></figcaption></figure>
 
 <figure id="fig-standaard-laagnaamindeling-voor-mantelbuizen-in-het-netwerk">
 <img src="media/laagnaammantelbuizen.png" alt="Een spreadsheet waarin de posities van type net, thema, en type mantelbuiis met materiaal en diameter worden getoond" width="100%">
-<figcaption>Figuur <bdi class="figno">4</bdi> <span class="fig-title">Standaard laagnaamindeling voor mantelbuizen in het netwerk
+<figcaption>Figuur <bdi class="figno">3</bdi> <span class="fig-title">Standaard laagnaamindeling voor mantelbuizen in het netwerk
 </span></figcaption></figure>
 
 
@@ -404,7 +403,7 @@ NB Voor riolering werkt het anders; omdat riolering een eigen hoofdgroep heeft g
 <p>In verhardingen zijn symbolen opgenomen die voor straatstenen een visualisatie geven; van deze symbolen is ook een "KL" variant opgenomen, KL staat voor ‘Klein’. Deze symbolen worden toegepast wanneer een verharding te smal is om het reguliere symbool in te plaatsen en het rooster niet goed uit de verf komt. </p>
 <figure id="fig-de-gewone-en-kleine-variant-van-een-bestratingssymbool">
 <img src="media/vh-symbolen-kl.png" alt="de afbeelding laat zien dat van een symbool met een rooster voor bestrating en variant beschikbaar is, voor als het oppervlak te klein is om het rooster goed te tonen" width="50%">
-<figcaption>Figuur <bdi class="figno">5</bdi> <span class="fig-title">De gewone en kleine variant van een bestratingssymbool
+<figcaption>Figuur <bdi class="figno">4</bdi> <span class="fig-title">De gewone en kleine variant van een bestratingssymbool
 </span></figcaption></figure>
 
 
@@ -464,7 +463,7 @@ Voor borden voor <abbr title="Nederlandse CAD Standaard">NLCS</abbr> Status “B
 Voor “Vervallen” geldt de presentatie van de symbolen van “Bestaand” met een toevoeging van een kruis</p>
 <figure id="fig-afbeelding-van-verkeersbord-a1-maximumsnelheid-30-km-h-en-hoe-deze-eruit-ziet-in-cad-met-statussen-bestaand-nieuw-en-vervallen">
 <img src="media/statussenverkeersborden.png" alt="Afbeelding van verkeersbord A1 maximumsnelheid 30 km/h en hoe deze eruit ziet in CAD met statussen Bestaand, Nieuw en Vervallen">
-<figcaption>Figuur <bdi class="figno">6</bdi> <span class="fig-title">Afbeelding van verkeersbord A1 maximumsnelheid 30 km/h en hoe deze eruit ziet in <abbr title="Computer-Aided Design">CAD</abbr> met statussen Bestaand, Nieuw en Vervallen
+<figcaption>Figuur <bdi class="figno">5</bdi> <span class="fig-title">Afbeelding van verkeersbord A1 maximumsnelheid 30 km/h en hoe deze eruit ziet in <abbr title="Computer-Aided Design">CAD</abbr> met statussen Bestaand, Nieuw en Vervallen
 </span></figcaption></figure>
 
 </section><section id="naamgeving-verkeersbord-symbolen"><div class="header-wrapper"><h4 id="x5-6-2-naamgeving-verkeersbord-symbolen"><bdi class="secno">5.6.2 </bdi>Naamgeving verkeersbord Symbolen</h4><a class="self-link" href="#naamgeving-verkeersbord-symbolen" aria-label="Permalink for Section 5.6.2"></a></div>
@@ -562,7 +561,7 @@ Amsterdam voor de waardevolle input!</p>
 <p>De <abbr title="Nederlandse CAD Standaard">NLCS</abbr> is primair ontwikkeld voor het ontwerp, de engineering en de realisatie van civiele projecten tot en met het vervaardigen van as built tekeningen. In release 4.0 is daar aan de voorkant de ondersteuning van de Planvorming aan toegevoegd. Aan de achterkant is ondersteuning van de registratie van de as built situatie conform IMGEO/<abbr title="Basiskaart Grootschalige Topografie">BGT</abbr> toegevoegd. Hiermee is de <abbr title="Nederlandse CAD Standaard">NLCS</abbr> tevens op verschillende detailniveaus toepasbaar voor ondersteuning van het beheer van objecten in de buitenruimte. Daarmee is de cirkel gesloten. </p>
 <figure id="fig-toepasbaarheid-van-nlcs-in-de-levenscyclus-van-objecten-in-de-buitenruimte">
 <img src="media/levenscyclus.PNG" alt="NLCS ingetekend in de levenscuclus. Planvorming: toegevoegd in 4.0; Ontwerp &amp; Engineering: Primaire domein NLCS; Registratie conform IMGEO/BGT: toegevoegd in 4.0; Beheer: NLCS toepasbaar voor ondersteuning">
-<figcaption>Figuur <bdi class="figno">7</bdi> <span class="fig-title">Toepasbaarheid van <abbr title="Nederlandse CAD Standaard">NLCS</abbr> in de levenscyclus van objecten in de buitenruimte
+<figcaption>Figuur <bdi class="figno">6</bdi> <span class="fig-title">Toepasbaarheid van <abbr title="Nederlandse CAD Standaard">NLCS</abbr> in de levenscyclus van objecten in de buitenruimte
 </span></figcaption></figure></section></section></section>
   <section class="conformance" id="licenties"><div class="header-wrapper"><h2 id="x7-licenties"><bdi class="secno">7. </bdi>Licenties</h2><a class="self-link" href="#licenties" aria-label="Permalink for Section 7."></a></div>
 <section id="nlcs-ontologie"><div class="header-wrapper"><h3 id="x7-1-nlcs-ontologie"><bdi class="secno">7.1 </bdi><abbr title="Nederlandse CAD Standaard">NLCS</abbr> ontologie</h3><a class="self-link" href="#nlcs-ontologie" aria-label="Permalink for Section 7.1"></a></div>
@@ -591,7 +590,6 @@ Amsterdam voor de waardevolle input!</p>
     
   </ul>
   </section></section>
-  <section class="appendix respec-offending-element" id="issue-summary" title="Alle secties moeten beginnen met een `h2-6` element."></section>
 
 <script>
 	// <![CDATA[  <-- For SVG support
