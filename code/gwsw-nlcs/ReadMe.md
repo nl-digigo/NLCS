@@ -1,18 +1,23 @@
-De querys zijn bedoeld voor bij de ontologie NLCS Rioleringen.
+De query's in deze map horen bij de **klassieke GWSW↔NLCS-mapping** (NLCS Rioleringen).
 
-1. retrieve-concepts.rq
+> De query's voor de **objectgericht-ontologie** (de vier publicaties Vocabulaire /
+> Ontologie: Concepten / Kenmerken / Domeinwaarden), waaronder `retrieve-concepts.rq`,
+> zijn verplaatst naar [`../nlcs-object/`](../nlcs-object/). Zie de ReadMe daar.
 
-Output voorbeeld: 
-|  uri  |  "name"  |  "seeAlso"  |  "parentUri"  |  "parentName"  |  "sameAs"  | 
-|  ---  |  ---  |  ---  |  ---  |  ---  |  ---  | 
-|  http://digitalbuildingdata.tech/nlcs-class/def/GWA_TRANSPORTLEIDING_BETON_EI  |  "GWA_TRANSPORTLEIDING_BETON_EI"  |  "http://digitalbuildingdata.tech/nlcs/def/b0c91813-8f81-4802-be54-bba38b76ea63"  |  "http://digitalbuildingdata.tech/nlcs-class/def/GWA_TRANSPORTLEIDING"  |  "GWA_TRANSPORTLEIDING"  |  ""  |
+## Inhoud
 
-2. GWSW-NLCS mapping tabel.rq
+- `GWSW-NLCS mapping tabel.rq` — de GWSW→NLCS-mappingtabel (Stelsel/Type/Laagnaam/Symbool).
+- `GWSW-NLCS mapping tabel met NLCS-ID.rq` — idem, met de NLCS-ID erbij.
+- `GWSW-NLCS mapping via classificatie-RI (overerving).rq` — mapping via de classificatie-RI,
+  mét overerving langs de objectboom.
+- `classificatie-export.rq` — export van de classificatie-RI.
 
-Output voorbeeld: 
-|  nameGWSWStelselType  |  "GwswStelselType"  |  "nameGWSWType"  |  "GwswType"  |  "nameStelselType"  |  "nameNLCSLaagnaam" | "NLCSLaagnaam" | "nameNLCSSymbool"  | "NLCSSymbool"  | 
-|  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  | 
+## GWSW-NLCS mapping tabel.rq
+
+Output voorbeeld:
+
+|  nameGWSWStelselType  |  "GwswStelselType"  |  "nameGWSWType"  |  "GwswType"  |  "nameStelselType"  |  "nameNLCSLaagnaam" | "NLCSLaagnaam" | "nameNLCSSymbool"  | "NLCSSymbool"  |
+|  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |  ---  |
 | Drainagestelsel	| http://data.gwsw.nl/1.6/totaal/Drainagestelsel |	Hulpstuk |	http://data.gwsw.nl/1.6/totaal/Hulpstuk |	DRAINAGE |	DRAINAGE_HULPSTUK |	http://digitalbuildingdata.tech/nlcs/def/69a1128e-1a85-4d08-97db-2abc6d313804 |	SRI-HULP |	http://digitalbuildingdata.tech/nlcs/def/47df2747-2f14-478d-a38b-78850d160fe4 |
 
-* Note that GWSW labels are not retrieved via the graph but parsed from the human readible URIs!
-
+* Let op: GWSW-labels worden niet via de graph opgehaald maar uit de leesbare URI's geparseerd.
