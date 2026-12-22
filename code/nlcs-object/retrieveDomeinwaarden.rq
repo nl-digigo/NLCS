@@ -7,12 +7,20 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 PREFIX nen2660: <https://w3id.org/nen2660/def#>
 
-SELECT DISTINCT ?waardelijst ?waarde ?waardeName 
-WHERE {
-  ?waardelijst a owl:Class .
-  ?waardelijst rdfs:subClassOf nen2660:EnumerationType .
-  FILTER (CONTAINS(STR(?waardelijst),"http://digitalbuildingdata.tech/nlcs-class/"))
+# Domeinwaarden: per waardelijst de waarden met hun label.
+#
+# Let op: in de publicatie "Domeinwaarden" zijn de waardelijsten SHACL-NodeShapes
+# (def/Afmetingen_*, def/Vormen, ...) met owl:oneOf / sh:in; ze zijn GEEN
+# rdfs:subClassOf nen2660:EnumerationType. De waarden zijn instanties
+# id/domeinwaarden/<nr> die via rdf:type aan hun waardelijst(en) hangen; het label
+# staat als skos:prefLabel op de waarde (bv. "900", "700 1050", "Ei"). Een waarde kan
+# in meerdere waardelijsten voorkomen -> een rij per (waardelijst, waarde).
 
+SELECT DISTINCT ?waardelijst ?waarde ?waardeName
+WHERE {
   ?waarde a ?waardelijst .
-  ?waarde skos:prefLabel ?waardeName .
+  FILTER (CONTAINS(STR(?waardelijst), "http://digitalbuildingdata.tech/nlcs-class/def/"))
+  FILTER (CONTAINS(STR(?waarde), "http://digitalbuildingdata.tech/nlcs-class/id/domeinwaarden/"))
+  OPTIONAL { ?waarde skos:prefLabel ?waardeName . }
 }
+ORDER BY ?waardelijst ?waarde
