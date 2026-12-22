@@ -1,24 +1,29 @@
-"""controle_overzicht.py - genereert een HTML-overzicht van de NLCS-controles.
+"""controle_overzicht.py - werkt de sectie "Controletabellen" in de
+beheerhandleiding bij (docs/managementmanual/5.md).
 
-Beschrijft PER TABEL-TYPE (objecten, symbolen, arceringen, lijntypes + de
-overige/overkoepelende tabellen) en PER (groep) KOLOMKOP welke controle(s) de
-changelog-controletool uitvoert. De controles zijn GENUMMERD; bij herhaling in
-een andere tabel wordt naar het nummer terugverwezen i.p.v. de beschrijving te
-herhalen.
+Schrijft PER TABEL-TYPE (objecten, symbolen, arceringen, lijntypes) EEN VERRIJKTE
+TABEL: per (groep) kolomkop welke GENUMMERDE controle de changelog-controletool
+uitvoert, met de uitleg uit de tool zelf (`ot_html._D_*`) EN een kolom "waar
+uitgevoerd" (Script `.rq` / Handmatig / Changelog-tool). Puur handmatige of
+niet-kolomgebonden controles komen eronder in een blokje "Handmatige en overige
+controles"; de release-brede controles staan in een "Overige controles"-sectie.
 
-De controle-BESCHRIJVINGEN komen rechtstreeks uit `ot_html` (de `_D_*`-teksten
-die ook in het publicatie-overzicht staan), zodat ze automatisch meelopen als een
-controle wordt aangepast. Alleen de CATALOGUS (welke nummers bestaan) en de
-MAPPING (welke kolom → welke controle) worden hier onderhouden: bij een
-tool-wijziging pas je die op één plek aan en draai je de generator opnieuw.
+Het gegenereerde blok wordt in 5.md tussen de markers
+    <!-- CONTROLETABELLEN:START ... -->  ...  <!-- CONTROLETABELLEN:END -->
+geschreven; de rest van het hoofdstuk blijft met de hand onderhouden. De
+controle-BESCHRIJVINGEN komen rechtstreeks uit `ot_html`, zodat ze meelopen als een
+controle wordt aangepast. Alleen de CATALOGUS (welke nummers bestaan), de MAPPING
+(welke kolom -> welke controle) en de RUN/EXTRA-info (waar de controle draait) worden
+hier onderhouden.
 
 Draaien:
-    controle_overzicht.py [--out "<uitvoer.html>"] [--open]
+    controle_overzicht.py [--md "<pad naar 5.md>"] [--version 5-2] [--open]
 """
 
 import argparse
 import html as _html
 import os
+import re
 import sys
 
 
@@ -41,8 +46,7 @@ def _import_ot_html():
 
 
 def _import_ot_compare():
-    """ot_compare importeren (voor FASE_VELDEN); zelfde vindlogica als ot_html.
-    Mag ontbreken — dan vervalt de automatisch afgeleide kolomlijst."""
+    """ot_compare importeren (voor FASE_VELDEN); mag ontbreken."""
     try:
         import ot_compare
         return ot_compare
@@ -57,7 +61,7 @@ def _import_ot_compare():
 
 def _fasevis_cols_html(ot_compare) -> str:
     """Bouw de lijst gecontroleerde kolommen voor Fasevisualisatie uit
-    ot_compare.FASE_VELDEN (fase B als sjabloon; fase-token → <f>)."""
+    ot_compare.FASE_VELDEN (fase B als sjabloon; fase-token -> <f>)."""
     velden = getattr(ot_compare, "FASE_VELDEN", None) if ot_compare else None
     if not velden or "B" not in velden:
         return ""
@@ -66,19 +70,16 @@ def _fasevis_cols_html(ot_compare) -> str:
         parts = ["&lt;f&gt;" if p == "b" else p for p in veld.split("_")]
         cols.append("_".join(parts))
     codes = " ".join(f"<code>{c}</code>" for c in cols)
-    return ("<div class=\"cols-note\"><b>Gecontroleerde kolommen</b> &mdash; per fase "
+    return ("<div class=\"kc-cols-note\"><b>Gecontroleerde kolommen</b> &mdash; per fase "
             "(f = b/n/v/t) &lsquo;heeft visualisatie&rsquo; als <b>alle</b> "
             f"van deze velden gevuld zijn: {codes}.</div>")
 
 
-# Per controlenummer een expliciete kolomlijst onder de beschrijving in de
-# catalogus (aangevuld door automatisch afgeleide lijsten in build_html).
+# Per controlenummer een expliciete kolomlijst onder de beschrijving in de catalogus.
 CATALOG_COLS: dict[int, str] = {}
 
 
 # --- CATALOGUS: (nr, naam, ot_html._D_-constante, is_waarschuwing) -----------
-# Elke controle één keer genummerd. De beschrijving wordt uit ot_html gehaald via
-# de genoemde _D_-constante (None = inline-tekst in INLINE_DESC hieronder).
 CATALOG = [
     (1,  "Objectenboom (hiërarchie)",        "_D_OBJECTENBOOM", False),
     (2,  "Fasevisualisatie",                 "_D_FASEVIS",      False),
@@ -112,8 +113,6 @@ CATALOG = [
 INLINE_DESC: dict[int, str] = {}
 
 # --- MAPPING per tabel: (tabel, bestandspatroon, [(kolommen, [nrs], note)]) ---
-# kolommen = lijst kolomkoppen (of groep-label); [nrs] = toepasselijke
-# controlenummers (leeg = geen controle); note = korte toelichting (of None).
 TABLES = [
     ("Objecten", "objecten-&lt;HG&gt;-&lt;versie&gt;.csv", [
         (["omschrijving"], [1, 6, 7, 14],
@@ -160,37 +159,127 @@ TABLES = [
         (["lijntypeURI"], [6, 7], "identiteit"),
         (["hoofdgroep"], [], "context"),
     ]),
-    ("Abibliotheken", "abibliotheken-&lt;versie&gt;.csv", [
-        (["abibliotheekURI", "id", "abibliotheek", "omschrijving"], [],
-         "nog geen specifieke controle"),
-    ]),
-    ("Sbibliotheken", "sbibliotheken-&lt;versie&gt;.csv", [
-        (["sbibliotheekURI", "id", "sbibliotheek", "omschrijving"], [],
-         "nog geen specifieke controle"),
-    ]),
-    ("Bewerkingen", "bewerkingen-&lt;versie&gt;.csv", [
-        (["hoofdgroep", "bewerking"], [], "nog geen specifieke controle"),
-    ]),
-    ("Disciplines", "disciplines-&lt;versie&gt;.csv", [
-        (["disciplineURI", "id", "code", "verklaring", "omschrijving"], [],
-         "nog geen specifieke controle"),
-    ]),
-    ("Hoofdgroepen", "hoofdgroepen-&lt;versie&gt;.csv", [
-        (["hoofdgroepURI", "id", "hoofdgroep", "afkorting"], [],
-         "nog geen specifieke controle"),
-    ]),
-    ("Lijnkleuren", "lijnkleuren-&lt;versie&gt;.csv", [
-        (["lijnkleurURI", "id", "fase", "nummer", "hex", "R", "G", "B", "optie"],
-         [], "nog geen specifieke controle"),
-    ]),
-    ("Lijnweights", "lijnweights-&lt;versie&gt;.csv", [
-        (["lijnweightURI", "id", "omschrijving", "unit", "lijngroep35", "dunner",
-          "dikker", "microstation"], [], "nog geen specifieke controle"),
-    ]),
-    ("Statussen", "statussen-&lt;versie&gt;.csv", [
-        (["statusURI", "id", "status", "omschrijving", "weergave_als"], [],
-         "nog geen specifieke controle"),
-    ]),
+]
+
+# De vier tabel-typen die als sectie in de handleiding komen: (naam, anker, titel).
+MD_MAIN = [
+    ("Objecten",   "kc-objecten",   "Controle objectentabel"),
+    ("Symbolen",   "kc-symbolen",   "Controles symbolen"),
+    ("Arceringen", "kc-arceringen", "Controles arceringen"),
+    ("Lijntypes",  "kc-lijntypes",  "Controles lijntypes"),
+]
+
+_GH = ("https://github.com/nl-digigo/NLCS/blob/development/code/nlcs/"
+       "controlesdatabase/")
+
+
+def _rq(name: str):
+    return (name, _GH + name + ".rq")
+
+
+# --- WAAR WORDT DE CONTROLE UITGEVOERD (per catalogusnummer) ------------------
+# rq = (naam, url) of None (database-script); handmatig = bool; changelog = tekst
+# of None (de plek in de changelog-controletool).
+RUN: dict[int, dict] = {
+    1:  dict(rq=_rq("controle_nlcs-objecten_te_veel_subobjecten"), handmatig=False, changelog="tabblad Objectenboom"),
+    2:  dict(rq=None, handmatig=True,  changelog="tabblad Fase-visualisatie"),
+    3:  dict(rq=None, handmatig=False, changelog="controle Lijndikte gevuld"),
+    4:  dict(rq=None, handmatig=False, changelog="controle Lijntype gevuld"),
+    5:  dict(rq=None, handmatig=True,  changelog="tabblad ID's"),
+    6:  dict(rq=_rq("identiekenamen"), handmatig=False, changelog="tabblad Dubbele namen"),
+    7:  dict(rq=None, handmatig=False, changelog="controle Naam ↔ URI"),
+    8:  dict(rq=None, handmatig=True,  changelog="tabblad Element-koppeling"),
+    9:  dict(rq=None, handmatig=True,  changelog="controle Element gevuld"),
+    10: dict(rq=None, handmatig=False, changelog="controle Lijntype V- alleen in lt_v"),
+    11: dict(rq=None, handmatig=False, changelog="controle Verboden kleur"),
+    12: dict(rq=None, handmatig=False, changelog="controle Kleur geldig"),
+    13: dict(rq=None, handmatig=True,  changelog="tabblad Zoekterm-treffers"),
+    14: dict(rq=None, handmatig=True,  changelog="tabblad Speciale tekens"),
+    15: dict(rq=None, handmatig=False, changelog="tabblad Optie-fase-check"),
+    16: dict(rq=_rq("controle_arceringsymbool_zonder_objectRelatie"), handmatig=False, changelog="tabblad Zoekterm-controle"),
+    17: dict(rq=_rq("controle_arceringsymbool_zonder_objectRelatie"), handmatig=False, changelog="tabblad Zoekterm-controle"),
+    18: dict(rq=None, handmatig=True,  changelog="symbolen-changelog: .dwg aanwezig (regel-zonder-dwg / dwg-zonder-tabelregel)"),
+    19: dict(rq=None, handmatig=True,  changelog="tabblad Verklaring"),
+    20: dict(rq=None, handmatig=True,  changelog="controle Naamlengte"),
+    21: dict(rq=None, handmatig=True,  changelog="controle Korte verklaring"),
+    22: dict(rq=_rq("controle_lijntypes_zonder_objectRelatie"), handmatig=False, changelog="tabblad Lijntype-gebruik"),
+    23: dict(rq=None, handmatig=True,  changelog="tabblad AutoCAD-definitie"),
+    24: dict(rq=None, handmatig=False, changelog="controle Vervallen lijntype (lt_v) — waarschuwing"),
+    25: dict(rq=None, handmatig=True,  changelog="controle VERWIJDEREN-scrap"),
+    26: dict(rq=None, handmatig=False, changelog="controle Lijnstijl-inhoud"),
+}
+
+# --- HANDMATIGE / OVERIGE CONTROLES die niet aan één kolom hangen -------------
+# desc mag HTML bevatten (vertrouwde constante, niet ge-escaped).
+EXTRA: dict[str, list] = {
+    "Objecten": [
+        dict(naam="Vervallen object met naamgenoot",
+             desc="Bij de vervallen objecten controleren of er in de nieuwe release een object met dezelfde naam bestaat.",
+             rq=None, handmatig=True,
+             changelog="vervallen objecten met een naamgenoot krijgen een <em>naamgenoot</em>-markering"),
+        dict(naam="Versievergelijking",
+             desc="Nieuwe, gewijzigde en vervallen regels t.o.v. de vorige versie.",
+             rq=None, handmatig=False, changelog="changelog objecten"),
+    ],
+    "Symbolen": [
+        dict(naam="Werking in AutoCAD",
+             desc="Symbolen werken in AutoCAD, zijn geoptimaliseerd en hebben een preview.",
+             rq=None, handmatig=True, changelog=None),
+        dict(naam="Informatie-attributen volledig",
+             desc="Alle velden van een status moeten zijn ingevuld, anders wordt deze informatie niet gepubliceerd.",
+             rq=None, handmatig=True, changelog=None),
+        dict(naam="Versievergelijking",
+             desc="Nieuwe, gewijzigde en vervallen regels t.o.v. de vorige versie.",
+             rq=None, handmatig=False, changelog="changelog symbolen"),
+    ],
+    "Arceringen": [
+        dict(naam=".PAT-bestanden",
+             desc="Controleer of de <code>.PAT</code>-bestanden goed werken.",
+             rq=None, handmatig=True, changelog=None),
+        dict(naam="Informatie-attributen volledig",
+             desc="Alle velden van een status moeten zijn ingevuld, anders wordt deze informatie niet gepubliceerd.",
+             rq=None, handmatig=True, changelog=None),
+        dict(naam="Versievergelijking",
+             desc="Nieuwe, gewijzigde en vervallen regels t.o.v. de vorige versie.",
+             rq=None, handmatig=False, changelog="changelog arceringen"),
+    ],
+    "Lijntypes": [
+        dict(naam="Niet-bestaand lijntype in object",
+             desc="Controleer of er naar een niet-bestaand lijntype wordt verwezen.",
+             rq=_rq("controle_nietBestaande_lijntype_in_object"), handmatig=False,
+             changelog="deels (intern berekend, niet in de interface getoond)"),
+        dict(naam="SHAPES in NLCS.SHX",
+             desc="Alle SHAPES die bij een lijntype genoemd worden, komen voor in <code>NLCS.SHX</code>.",
+             rq=None, handmatig=True, changelog=None),
+        dict(naam=".LIN-bestanden",
+             desc="Controleer of de <code>.LIN</code>-bestanden goed zijn.",
+             rq=None, handmatig=True, changelog=None),
+        dict(naam=".SHX-bestand",
+             desc="Controleer of het <code>.SHX</code>-bestand compleet is.",
+             rq=None, handmatig=True, changelog=None),
+        dict(naam="Informatie-attributen volledig",
+             desc="Alle velden van een status moeten zijn ingevuld, anders wordt deze informatie niet gepubliceerd.",
+             rq=None, handmatig=True, changelog=None),
+        dict(naam="Versievergelijking",
+             desc="Nieuwe, gewijzigde en vervallen regels t.o.v. de vorige versie.",
+             rq=None, handmatig=False, changelog="changelog lijntypes"),
+    ],
+}
+
+# Release-brede controles (sectie "Overige controles").
+OVERIG = [
+    dict(naam="Aspecten aan waardelijst koppelen",
+         desc="Aspecten (Status en Discipline) moeten in de beheeromgeving aan een waardelijst gekoppeld worden; anders wordt het NLCS-object niet gepubliceerd.",
+         rq=None, handmatig=True, changelog=None),
+    dict(naam="Outputtabellen nalopen",
+         desc="De outputtabellen per hoofdgroep en per tabel nalopen (checklist AL…ZZ, Abibliotheken…all_objects).",
+         rq=None, handmatig=True, changelog="per-hoofdgroep changelogs ondersteunen dit nalopen"),
+    dict(naam="Afwijkende URI's",
+         desc="Alle URI's moeten binnen de namespace <code>http://digitalbuildingdata.tech/nlcs/def/</code> passen.",
+         rq=_rq("afwijkendeURIs"), handmatig=False, changelog=None),
+    dict(naam="Publicatie-overzicht",
+         desc="Welke tabellen en changelogs per hoofdgroep gepubliceerd zijn (HTML-kaart + Markdown voor issues).",
+         rq=None, handmatig=False, changelog="tabblad Overzicht"),
 ]
 
 
@@ -205,104 +294,165 @@ def _descriptions(ot_html) -> dict:
         txt = getattr(ot_html, dconst, None) if dconst else None
         if not txt:
             txt = INLINE_DESC.get(nr, "")
-        # De _D_-teksten bevatten vaak een "Label: " voorloop + HTML (<code>…);
-        # die laten we staan (al nette HTML).
         out[nr] = txt
     return out
 
 
-_STYLE = """
-  .wrap { max-width: 1100px; }
-  h2.sect { margin-top: 2.2rem; border-bottom: 2px solid var(--dg-blue,#0a4a7a);
-            padding-bottom: .2rem; }
-  table.co { border-collapse: collapse; width: 100%; margin: .6rem 0 1.4rem; }
-  table.co th, table.co td { border: 1px solid #c7d2dd; padding: 6px 9px;
-            vertical-align: top; text-align: left; }
-  table.co thead th { background: #eaf1fa; position: sticky; top: 0; }
-  table.co td.cols code { background:#f2f5f9; padding:1px 4px; border-radius:3px; }
-  table.co td.cols { background:#fafcff; }
-  .colnote { margin-top:.35rem; font-size:.85em; color:#667; font-style:italic; }
-  .nrcell { text-align:center; white-space:nowrap; }
-  .nrpill { display:inline-block; min-width:1.6em; text-align:center;
-           padding:0 5px; border-radius:10px;
-           background:#0a4a7a; color:#fff; font-weight:600; }
-  .nrpill.warn { background:#b8860b; }
-  .none { color:#777; font-style:italic; }
-  table.det td.nm2 { font-weight:600; }
-  table.det td.uitleg { font-size:.93em; }
-  table.det td.uitleg code { background:#f2f5f9; padding:1px 4px; border-radius:3px; }
-  .legenda { font-size:.9em; color:#555; margin:.3rem 0 1rem; }
-  .anchor { scroll-margin-top: 70px; }
-  .cols-note { margin-top:.5rem; font-size:.92em; color:#334; }
-  .cols-note code { background:#f2f5f9; padding:1px 4px; border-radius:3px; }
-"""
+def _waar_cell(nr: int) -> str:
+    """De cel 'waar uitgevoerd' voor een catalogusnummer."""
+    info = RUN.get(nr, {})
+    parts = []
+    rq = info.get("rq")
+    if rq:
+        parts.append(f'<a href="{rq[1]}">Script (.rq)</a>')
+    if info.get("handmatig"):
+        parts.append("Handmatig")
+    cl = info.get("changelog")
+    if cl:
+        parts.append(f"Changelog-tool: {_esc(cl)}")
+    if not parts:
+        return '<span class="kc-none">&mdash;</span>'
+    return " &middot; ".join(parts)
 
 
-def build_html(ot_html, version: str = "", ot_compare=None) -> str:
+def _extra_li(e: dict) -> str:
+    """Eén <li> voor een handmatige/overige controle (desc mag HTML bevatten)."""
+    waar = []
+    rq = e.get("rq")
+    if rq:
+        waar.append(f'<a href="{rq[1]}">Script (.rq)</a>')
+    if e.get("handmatig"):
+        waar.append("Handmatig")
+    cl = e.get("changelog")
+    if cl:
+        waar.append(f"Changelog-tool: {_esc(cl)}")
+    waarstr = (' <span class="kc-waar">[' + " &middot; ".join(waar) + "]</span>") if waar else ""
+    desc = e.get("desc") or ""
+    body = f" &mdash; {desc}" if desc else ""
+    return f'<b>{_esc(e["naam"])}</b>{body}{waarstr}'
+
+
+def build_md_block(ot_html, version: str = "", ot_compare=None) -> str:
+    """Bouw het HTML-blok dat tussen de CONTROLETABELLEN-markers in 5.md komt."""
     desc = _descriptions(ot_html)
-    warnset = {nr for nr, _n, _d, w in CATALOG if w}
-    naam_van = {nr: naam for nr, naam, _d, _w in CATALOG}
-
-    # Afgeleide kolomlijsten bij de uitleg voegen (bv. welke kolommen
-    # Fasevisualisatie bekijkt), zodat ze overal waar de controle voorkomt zichtbaar
-    # zijn en meelopen met de tool.
     for nr, extra in dict(CATALOG_COLS).items():
         if extra:
             desc[nr] = desc.get(nr, "") + extra
     fv = _fasevis_cols_html(ot_compare)
     if fv:
-        desc[2] = desc.get(2, "") + fv  # Fasevisualisatie
+        desc[2] = desc.get(2, "") + fv
 
-    ver = f" &middot; versie {_esc(version)}" if version else ""
-    body = [
-        '<div class="wrap">',
-        '<p class="info">Per tabel-type en per (groep) kolomkop: welke controle(s) de '
-        'changelog-controletool uitvoert, <b>met de uitleg erbij in de tabel</b>. Heeft '
-        'een kolom meerdere controles, dan staat elke controle op een eigen regel.'
-        f'{ver}</p>',
-        '<p class="legenda">Blauw nummer = fout-controle (telt mee in het '
-        'publicatie-overzicht). Oker = waarschuwing (telt niet als fout). De uitleg komt '
-        'uit de tool zelf (ot_html).</p>',
-    ]
+    warnset = {nr for nr, _n, _d, w in CATALOG if w}
+    naam_van = {nr: naam for nr, naam, _d, _w in CATALOG}
+    tbl_by_name = {name: (bestand, rows) for name, bestand, rows in TABLES}
 
-    # --- Per tabel: kolom(men) | nr | controle | uitleg ---
-    for tabel, bestand, rows in TABLES:
-        anchor = tabel.lower().replace(" ", "-")
-        body.append(f'<h2 class="sect anchor" id="t-{anchor}">{_esc(tabel)} '
-                    f'<span style="font-weight:400;font-size:.7em;color:#666">'
-                    f'({_esc(bestand)})</span></h2>')
-        body.append('<table class="co det"><thead><tr><th style="width:24%">kolom(men)'
-                    '</th><th style="width:3%">nr</th><th style="width:20%">controle</th>'
-                    '<th>uitleg</th></tr></thead><tbody>')
+    out = []
+    out.append('<p class="note">Per tabel-type en per (groep) kolomkop: welke '
+               'genummerde controle de changelog-controletool uitvoert (met de uitleg '
+               'uit de tool zelf), plus <b>waar</b> de controle wordt uitgevoerd. Dit '
+               'blok wordt gegenereerd door <code>/controle-overzicht</code>.</p>')
+    out.append('<p class="kc-legenda">Blauw nummer = fout-controle (telt mee in het '
+               'publicatie-overzicht). Oker = waarschuwing (telt niet als fout). De '
+               'uitleg komt rechtstreeks uit de controletool.</p>')
+
+    for name, anchor, titel in MD_MAIN:
+        bestand, rows = tbl_by_name[name]
+        # bestand bevat al HTML-entities (&lt;HG&gt;); niet nogmaals escapen.
+        out.append(f'<h3 id="{anchor}">{_esc(titel)} '
+                   f'<span class="kc-file">({bestand})</span></h3>')
+        out.append('<table class="kc-co"><thead><tr>'
+                   '<th style="width:20%">kolom(men)</th>'
+                   '<th style="width:3%">nr</th>'
+                   '<th style="width:17%">controle</th>'
+                   '<th>uitleg</th>'
+                   '<th style="width:21%">waar uitgevoerd</th></tr></thead><tbody>')
         for cols, nrs, note in rows:
             colhtml = " ".join(f"<code>{_esc(c)}</code>" for c in cols)
             if note:
-                colhtml += f'<div class="colnote">{_esc(note)}</div>'
+                colhtml += f'<div class="kc-colnote">{_esc(note)}</div>'
             if not nrs:
-                body.append(
-                    f'<tr><td class="cols">{colhtml}</td>'
-                    f'<td class="nrcell"><span class="none">&mdash;</span></td>'
-                    f'<td colspan="2"><span class="none">geen specifieke controle</span>'
-                    f'</td></tr>')
+                out.append(
+                    f'<tr><td class="kc-cols">{colhtml}</td>'
+                    f'<td class="kc-nrcell"><span class="kc-none">&mdash;</span></td>'
+                    f'<td colspan="3"><span class="kc-none">geen specifieke controle'
+                    f'</span></td></tr>')
                 continue
             span = len(nrs)
             for i, n in enumerate(nrs):
                 wc = ' warn' if n in warnset else ''
-                nrbadge = f'<span class="nrpill{wc}" title="controle {n}">{n}</span>'
+                nrbadge = f'<span class="kc-nrpill{wc}" title="controle {n}">{n}</span>'
                 cells = ''
                 if i == 0:
-                    cells = f'<td class="cols" rowspan="{span}">{colhtml}</td>'
-                cells += (f'<td class="nrcell">{nrbadge}</td>'
-                          f'<td class="nm2">{_esc(naam_van.get(n, ""))}</td>'
-                          f'<td class="uitleg">{desc.get(n, "")}</td>')
-                body.append(f'<tr>{cells}</tr>')
-        body.append('</tbody></table>')
+                    cells = f'<td class="kc-cols" rowspan="{span}">{colhtml}</td>'
+                cells += (f'<td class="kc-nrcell">{nrbadge}</td>'
+                          f'<td class="kc-nm">{_esc(naam_van.get(n, ""))}</td>'
+                          f'<td class="kc-uitleg">{desc.get(n, "")}</td>'
+                          f'<td class="kc-waar">{_waar_cell(n)}</td>')
+                out.append(f'<tr>{cells}</tr>')
+        out.append('</tbody></table>')
 
-    body.append('</div>')
+        extras = EXTRA.get(name)
+        if extras:
+            out.append('<p class="kc-extra-h"><b>Handmatige en overige controles</b></p>')
+            out.append('<ul class="kc-extra">')
+            for e in extras:
+                out.append(f'<li>{_extra_li(e)}</li>')
+            out.append('</ul>')
 
-    return (ot_html._shell_head("Controle-overzicht", extra_style=_STYLE, cdn=False)
-            + "\n".join(body)
-            + ot_html._FOOTER)
+    out.append('<h3 id="kc-overig">Overige controles</h3>')
+    out.append('<p class="note">Controles die niet bij één tabel horen maar de release '
+               'als geheel betreffen.</p>')
+    out.append('<ul class="kc-extra">')
+    for e in OVERIG:
+        out.append(f'<li>{_extra_li(e)}</li>')
+    out.append('</ul>')
+    out.append('<p class="note">De overige tabellen &mdash; symbool-/arceringbibliotheken, '
+               'bewerkingen, disciplines, hoofdgroepen, lijnkleuren, lijnweights en '
+               'statussen &mdash; hebben nog geen specifieke geautomatiseerde controle.</p>')
+    if version:
+        out.append(f'<p class="kc-legenda">Gegenereerd voor versie {_esc(version)}.</p>')
+    return "\n".join(out)
+
+
+_START_RE = re.compile(
+    r"(<!--\s*CONTROLETABELLEN:START.*?-->)(.*?)(<!--\s*CONTROLETABELLEN:END\s*-->)",
+    re.S)
+
+
+def inject_into_md(md_path: str, block: str) -> None:
+    with open(md_path, encoding="utf-8") as fh:
+        text = fh.read()
+    if not _START_RE.search(text):
+        raise SystemExit(
+            "FOUT: de markers <!-- CONTROLETABELLEN:START --> ... "
+            "<!-- CONTROLETABELLEN:END --> ontbreken in " + md_path)
+    new = _START_RE.sub(lambda m: m.group(1) + "\n" + block + "\n" + m.group(3), text)
+    with open(md_path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(new)
+
+
+def _base_dir() -> str:
+    """Map om vanaf omhoog te zoeken: de exe-map als bevroren, anders de scriptmap."""
+    if getattr(sys, "frozen", False):
+        return os.path.dirname(os.path.abspath(sys.executable))
+    return os.path.dirname(os.path.abspath(__file__))
+
+
+def _default_md() -> str:
+    """Zoek vanaf de exe-/scriptmap omhoog naar docs/managementmanual/5.md."""
+    d = _base_dir()
+    for _ in range(8):
+        cand = os.path.join(d, "docs", "managementmanual", "5.md")
+        if os.path.exists(cand):
+            return cand
+        nd = os.path.dirname(d)
+        if nd == d:
+            break
+        d = nd
+    # terugval: relatief t.o.v. de scriptmap (beheer/controle_overzicht/)
+    here = os.path.dirname(os.path.abspath(__file__))
+    return os.path.abspath(os.path.join(
+        here, "..", "..", "docs", "managementmanual", "5.md"))
 
 
 def main() -> int:
@@ -313,39 +463,40 @@ def main() -> int:
             pass
 
     ap = argparse.ArgumentParser(
-        description="Genereer het HTML-overzicht van de NLCS-controles "
-                    "(per tabel-type en kolomkop, genummerd).")
-    ap.add_argument("--out", default=None,
-                    help="HTML-uitvoerbestand (default: "
-                         "docs/beheer/controle-overzicht.html in NLCSdev).")
-    ap.add_argument("--version", default="", help="Versielabel voor in de titel.")
+        description="Werk de sectie 'Controletabellen' in de beheerhandleiding "
+                    "(docs/managementmanual/5.md) bij.")
+    ap.add_argument("--md", default=None,
+                    help="Pad naar het hoofdstukbestand met de "
+                         "CONTROLETABELLEN-markers (default: "
+                         "docs/managementmanual/5.md).")
+    ap.add_argument("--version", default="", help="Versielabel (cosmetisch).")
     ap.add_argument("--open", action="store_true",
-                    help="Open het rapport na afloop in de browser.")
+                    help="Open het bijgewerkte .md-bestand na afloop in de editor.")
+    ap.add_argument("--print", dest="to_stdout", action="store_true",
+                    help="Druk het gegenereerde blok af op stdout i.p.v. te injecteren.")
     args = ap.parse_args()
 
     ot_html = _import_ot_html()
     ot_compare = _import_ot_compare()
-    html = build_html(ot_html, args.version, ot_compare)
+    block = build_md_block(ot_html, args.version, ot_compare)
 
-    out = args.out
-    if not out:
-        # default: ...\NLCSdev\docs\beheer\controle-overzicht.html
-        here = os.path.dirname(os.path.abspath(__file__))
-        out = os.path.abspath(os.path.join(
-            here, "..", "..", "docs", "beheer", "controle-overzicht.html"))
-    out = os.path.abspath(out)
-    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-    with open(out, "w", encoding="utf-8") as fh:
-        fh.write(html)
+    if args.to_stdout:
+        print(block)
+        return 0
+
+    md = os.path.abspath(args.md or _default_md())
+    inject_into_md(md, block)
 
     n_fout = sum(1 for _n, _nm, _d, w in CATALOG if not w)
     n_warn = sum(1 for _n, _nm, _d, w in CATALOG if w)
-    print(f"OK: {len(CATALOG)} controles ({n_fout} fout + {n_warn} waarschuwing), "
-          f"{len(TABLES)} tabellen -> {out}", file=sys.stderr)
+    n_extra = sum(len(v) for v in EXTRA.values()) + len(OVERIG)
+    print(f"OK: {len(CATALOG)} genummerde controles ({n_fout} fout + {n_warn} "
+          f"waarschuwing) + {n_extra} handmatige/overige, {len(MD_MAIN)} tabel-typen "
+          f"-> {md}", file=sys.stderr)
 
     if args.open:
         try:
-            os.startfile(out)                 # noqa: S606 (Windows)
+            os.startfile(md)                  # noqa: S606 (Windows)
         except Exception:
             pass
     return 0

@@ -20,6 +20,41 @@
     table[class^="kwaliteitscontrole"] td.nee { text-align: center; white-space: nowrap; }
     table[class^="kwaliteitscontrole"] td.ja  { font-weight: 600; color: #2E7D32; }
     table[class^="kwaliteitscontrole"] td.nee { color: #999; }
+    /* Processchema bovenaan elk proceshoofdstuk (kolommen: Inkomende informatie · → · Processtap · → · Uitgaande informatie · Doel · Hulpmiddel). */
+    table.processchema { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: .95rem; }
+    table.processchema th,
+    table.processchema td { border: 1px solid #000; padding: 7px; text-align: center; vertical-align: top; }
+    table.processchema thead th { background: #FFE103; }                     /* DigiGO-geel */
+    table.processchema td:nth-child(1), table.processchema td:nth-child(5) { background: #f0f0f0; width: 19%; }   /* in-/uitgaand */
+    table.processchema td:nth-child(3) { background: #e8f4fb; width: 16%; }  /* processtap, lichtblauw */
+    table.processchema td:nth-child(3) a { font-weight: 700; }
+    table.processchema td:nth-child(6) { width: 22%; }                       /* doel */
+    table.processchema td:nth-child(7) { background: #fffbe6; width: 15%; }  /* hulpmiddel (skill), licht geel */
+    table.processchema td:nth-child(7) a,
+    table.processchema td:nth-child(7) code { font-family: Consolas, "Courier New", monospace; font-weight: 700; }
+    table.processchema td:nth-child(2), table.processchema td:nth-child(4) { width: 2%; }  /* pijlen */
+
+    /* Controletabellen (gegenereerd door /controle-overzicht) */
+    table.kc-co { border-collapse: collapse; width: 100%; margin: .6rem 0 1.2rem; font-size: .92rem; }
+    table.kc-co th, table.kc-co td { border: 1px solid #c7d2dd; padding: 6px 9px; vertical-align: top; text-align: left; }
+    table.kc-co thead th { background: #eaf1fa; }
+    table.kc-co td.kc-cols { background: #fafcff; }
+    table.kc-co td.kc-cols code, table.kc-co td.kc-uitleg code, table.kc-co td.kc-waar code { background: #f2f5f9; padding: 1px 4px; border-radius: 3px; }
+    table.kc-co td.kc-nm { font-weight: 600; }
+    table.kc-co td.kc-uitleg { font-size: .96em; }
+    table.kc-co td.kc-waar { font-size: .9em; }
+    .kc-colnote { margin-top: .35rem; font-size: .85em; color: #667; font-style: italic; }
+    .kc-cols-note { margin-top: .5rem; font-size: .92em; color: #334; }
+    .kc-nrcell { text-align: center; white-space: nowrap; }
+    .kc-nrpill { display: inline-block; min-width: 1.6em; text-align: center; padding: 0 5px; border-radius: 10px; background: #0a4a7a; color: #fff; font-weight: 600; }
+    .kc-nrpill.warn { background: #b8860b; }
+    .kc-none { color: #777; font-style: italic; }
+    .kc-legenda { font-size: .9em; color: #555; margin: .3rem 0 1rem; }
+    .kc-file { font-weight: 400; font-size: .7em; color: #666; }
+    .kc-extra-h { margin: .2rem 0 .3rem; }
+    ul.kc-extra { margin: .2rem 0 1.4rem; }
+    ul.kc-extra li { margin: .25rem 0; }
+    .kc-waar { color: #456; }
   </style>
 </head>
 
@@ -32,6 +67,11 @@
   <section class="informative" data-include-format="markdown" data-include="3.md"></section>
   <section class="informative" data-include-format="markdown" data-include="4.md"></section>
   <section class="informative" data-include-format="markdown" data-include="5.md"></section>
+  <section class="informative" data-include-format="markdown" data-include="6.md"></section>
+  <section class="informative" data-include-format="markdown" data-include="7.md"></section>
+  <section class="informative" data-include-format="markdown" data-include="8.md"></section>
+  <section class="informative" data-include-format="markdown" data-include="9.md"></section>
+  <section class="informative" data-include-format="markdown" data-include="10.md"></section>
   <section id="conformance"></section>
   <section id="index"></section>
 </body>
