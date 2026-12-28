@@ -1,0 +1,34 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX nen2660: <https://w3id.org/nen2660/def#>
+
+# KWALITEITSCONTROLE op de publicatie "Ontologie: Concepten":
+# objecten/concepten (NEN2660 RealObject in de nlcs-class-namespace) die DEZELFDE
+# naam (skos:prefLabel) delen - dubbele namen. Per gedeelde naam komen alle
+# betrokken concepten als aparte rij terug, met het aantal (?aantal) dat die naam
+# draagt. Een lege uitvoer = geen dubbele namen.
+
+SELECT ?physicalObjectName ?aantal ?physicalObject
+WHERE {
+  {
+    SELECT ?physicalObjectName (COUNT(DISTINCT ?o) AS ?aantal)
+    WHERE {
+      ?o a owl:Class .
+      ?o rdfs:subClassOf+ nen2660:RealObject .
+      FILTER (CONTAINS(STR(?o), "http://digitalbuildingdata.tech/nlcs-class/"))
+      ?o skos:prefLabel ?physicalObjectName .
+      FILTER (?physicalObjectName NOT IN ("actor"@nl, "agent"@en))
+    }
+    GROUP BY ?physicalObjectName
+    HAVING (COUNT(DISTINCT ?o) > 1)
+  }
+  ?physicalObject a owl:Class .
+  ?physicalObject rdfs:subClassOf+ nen2660:RealObject .
+  FILTER (CONTAINS(STR(?physicalObject), "http://digitalbuildingdata.tech/nlcs-class/"))
+  ?physicalObject skos:prefLabel ?physicalObjectName .
+  FILTER (?physicalObjectName NOT IN ("actor"@nl, "agent"@en))
+}
+ORDER BY DESC(?aantal) ?physicalObjectName ?physicalObject

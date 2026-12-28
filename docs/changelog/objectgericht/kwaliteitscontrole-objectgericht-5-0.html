@@ -1,0 +1,1426 @@
+<!doctype html><html lang='nl'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Kwaliteitscontrole NLCS Objectgericht — 5-0</title>
+<style>:root{--blue:#0b5bd3;--ink:#1a1a2e;--muted:#8a8a99;--line:#d7d9e0;
+--green:#1c7c54;--orange:#e8590c;--red:#c92a2a;--bg:#f5f6f9;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,
+sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header{background:var(--ink);color:#fff;padding:28px 32px}
+header h1{margin:0 0 4px;font-size:22px}
+header .meta{color:#c9ccd6;font-size:13px}
+main{max-width:1200px;margin:0 auto;padding:24px 32px 64px}
+.summary{border-collapse:collapse;margin:8px 0 28px;width:100%;max-width:640px}
+.summary th,.summary td{border:1px solid var(--line);padding:7px 12px;text-align:left;
+font-size:14px}
+.summary th{background:#eef1f7}
+.badge{display:inline-block;min-width:26px;text-align:center;padding:2px 9px;
+border-radius:11px;font-size:13px;font-weight:600;color:#fff}
+.badge.ok{background:var(--green)}
+.badge.warn{background:var(--orange)}
+.badge.err{background:var(--red)}
+.soort{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.soort.warn{color:var(--orange)}
+.soort.err{color:var(--red)}
+section.controle.warn{border-left:4px solid var(--orange)}
+section.controle.err{border-left:4px solid var(--red)}
+section.controle{background:#fff;border:1px solid var(--line);border-radius:8px;
+padding:18px 20px;margin:0 0 20px}
+section.controle h2{margin:0 0 2px;font-size:17px;color:var(--blue)}
+section.controle .uitleg{color:var(--muted);font-size:13px;margin:0 0 12px}
+.hg-chip{display:inline-block;background:#eef1f7;color:var(--ink);border:1px solid
+var(--line);border-radius:4px;padding:1px 7px;font-size:12px;margin-left:8px;
+vertical-align:middle}
+.geen{color:var(--green);font-weight:600;font-size:14px}
+.tbl-wrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:6px}
+table.data{border-collapse:collapse;width:100%;font-size:13px}
+table.data th,table.data td{border-bottom:1px solid var(--line);padding:6px 10px;
+text-align:left;white-space:nowrap}
+table.data thead th{position:sticky;top:0;background:#eef1f7;z-index:1}
+table.data tbody tr:nth-child(even){background:#fafbfd}
+.more{color:var(--muted);font-size:12px;padding:8px 10px}</style></head><body>
+<header><h1>Kwaliteitscontrole NLCS Objectgericht</h1>
+<div class='meta'>Versie 5-0 &middot; hoofdgroep(en): RI &middot; gegenereerd 2026-12-24 13:22</div></header><main>
+<table class='summary'><thead><tr><th>Hoofdgroep</th><th>Controle</th><th>Soort</th><th>Bevindingen</th></tr></thead><tbody>
+<tr><td>RI</td><td><a href='#c0'>Objecten zonder stelsel</a></td><td><span class='soort warn'>Waarschuwing</span></td><td><span class='badge warn'>1254</span></td></tr>
+<tr><td>RI</td><td><a href='#c1'>Dezelfde naam (dubbele namen)</a></td><td><span class='soort'>&mdash;</span></td><td><span class='badge ok'>0</span></td></tr>
+<tr><td>RI</td><td><a href='#c2'>Laagnamen zonder objectlink</a></td><td><span class='soort warn'>Waarschuwing</span></td><td><span class='badge warn'>96</span></td></tr>
+</tbody></table>
+<section class='controle warn' id='c0'>
+<h2><span class='soort warn'>Waarschuwing</span> Objecten zonder stelsel<span class='hg-chip'>RI &middot; Ontologie: Concepten</span></h2>
+<p class='uitleg'>Objecten (concepten) die niet als onderdeel in een stelsel voorkomen.</p>
+<p class='uitleg'>1254 bevinding(en).</p>
+<div class='tbl-wrap'><table class='data'><thead><tr>
+<th>physicalObject</th>
+<th>physicalObjectName</th>
+</tr></thead><tbody>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Buitenopstellingskast</td><td>RI-Buitenopstellingskast</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Leiding</td><td>RI-Leiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-WATERBERGENDEVoorziening</td><td>RI-WATERBERGENDE VOORZIENING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Constructieonderdeel</td><td>RI-Constructieonderdeel</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Put</td><td>RI-Put</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Uitlaatconstructie</td><td>RI-Uitlaatconstructie</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Vacu%C3%BCmpompstation</td><td>RI-Vacuümpompstation</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Apparatuur</td><td>RI-Apparatuur</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Reservoir</td><td>RI-Reservoir</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Vijver</td><td>RI-Vijver</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Knooppunt</td><td>RI-Knooppunt</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RETENTIE</td><td>RI-ITR_RETENTIE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-IBA</td><td>RI-IBA</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Stelsel</td><td>RI-Stelsel</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Besturingskast</td><td>RI-Besturingskast</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Luchtpersgemaal</td><td>RI-Luchtpersgemaal</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Goot</td><td>RI-Goot</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Vacu%C3%BCmleiding</td><td>RI-Vacuümleiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Bergbezinkleiding</td><td>RI-Bergbezinkleiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI</td><td>RI-RWZI</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Bergingsleiding</td><td>RI-Bergingsleiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GeboordeLeiding</td><td>RI-Geboorde leiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Transportleiding</td><td>RI-Transportleiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Aansluitleiding</td><td>RI-Aansluitleiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Weesleiding</td><td>RI-Weesleiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Mantelbuis</td><td>RI-Mantelbuis</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Duiker</td><td>RI-Duiker</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Taludgoot</td><td>RI-Taludgoot</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Stipdrain%3F</td><td>RI-Stipdrain?</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-LozeLeiding</td><td>RI-Loze leiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Rioolleiding</td><td>RI-Rioolleiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Ontluchtingsleiding</td><td>RI-Ontluchtingsleiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Drain</td><td>RI-Drain</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-WATERBERGENDEVoorziening_stripdrain</td><td>RI-WATERBERGENDE VOORZIENING_STRIPDRAIN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Vlinderklep</td><td>RI-Vlinderklep</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Zonk</td><td>RI-Zonk</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Slibvanger</td><td>RI-Slibvanger</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Infiltratiekrat</td><td>RI-Infiltratiekrat</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Rioolafsluiter</td><td>RI-Rioolafsluiter</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Schildmuur</td><td>RI-Schildmuur</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Spuikraan%3F</td><td>RI-Spuikraan?</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Hulpstuk</td><td>RI-Hulpstuk</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Terugslagklep</td><td>RI-Terugslagklep</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Schoonmaakstuk%3F</td><td>RI-Schoonmaakstuk?</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Olie-%2Fbenzineafscheider</td><td>RI-Olie-/benzineafscheider</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Afscheider%3F</td><td>RI-Afscheider?</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Ontluchtingsventiel</td><td>RI-Ontluchtingsventiel</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Slibafscheider</td><td>RI-Slibafscheider</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Beluchtingsventiel</td><td>RI-Beluchtingsventiel</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Vetafscheider</td><td>RI-Vetafscheider</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Aansluitput</td><td>RI-Aansluitput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Rioolput</td><td>RI-Rioolput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-LozePut</td><td>RI-Loze put</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-BlindePut</td><td>RI-Blinde put</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Beerput</td><td>RI-Beerput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Wervelput</td><td>RI-Wervelput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_DOORSPOELPUT</td><td>RI-ITR_DOORSPOELPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Zandvangput%3F</td><td>RI-Zandvangput?</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Brandput</td><td>RI-Brandput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Monsternameput%3F</td><td>RI-Monsternameput?</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VerdektePut</td><td>RI-Verdekte put</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Kolk</td><td>RI-Kolk</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Drainageput</td><td>RI-Drainageput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Koppelput%3F</td><td>RI-Koppelput?</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Filterput</td><td>RI-Filterput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_UITLAATCONSTRUCTIE</td><td>RI-ITR_UITLAATCONSTRUCTIE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_UITLAATCONSTRUCTIE</td><td>RI-PERSLEIDING_UITLAATCONSTRUCTIE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_UITLAATCONSTRUCTIE</td><td>RI-GWA_UITLAATCONSTRUCTIE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_UITLAATCONSTRUCTIE</td><td>RI-OVERIG_UITLAATCONSTRUCTIE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_UITLAATCONSTRUCTIE</td><td>RI-HWA_UITLAATCONSTRUCTIE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_GEMAAL</td><td>RI-VACUUMLEIDING_GEMAAL</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Luchtinjectie-unit</td><td>RI-Luchtinjectie-unit</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Bergbezinkbassin</td><td>RI-Bergbezinkbassin</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RESERVOIR</td><td>RI-ITR_RESERVOIR</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Bergingsbassin</td><td>RI-Bergingsbassin</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Infiltratiereservoir</td><td>RI-Infiltratiereservoir</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RETENTIE_VIJVER</td><td>RI-ITR_RETENTIE_VIJVER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Aansluitpunt</td><td>RI-Aansluitpunt</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_LOZINGSPUNT</td><td>RI-OVERIG_LOZINGSPUNT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_LOZINGSPUNT</td><td>RI-HWA_LOZINGSPUNT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_PERCEELAANSLUITPUNT</td><td>RI-OVERIG_PERCEELAANSLUITPUNT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_PERCEELAANSLUITPUNT</td><td>RI-ITR_PERCEELAANSLUITPUNT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITPUNT</td><td>RI-HWA_PERCEELAANSLUITPUNT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_LOZINGSPUNT</td><td>RI-ITR_LOZINGSPUNT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RETENTIE_BEEKDAL</td><td>RI-ITR_RETENTIE_BEEKDAL</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RETENTIE_WATERPARTIJ</td><td>RI-ITR_RETENTIE_WATERPARTIJ</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RESERVOIR_ZUIVERINGSRESERVOIR_IBA</td><td>RI-ITR_RESERVOIR_ZUIVERINGSRESERVOIR_IBA</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA</td><td>RI-GWA</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG</td><td>RI-OVERIG</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING</td><td>RI-PERSLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING</td><td>RI-VACUUMLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR</td><td>RI-ITR</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA</td><td>RI-HWA</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE</td><td>RI-DRAINAGE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA</td><td>RI-DWA</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_GEMAAL</td><td>RI-PERSLEIDING_GEMAAL</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Lijngoot</td><td>RI-Lijngoot</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VerholenGoot</td><td>RI-Verholen goot</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Molgoot</td><td>RI-Molgoot</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_GOOT</td><td>RI-HWA_GOOT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_250</td><td>RI-VACUUMLEIDING_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_400</td><td>RI-VACUUMLEIDING_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_355</td><td>RI-VACUUMLEIDING_355</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_450</td><td>RI-VACUUMLEIDING_450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_160</td><td>RI-VACUUMLEIDING_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_630</td><td>RI-VACUUMLEIDING_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_315</td><td>RI-VACUUMLEIDING_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_560</td><td>RI-VACUUMLEIDING_560</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_500</td><td>RI-VACUUMLEIDING_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_BERGBEZINKLEIDING</td><td>RI-HWA_BERGBEZINKLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_BERGBEZINKLEIDING</td><td>RI-ITR_BERGBEZINKLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_BERGBEZINKLEIDING</td><td>RI-OVERIG_BERGBEZINKLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_PROCESLEIDING</td><td>RI-RWZI_PROCESLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_RETOURSLIBLEIDING</td><td>RI-RWZI_RETOURSLIBLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_CIRCULATIELEIDING</td><td>RI-RWZI_CIRCULATIELEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_LUCHTLEIDING</td><td>RI-RWZI_LUCHTLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_INFLUENTIELEIDING</td><td>RI-RWZI_INFLUENTIELEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_KORTSLUITLEIDING</td><td>RI-RWZI_KORTSLUITLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_TERREINWATERLEIDING</td><td>RI-RWZI_TERREINWATERLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_INGEDIKTSLIBLEIDING</td><td>RI-RWZI_INGEDIKTSLIBLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_RECIRCULATIELEIDING</td><td>RI-RWZI_RECIRCULATIELEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_CONDENSAATLEIDING</td><td>RI-RWZI_CONDENSAATLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_DOSEERLEIDING</td><td>RI-RWZI_DOSEERLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_IJZERCHLORIDELEIDING</td><td>RI-RWZI_IJZERCHLORIDELEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_TERREINRIOLERING</td><td>RI-RWZI_TERREINRIOLERING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_SURPLUSSLEIDING</td><td>RI-RWZI_SURPLUSSLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_HOOFDPROCESLEIDING</td><td>RI-RWZI_HOOFDPROCESLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_EFFLUENTIELEIDING</td><td>RI-RWZI_EFFLUENTIELEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_SLIBLEIDING</td><td>RI-RWZI_SLIBLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWZI_DRIJFLEIDING</td><td>RI-RWZI_DRIJFLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_BERGINGSLEIDING</td><td>RI-ITR_BERGINGSLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_BERGINGSLEIDING</td><td>RI-OVERIG_BERGINGSLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_BERGINGSLEIDING</td><td>RI-HWA_BERGINGSLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_GEBOORDELEIDING</td><td>RI-OVERIG_GEBOORDELEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING</td><td>RI-HWA_TRANSPORTLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_TRANSPORTLEIDING</td><td>RI-ITR_TRANSPORTLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING</td><td>RI-GWA_TRANSPORTLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_TRANSPORTLEIDING</td><td>RI-OVERIG_TRANSPORTLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_TRANSPORTLEIDING</td><td>RI-PERSLEIDING_TRANSPORTLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_TRANSPORTLEIDING</td><td>RI-VACUUMLEIDING_TRANSPORTLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Kolkaansluitleiding</td><td>RI-Kolkaansluitleiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Perceelaansluitleiding</td><td>RI-Perceelaansluitleiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Standpijp</td><td>RI-Standpijp</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_WEESLEIDING</td><td>RI-HWA_WEESLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_STUWLEIDING</td><td>RI-HWA_STUWLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_WEESLEIDING</td><td>RI-GWA_WEESLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_WEESLEIDING</td><td>RI-OVERIG_WEESLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_MANTELBUIS</td><td>RI-HWA_MANTELBUIS</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_DUIKER_MANTELBUIS</td><td>RI-OVERIG_DUIKER_MANTELBUIS</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_MANTELBUIS</td><td>RI-PERSLEIDING_MANTELBUIS</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_MANTELBUIS</td><td>RI-OVERIG_MANTELBUIS</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_MANTELBUIS</td><td>RI-ITR_MANTELBUIS</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_MANTELBUIS</td><td>RI-GWA_MANTELBUIS</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_MANTELBUIS</td><td>RI-VACUUMLEIDING_MANTELBUIS</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_DUIKER</td><td>RI-OVERIG_DUIKER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_GOOT_TALUDGOOT</td><td>RI-HWA_GOOT_TALUDGOOT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VolgezandeLeiding</td><td>RI-Volgezande leiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VolgeschuimdeLeiding</td><td>RI-Volgeschuimde leiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Uitlegger</td><td>RI-Uitlegger</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_DUIKER_LOZELEIDING</td><td>RI-OVERIG_DUIKER_LOZELEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VrijvervalRioolleiding</td><td>RI-Vrijverval rioolleiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_ONTLUCHTINGSLEIDING</td><td>RI-OVERIG_ONTLUCHTINGSLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_90</td><td>RI-PERSLEIDING_90</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_400</td><td>RI-PERSLEIDING_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_355</td><td>RI-PERSLEIDING_355</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_160</td><td>RI-PERSLEIDING_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_250</td><td>RI-PERSLEIDING_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_630</td><td>RI-PERSLEIDING_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_63</td><td>RI-PERSLEIDING_63</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_110</td><td>RI-PERSLEIDING_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_500</td><td>RI-PERSLEIDING_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_315</td><td>RI-PERSLEIDING_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_450</td><td>RI-PERSLEIDING_450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_560</td><td>RI-PERSLEIDING_560</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_GOOT_VERHOLENGOOT_ZANDVANGER</td><td>RI-HWA_GOOT_VERHOLENGOOT_ZANDVANGER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_GOOT_LIJNGOOT_ZANDVANGER</td><td>RI-HWA_GOOT_LIJNGOOT_ZANDVANGER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_PUTDEKSEL</td><td>RI-ITR_RIOOLPUT_PUTDEKSEL</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_PUTDEKSEL</td><td>RI-GWA_RIOOLPUT_PUTDEKSEL</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_RIOOLPUT_PUTDEKSEL</td><td>RI-OVERIG_RIOOLPUT_PUTDEKSEL</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_PUTDEKSEL</td><td>RI-HWA_RIOOLPUT_PUTDEKSEL</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-WATERBERGENDEVoorziening_infiltratiekrat</td><td>RI-WATERBERGENDE VOORZIENING_INFILTRATIEKRAT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Ontstoppingsstuk</td><td>RI-Ontstoppingsstuk</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Verloopstuk</td><td>RI-Verloopstuk</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-T-stuk</td><td>RI-T-stuk</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Inlaat</td><td>RI-Inlaat</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Afsluitstuk</td><td>RI-Afsluitstuk</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_AANSLUITPUT</td><td>RI-HWA_AANSLUITPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Ontstoppingsput</td><td>RI-Ontstoppingsput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_AANSLUITPUT</td><td>RI-ITR_AANSLUITPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Putbuis</td><td>RI-Putbuis</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT</td><td>RI-GWA_RIOOLPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Doorspuitput</td><td>RI-Doorspuitput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Stuwput</td><td>RI-Stuwput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Pompput</td><td>RI-Pompput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-BijzonderePutconstructie</td><td>RI-Bijzondere putconstructie</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Inspectieput</td><td>RI-Inspectieput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_RIOOLPUT</td><td>RI-PERSLEIDING_RIOOLPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_RIOOLPUT</td><td>RI-OVERIG_RIOOLPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Doorspoelput</td><td>RI-Doorspoelput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_RIOOLPUT</td><td>RI-VACUUMLEIDING_RIOOLPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Overstortput</td><td>RI-Overstortput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Kruisingsput</td><td>RI-Kruisingsput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VerdieptePut</td><td>RI-Verdiepte put</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Lozingsput</td><td>RI-Lozingsput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Valput</td><td>RI-Valput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT</td><td>RI-HWA_RIOOLPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT</td><td>RI-ITR_RIOOLPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Zinkerput</td><td>RI-Zinkerput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_LOZEPUT</td><td>RI-HWA_LOZEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_LOZEPUT</td><td>RI-GWA_LOZEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_LOZEPUT</td><td>RI-PERSLEIDING_LOZEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_LOZEPUT</td><td>RI-OVERIG_LOZEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_LOZEPUT</td><td>RI-ITR_LOZEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_BLINDEPUT</td><td>RI-GWA_RIOOLPUT_BLINDEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_BLINDEPUT</td><td>RI-ITR_RIOOLPUT_BLINDEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_BLINDEPUT</td><td>RI-HWA_RIOOLPUT_BLINDEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_BLINDEPUT</td><td>RI-DWA_RIOOLPUT_BLINDEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_SEPTICTANK</td><td>RI-GWA_SEPTICTANK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_SEPTICTANK</td><td>RI-OVERIG_SEPTICTANK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_WERVELPUT</td><td>RI-DWA_RIOOLPUT_WERVELPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_WERVELPUT</td><td>RI-GWA_RIOOLPUT_WERVELPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_ZANDVANGPUT</td><td>RI-HWA_RIOOLPUT_ZANDVANGPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_ZANDVANGPUT</td><td>RI-ITR_RIOOLPUT_ZANDVANGPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_ZANDVANGPUT</td><td>RI-DWA_RIOOLPUT_ZANDVANGPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_MONSTERNAMEPUT</td><td>RI-DWA_RIOOLPUT_MONSTERNAMEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_VERDEKTEPUT</td><td>RI-DWA_RIOOLPUT_VERDEKTEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_VERDEKTEPUT</td><td>RI-GWA_RIOOLPUT_VERDEKTEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Tegelpadkolk%3F</td><td>RI-Tegelpadkolk?</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Trottoirkolk</td><td>RI-Trottoirkolk</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_KOLK</td><td>RI-HWA_KOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_KOLK</td><td>RI-GWA_KOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Infiltratiekolk</td><td>RI-Infiltratiekolk</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_KOLK</td><td>RI-OVERIG_KOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Geleidekolk%3F</td><td>RI-Geleidekolk?</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Straatkolk</td><td>RI-Straatkolk</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GecombineerdeStraat-trottoirkolk</td><td>RI-Gecombineerde straat-trottoirkolk</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-RWSKolk</td><td>RI-RWS kolk</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_KOLK</td><td>RI-ITR_KOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLPUT_DRAINAGEPUT</td><td>RI-DRAINAGE_RIOOLPUT_DRAINAGEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_DRAINAGEPUT</td><td>RI-ITR_RIOOLPUT_DRAINAGEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_KOPPELPUT</td><td>RI-ITR_RIOOLPUT_KOPPELPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RETENTIE_BERGBEZINKBASIN</td><td>RI-ITR_RETENTIE_BERGBEZINKBASIN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RESERVOIR_BERGBEZINKBASIN</td><td>RI-ITR_RESERVOIR_BERGBEZINKBASIN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RESERVOIR_INFILTRATIERESERVOIR</td><td>RI-ITR_RESERVOIR_INFILTRATIERESERVOIR</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RESERVOIR_OPENBERGING</td><td>RI-ITR_RESERVOIR_OPENBERGING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RESERVOIR_BEZINKBASSIN</td><td>RI-ITR_RESERVOIR_BEZINKBASSIN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RESERVOIR_BERGINGSVIJVER</td><td>RI-ITR_RESERVOIR_BERGINGSVIJVER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RESERVOIR_ZUIVERINGSRESERVOIR</td><td>RI-ITR_RESERVOIR_ZUIVERINGSRESERVOIR</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RESERVOIR_BERGINGSBASSIN</td><td>RI-ITR_RESERVOIR_BERGINGSBASSIN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Grindkoffer</td><td>RI-Grindkoffer</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Wadi</td><td>RI-Wadi</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RETENTIE_VIJVER_CULTUURLIJK</td><td>RI-ITR_RETENTIE_VIJVER_CULTUURLIJK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RETENTIE_VIJVER_NATUURLIJK</td><td>RI-ITR_RETENTIE_VIJVER_NATUURLIJK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_PERCEELAANSLUITPUNT</td><td>RI-GWA_PERCEELAANSLUITPUNT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Lozingspunt</td><td>RI-Lozingspunt</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_LOZINGSPUNT_BODEM</td><td>RI-OVERIG_LOZINGSPUNT_BODEM</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_LOZINGSPUNT_OPPERVLAKTEWATER</td><td>RI-OVERIG_LOZINGSPUNT_OPPERVLAKTEWATER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_LOZINGSPUNT_BODEM</td><td>RI-HWA_LOZINGSPUNT_BODEM</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_LOZINGSPUNT_OPPERVLAKTEWATER</td><td>RI-HWA_LOZINGSPUNT_OPPERVLAKTEWATER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_LOZINGSPUNT_OPPERVLAKTEWATER</td><td>RI-ITR_LOZINGSPUNT_OPPERVLAKTEWATER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_LOZINGSPUNT_BODEM</td><td>RI-ITR_LOZINGSPUNT_BODEM</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_GOOT_LIJNGOOT</td><td>RI-HWA_GOOT_LIJNGOOT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_GOOT_VERHOLENGOOT</td><td>RI-HWA_GOOT_VERHOLENGOOT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_GOOT_MOLGOOT</td><td>RI-HWA_GOOT_MOLGOOT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK</td><td>RI-HWA_TRANSPORTLEIDING_GVK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_EI</td><td>RI-HWA_TRANSPORTLEIDING_BETON_EI</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON</td><td>RI-HWA_TRANSPORTLEIDING_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GRES</td><td>RI-HWA_TRANSPORTLEIDING_GRES</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PP</td><td>RI-HWA_TRANSPORTLEIDING_PP</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PVC</td><td>RI-HWA_TRANSPORTLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PE</td><td>RI-HWA_TRANSPORTLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PVC</td><td>RI-GWA_TRANSPORTLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_EI</td><td>RI-GWA_TRANSPORTLEIDING_BETON_EI</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PE</td><td>RI-GWA_TRANSPORTLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON</td><td>RI-GWA_TRANSPORTLEIDING_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PP</td><td>RI-GWA_TRANSPORTLEIDING_PP</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_GRES</td><td>RI-GWA_TRANSPORTLEIDING_GRES</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_TRANSPORTLEIDING_BETON</td><td>RI-OVERIG_TRANSPORTLEIDING_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_TRANSPORTLEIDING_PVC</td><td>RI-OVERIG_TRANSPORTLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_TRANSPORTLEIDING_PE</td><td>RI-OVERIG_TRANSPORTLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_TRANSPORTLEIDING_GRES</td><td>RI-OVERIG_TRANSPORTLEIDING_GRES</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_TRANSPORTLEIDING_PP</td><td>RI-OVERIG_TRANSPORTLEIDING_PP</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PE</td><td>RI-DWA_TRANSPORTLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_EI</td><td>RI-DWA_TRANSPORTLEIDING_BETON_EI</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON</td><td>RI-DWA_TRANSPORTLEIDING_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PP</td><td>RI-DWA_TRANSPORTLEIDING_PP</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_GRES</td><td>RI-DWA_TRANSPORTLEIDING_GRES</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PVC</td><td>RI-DWA_TRANSPORTLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PVC</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_GRES</td><td>RI-DRAINAGE_TRANSPORTLEIDING_GRES</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PE</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PP</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PP</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_DUIKER_KOLKAANSLUITLEIDING</td><td>RI-OVERIG_DUIKER_KOLKAANSLUITLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING</td><td>RI-HWA_PERCEELAANSLUITLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_DUIKER_PERCEELAANSLUITLEIDING</td><td>RI-OVERIG_DUIKER_PERCEELAANSLUITLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_LOZELEIDING_VOLGEZAND</td><td>RI-ITR_LOZELEIDING_VOLGEZAND</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_LOZELEIDING_VOLGEZAND</td><td>RI-GWA_LOZELEIDING_VOLGEZAND</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_LOZELEIDING_VOLGEZAND</td><td>RI-PERSLEIDING_LOZELEIDING_VOLGEZAND</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_DUIKER_LOZELEIDING_VOLGEZAND</td><td>RI-OVERIG_DUIKER_LOZELEIDING_VOLGEZAND</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_LOZELEIDING_VOLGEZAND</td><td>RI-OVERIG_LOZELEIDING_VOLGEZAND</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_LOZELEIDING_VOLGEZAND</td><td>RI-HWA_LOZELEIDING_VOLGEZAND</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_LOZELEIDING_VOLGESCHUIMD</td><td>RI-ITR_LOZELEIDING_VOLGESCHUIMD</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_LOZELEIDING_VOLGESCHUIMD</td><td>RI-PERSLEIDING_LOZELEIDING_VOLGESCHUIMD</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_LOZELEIDING_VOLGESCHUIMD</td><td>RI-GWA_LOZELEIDING_VOLGESCHUIMD</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_DUIKER_LOZELEIDING_VOLGESCHUIMD</td><td>RI-OVERIG_DUIKER_LOZELEIDING_VOLGESCHUIMD</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_LOZELEIDING_VOLGESCHUIMD</td><td>RI-HWA_LOZELEIDING_VOLGESCHUIMD</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_LOZELEIDING_VOLGESCHUIMD</td><td>RI-OVERIG_LOZELEIDING_VOLGESCHUIMD</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_LOZELEIDING_UITLEGGER</td><td>RI-HWA_LOZELEIDING_UITLEGGER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_LOZELEIDING_UITLEGGER</td><td>RI-PERSLEIDING_LOZELEIDING_UITLEGGER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_LOZELEIDING_UITLEGGER</td><td>RI-ITR_LOZELEIDING_UITLEGGER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_LOZELEIDING_UITLEGGER</td><td>RI-DWA_LOZELEIDING_UITLEGGER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_LOZELEIDING_UITLEGGER</td><td>RI-GWA_LOZELEIDING_UITLEGGER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_LOZELEIDING_UITLEGGER</td><td>RI-OVERIG_LOZELEIDING_UITLEGGER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PP</td><td>RI-DWA_RIOOLLEIDING_PP</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON</td><td>RI-DWA_RIOOLLEIDING_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PVC</td><td>RI-DWA_RIOOLLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_EI</td><td>RI-DWA_RIOOLLEIDING_BETON_EI</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_GRES</td><td>RI-DWA_RIOOLLEIDING_GRES</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PE</td><td>RI-DWA_RIOOLLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_RIOOLLEIDING_BETON</td><td>RI-OVERIG_RIOOLLEIDING_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_RIOOLLEIDING_PP</td><td>RI-OVERIG_RIOOLLEIDING_PP</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_RIOOLLEIDING_GRES</td><td>RI-OVERIG_RIOOLLEIDING_GRES</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_RIOOLLEIDING_PVC</td><td>RI-OVERIG_RIOOLLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_RIOOLLEIDING_PE</td><td>RI-OVERIG_RIOOLLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Zinker</td><td>RI-Zinker</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Blusriool</td><td>RI-Blusriool</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Overstortleiding</td><td>RI-Overstortleiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Stuwrioolleiding</td><td>RI-Stuwrioolleiding</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON</td><td>RI-HWA_RIOOLLEIDING_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK</td><td>RI-HWA_RIOOLLEIDING_GVK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_EI</td><td>RI-HWA_RIOOLLEIDING_BETON_EI</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GRES</td><td>RI-HWA_RIOOLLEIDING_GRES</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PVC</td><td>RI-HWA_RIOOLLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PE</td><td>RI-HWA_RIOOLLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PP</td><td>RI-HWA_RIOOLLEIDING_PP</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PP</td><td>RI-DRAINAGE_RIOOLLEIDING_PP</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PVC</td><td>RI-DRAINAGE_RIOOLLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_EI</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_EI</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PE</td><td>RI-DRAINAGE_RIOOLLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_GRES</td><td>RI-DRAINAGE_RIOOLLEIDING_GRES</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON</td><td>RI-GWA_RIOOLLEIDING_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PP</td><td>RI-GWA_RIOOLLEIDING_PP</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PVC</td><td>RI-GWA_RIOOLLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_GRES</td><td>RI-GWA_RIOOLLEIDING_GRES</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PE</td><td>RI-GWA_RIOOLLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_EI</td><td>RI-GWA_RIOOLLEIDING_BETON_EI</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_BETON</td><td>RI-ITR_RIOOLLEIDING_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PVC</td><td>RI-ITR_RIOOLLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PP</td><td>RI-ITR_RIOOLLEIDING_PP</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PE</td><td>RI-ITR_RIOOLLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_DRAIN_PP</td><td>RI-DRAINAGE_DRAIN_PP</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_DRAIN_PVC</td><td>RI-DRAINAGE_DRAIN_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_SLIBVANGER_BETON</td><td>RI-DWA_RIOOLPUT_SLIBVANGER_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_AANSLUITPUT_ONTSTOPPINGSPUT</td><td>RI-HWA_AANSLUITPUT_ONTSTOPPINGSPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_AANSLUITPUT_ONTSTOPPINGSPUT</td><td>RI-OVERIG_AANSLUITPUT_ONTSTOPPINGSPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_AANSLUITPUT_ONTSTOPPINGSPUT</td><td>RI-GWA_AANSLUITPUT_ONTSTOPPINGSPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_AANSLUITPUT_ONTSTOPPINGSPUT</td><td>RI-DRAINAGE_AANSLUITPUT_ONTSTOPPINGSPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_AANSLUITPUT_ONTSTOPPINGSPUT</td><td>RI-DWA_AANSLUITPUT_ONTSTOPPINGSPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_AANSLUITPUT_ONTSTOPPINGSPUT</td><td>RI-ITR_AANSLUITPUT_ONTSTOPPINGSPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_AANSLUITPUT</td><td>RI-OVERIG_AANSLUITPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_PUTBUIS</td><td>RI-DWA_RIOOLPUT_PUTBUIS</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_PUTBUIS</td><td>RI-GWA_RIOOLPUT_PUTBUIS</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_METSELWERK</td><td>RI-GWA_RIOOLPUT_METSELWERK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_BETON</td><td>RI-GWA_RIOOLPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_KUNSTSTOF</td><td>RI-GWA_RIOOLPUT_KUNSTSTOF</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLPUT_DOORSPUITPUT</td><td>RI-DRAINAGE_RIOOLPUT_DOORSPUITPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_STUWPUT</td><td>RI-HWA_RIOOLPUT_STUWPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_STUWPUT</td><td>RI-DWA_RIOOLPUT_STUWPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_STUWPUT</td><td>RI-GWA_RIOOLPUT_STUWPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_RIOOLPUT_STUWPUT</td><td>RI-PERSLEIDING_RIOOLPUT_STUWPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_RIOOLPUT_STUWPUT</td><td>RI-VACUUMLEIDING_RIOOLPUT_STUWPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_STUWPUT</td><td>RI-ITR_RIOOLPUT_STUWPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_POMPPUT</td><td>RI-DWA_RIOOLPUT_POMPPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_POMPPUT</td><td>RI-GWA_RIOOLPUT_POMPPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_POMPPUT</td><td>RI-HWA_RIOOLPUT_POMPPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_RIOOLPUT_POMPPUT</td><td>RI-PERSLEIDING_RIOOLPUT_POMPPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_POMPPUT</td><td>RI-ITR_RIOOLPUT_POMPPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_RIOOLPUT_POMPPUT</td><td>RI-VACUUMLEIDING_RIOOLPUT_POMPPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_INSPECTIEPUT</td><td>RI-ITR_RIOOLPUT_INSPECTIEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_INSPECTIEPUT</td><td>RI-DWA_RIOOLPUT_INSPECTIEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_INSPECTIEPUT</td><td>RI-GWA_RIOOLPUT_INSPECTIEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLPUT_INSPECTIEPUT</td><td>RI-DRAINAGE_RIOOLPUT_INSPECTIEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_RIOOLPUT_INSPECTIEPUT</td><td>RI-VACUUMLEIDING_RIOOLPUT_INSPECTIEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_INSPECTIEPUT</td><td>RI-HWA_RIOOLPUT_INSPECTIEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_RIOOLPUT_INSPECTIE</td><td>RI-OVERIG_RIOOLPUT_INSPECTIE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ReinigendePut</td><td>RI-Reinigende put</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-Hondenhokput</td><td>RI-Hondenhokput</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_RIOOLPUT_INSPECTIEPUT</td><td>RI-PERSLEIDING_RIOOLPUT_INSPECTIEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_RIOOLPUT_KUNSTSTOF</td><td>RI-PERSLEIDING_RIOOLPUT_KUNSTSTOF</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_RIOOLPUT_METSELWERK</td><td>RI-PERSLEIDING_RIOOLPUT_METSELWERK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_RIOOLPUT_BETON</td><td>RI-PERSLEIDING_RIOOLPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_RIOOLPUT_METSELWERK</td><td>RI-OVERIG_RIOOLPUT_METSELWERK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_RIOOLPUT_BETON</td><td>RI-OVERIG_RIOOLPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_RIOOLPUT_KUNSTSTOF</td><td>RI-OVERIG_RIOOLPUT_KUNSTSTOF</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_DOORSPOELPUT</td><td>RI-DWA_RIOOLPUT_DOORSPOELPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_DOORSPOELPUT</td><td>RI-GWA_RIOOLPUT_DOORSPOELPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_METSELWERK</td><td>RI-DWA_RIOOLPUT_METSELWERK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_BETON</td><td>RI-DWA_RIOOLPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_KUNSTSTOF</td><td>RI-DWA_RIOOLPUT_KUNSTSTOF</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_RIOOLPUT_BETON</td><td>RI-VACUUMLEIDING_RIOOLPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_RIOOLPUT_KUNSTSTOF</td><td>RI-VACUUMLEIDING_RIOOLPUT_KUNSTSTOF</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-VACUUMLEIDING_RIOOLPUT_METSELWERK</td><td>RI-VACUUMLEIDING_RIOOLPUT_METSELWERK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_OVERSTORTPUT</td><td>RI-ITR_RIOOLPUT_OVERSTORTPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_OVERSTORTPUT</td><td>RI-DWA_RIOOLPUT_OVERSTORTPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_OVERSTORTPUT</td><td>RI-HWA_RIOOLPUT_OVERSTORTPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_OVERSTORTPUT</td><td>RI-GWA_RIOOLPUT_OVERSTORTPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_KRUISINGSPUT</td><td>RI-GWA_RIOOLPUT_KRUISINGSPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_KRUISINGSPUT</td><td>RI-ITR_RIOOLPUT_KRUISINGSPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_KRUISINGSPUT</td><td>RI-HWA_RIOOLPUT_KRUISINGSPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_KRUISINGSPUT</td><td>RI-DWA_RIOOLPUT_KRUISINGSPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_VERDIEPTEPUT</td><td>RI-DWA_RIOOLPUT_VERDIEPTEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_VERDIEPTEPUT</td><td>RI-GWA_RIOOLPUT_VERDIEPTEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_LOZINGSPUT</td><td>RI-DWA_RIOOLPUT_LOZINGSPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_LOZINGSPUT</td><td>RI-GWA_RIOOLPUT_LOZINGSPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_VALPUT</td><td>RI-HWA_RIOOLPUT_VALPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_VALPUT</td><td>RI-ITR_RIOOLPUT_VALPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_VALPUT</td><td>RI-DWA_RIOOLPUT_VALPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_VALPUT</td><td>RI-GWA_RIOOLPUT_VALPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_METSELWERK</td><td>RI-HWA_RIOOLPUT_METSELWERK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_KUNSTSTOF</td><td>RI-HWA_RIOOLPUT_KUNSTSTOF</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_BETON</td><td>RI-HWA_RIOOLPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_KUNSTSTOF</td><td>RI-ITR_RIOOLPUT_KUNSTSTOF</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_METSELWERK</td><td>RI-ITR_RIOOLPUT_METSELWERK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_BETON</td><td>RI-ITR_RIOOLPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_ZINKERPUT</td><td>RI-GWA_RIOOLPUT_ZINKERPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_ZINKERPUT</td><td>RI-DWA_RIOOLPUT_ZINKERPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_LOZEPUT_VOLGESCHUIMD</td><td>RI-HWA_LOZEPUT_VOLGESCHUIMD</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_LOZEPUT_VOLGEZAND</td><td>RI-HWA_LOZEPUT_VOLGEZAND</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_LOZEPUT_VOLGESCHUIMD</td><td>RI-GWA_LOZEPUT_VOLGESCHUIMD</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_LOZEPUT_VOLGEZAND</td><td>RI-GWA_LOZEPUT_VOLGEZAND</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_LOZEPUT_VOLGEZAND</td><td>RI-OVERIG_LOZEPUT_VOLGEZAND</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_LOZEPUT_VOLGESCHUIMD</td><td>RI-OVERIG_LOZEPUT_VOLGESCHUIMD</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_LOZEPUT_VOLGESCHUIMD</td><td>RI-DWA_LOZEPUT_VOLGESCHUIMD</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_LOZEPUT_VOLGEZAND</td><td>RI-DWA_LOZEPUT_VOLGEZAND</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_LOZEPUT_VOLGESCHUIMD</td><td>RI-ITR_LOZEPUT_VOLGESCHUIMD</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_LOZEPUT_VOLGEZAND</td><td>RI-ITR_LOZEPUT_VOLGEZAND</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_LOZEPUT_VOLGESCHUIMD</td><td>RI-DRAINAGE_LOZEPUT_VOLGESCHUIMD</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_LOZEPUT_VOLGEZAND</td><td>RI-DRAINAGE_LOZEPUT_VOLGEZAND</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_BLINDEPUT_BETON</td><td>RI-GWA_RIOOLPUT_BLINDEPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_BLINDEPUT_PE</td><td>RI-GWA_RIOOLPUT_BLINDEPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_BLINDEPUT_PE</td><td>RI-ITR_RIOOLPUT_BLINDEPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_BLINDEPUT_BETON</td><td>RI-ITR_RIOOLPUT_BLINDEPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_BLINDEPUT_BETON</td><td>RI-HWA_RIOOLPUT_BLINDEPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_BLINDEPUT_PE</td><td>RI-HWA_RIOOLPUT_BLINDEPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_BLINDEPUT_PE</td><td>RI-DWA_RIOOLPUT_BLINDEPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_BLINDEPUT_BETON</td><td>RI-DWA_RIOOLPUT_BLINDEPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_ZANDVANGPUT_BETON</td><td>RI-DWA_RIOOLPUT_ZANDVANGPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_MONSTERNAMEPUT_PE</td><td>RI-DWA_RIOOLPUT_MONSTERNAMEPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_MONSTERNAMEPUT_BETON</td><td>RI-DWA_RIOOLPUT_MONSTERNAMEPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_KOLK_TEGELPADKOLK</td><td>RI-HWA_KOLK_TEGELPADKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_KOLK_TEGELPADKOLK</td><td>RI-OVERIG_KOLK_TEGELPADKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_KOLK_TEGELPADKOLK</td><td>RI-GWA_KOLK_TEGELPADKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_KOLK_TEGELPADKOLK</td><td>RI-ITR_KOLK_TEGELPADKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_KOLK_TROTTOIRKOLK</td><td>RI-HWA_KOLK_TROTTOIRKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_KOLK_TROTTOIRKOLK</td><td>RI-ITR_KOLK_TROTTOIRKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_KOLK_TROTTOIRKOLK</td><td>RI-GWA_KOLK_TROTTOIRKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_KOLK_TROTTOIRKOLK</td><td>RI-OVERIG_KOLK_TROTTOIRKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_KOLK_INFILTRATIE</td><td>RI-ITR_KOLK_INFILTRATIE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_KOLK_INFILTRATIE</td><td>RI-OVERIG_KOLK_INFILTRATIE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_KOLK_INFILTRATIE</td><td>RI-GWA_KOLK_INFILTRATIE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_KOLK_INFILTRATIE</td><td>RI-HWA_KOLK_INFILTRATIE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_KOLK_GELEIDEKOLK</td><td>RI-GWA_KOLK_GELEIDEKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_KOLK_GELEIDEKOLK</td><td>RI-HWA_KOLK_GELEIDEKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_KOLK_GELEIDEKOLK</td><td>RI-ITR_KOLK_GELEIDEKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_KOLK_GELEIDEKOLK</td><td>RI-OVERIG_KOLK_GELEIDEKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_KOLK_STRAATKOLK</td><td>RI-GWA_KOLK_STRAATKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_KOLK_STRAATKOLK</td><td>RI-HWA_KOLK_STRAATKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_KOLK_STRAATKOLK</td><td>RI-ITR_KOLK_STRAATKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_KOLK_STRAATKOLK</td><td>RI-OVERIG_KOLK_STRAATKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_KOLK_COMBIKOLK</td><td>RI-ITR_KOLK_COMBIKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_KOLK_COMBIKOLK</td><td>RI-OVERIG_KOLK_COMBIKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_KOLK_COMBIKOLK</td><td>RI-HWA_KOLK_COMBIKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_KOLK_COMBIKOLK</td><td>RI-GWA_KOLK_COMBIKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_KOLK_RWSKOLK</td><td>RI-OVERIG_KOLK_RWSKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_KOLK_RWSKOLK</td><td>RI-ITR_KOLK_RWSKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_KOLK_RWSKOLK</td><td>RI-GWA_KOLK_RWSKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_KOLK_RWSKOLK</td><td>RI-HWA_KOLK_RWSKOLK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLPUT_DRAINAGEPUT_BETON</td><td>RI-DRAINAGE_RIOOLPUT_DRAINAGEPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLPUT_DRAINAGEPUT_PE</td><td>RI-DRAINAGE_RIOOLPUT_DRAINAGEPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RESERVOIR_INFILTRATIERESERVOIR_WADI</td><td>RI-ITR_RESERVOIR_INFILTRATIERESERVOIR_WADI</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RESERVOIR_INFILTRATIERESERVOIR_INFILTRATIEBASSIN</td><td>RI-ITR_RESERVOIR_INFILTRATIERESERVOIR_INFILTRATIEBASSIN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RESERVOIR_INFILTRATIERESERVOIR_ZANDKOFFER</td><td>RI-ITR_RESERVOIR_INFILTRATIERESERVOIR_ZANDKOFFER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RESERVOIR_INFILTRATIERESERVOIR_STEENWOLKOFFER</td><td>RI-ITR_RESERVOIR_INFILTRATIERESERVOIR_STEENWOLKOFFER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RESERVOIR_INFILTRATIERESERVOIR_INFILTRATIEGREPPEL</td><td>RI-ITR_RESERVOIR_INFILTRATIERESERVOIR_INFILTRATIEGREPPEL</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_GRINDKIST</td><td>RI-ITR_GRINDKIST</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RESERVOIR_INFILTRATIERESERVOIR_GRINDKOFFER</td><td>RI-ITR_RESERVOIR_INFILTRATIERESERVOIR_GRINDKOFFER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RETENTIE_WADI</td><td>RI-ITR_RETENTIE_WADI</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-LozingspuntBodem</td><td>RI-Lozingspunt bodem</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-LozingspuntOppervlaktewater</td><td>RI-Lozingspunt oppervlaktewater</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_LOZINGSPUNT</td><td>RI-GWA_LOZINGSPUNT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_150</td><td>RI-HWA_TRANSPORTLEIDING_GVK_150</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_1500</td><td>RI-HWA_TRANSPORTLEIDING_GVK_1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_1400</td><td>RI-HWA_TRANSPORTLEIDING_GVK_1400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_600</td><td>RI-HWA_TRANSPORTLEIDING_GVK_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_500</td><td>RI-HWA_TRANSPORTLEIDING_GVK_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_2700</td><td>RI-HWA_TRANSPORTLEIDING_GVK_2700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_1100</td><td>RI-HWA_TRANSPORTLEIDING_GVK_1100</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_250</td><td>RI-HWA_TRANSPORTLEIDING_GVK_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_2400</td><td>RI-HWA_TRANSPORTLEIDING_GVK_2400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_900</td><td>RI-HWA_TRANSPORTLEIDING_GVK_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_1000</td><td>RI-HWA_TRANSPORTLEIDING_GVK_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_200</td><td>RI-HWA_TRANSPORTLEIDING_GVK_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_700</td><td>RI-HWA_TRANSPORTLEIDING_GVK_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_2000</td><td>RI-HWA_TRANSPORTLEIDING_GVK_2000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_2200</td><td>RI-HWA_TRANSPORTLEIDING_GVK_2200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_1700</td><td>RI-HWA_TRANSPORTLEIDING_GVK_1700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_2900</td><td>RI-HWA_TRANSPORTLEIDING_GVK_2900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_1800</td><td>RI-HWA_TRANSPORTLEIDING_GVK_1800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_400</td><td>RI-HWA_TRANSPORTLEIDING_GVK_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_1200</td><td>RI-HWA_TRANSPORTLEIDING_GVK_1200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_1600</td><td>RI-HWA_TRANSPORTLEIDING_GVK_1600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_300</td><td>RI-HWA_TRANSPORTLEIDING_GVK_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_2500</td><td>RI-HWA_TRANSPORTLEIDING_GVK_2500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_2600</td><td>RI-HWA_TRANSPORTLEIDING_GVK_2600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_800</td><td>RI-HWA_TRANSPORTLEIDING_GVK_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GVK_350</td><td>RI-HWA_TRANSPORTLEIDING_GVK_350</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_EI_7001050</td><td>RI-HWA_TRANSPORTLEIDING_BETON_EI_700 1050</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_EI_9001350</td><td>RI-HWA_TRANSPORTLEIDING_BETON_EI_900 1350</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_EI_400600</td><td>RI-HWA_TRANSPORTLEIDING_BETON_EI_400 600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_EI_250375</td><td>RI-HWA_TRANSPORTLEIDING_BETON_EI_250 375</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_EI_500750</td><td>RI-HWA_TRANSPORTLEIDING_BETON_EI_500 750</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_EI_200300</td><td>RI-HWA_TRANSPORTLEIDING_BETON_EI_200 300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_EI_300450</td><td>RI-HWA_TRANSPORTLEIDING_BETON_EI_300 450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_EI_10001500</td><td>RI-HWA_TRANSPORTLEIDING_BETON_EI_1000 1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_EI_8001200</td><td>RI-HWA_TRANSPORTLEIDING_BETON_EI_800 1200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_EI_600900</td><td>RI-HWA_TRANSPORTLEIDING_BETON_EI_600 900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_1000</td><td>RI-HWA_TRANSPORTLEIDING_BETON_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_300</td><td>RI-HWA_TRANSPORTLEIDING_BETON_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_400</td><td>RI-HWA_TRANSPORTLEIDING_BETON_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_250</td><td>RI-HWA_TRANSPORTLEIDING_BETON_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_1500</td><td>RI-HWA_TRANSPORTLEIDING_BETON_1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_600</td><td>RI-HWA_TRANSPORTLEIDING_BETON_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_500</td><td>RI-HWA_TRANSPORTLEIDING_BETON_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_1250</td><td>RI-HWA_TRANSPORTLEIDING_BETON_1250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_900</td><td>RI-HWA_TRANSPORTLEIDING_BETON_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_2000</td><td>RI-HWA_TRANSPORTLEIDING_BETON_2000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_800</td><td>RI-HWA_TRANSPORTLEIDING_BETON_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_BETON_700</td><td>RI-HWA_TRANSPORTLEIDING_BETON_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GRES_800</td><td>RI-HWA_TRANSPORTLEIDING_GRES_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GRES_700</td><td>RI-HWA_TRANSPORTLEIDING_GRES_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GRES_600</td><td>RI-HWA_TRANSPORTLEIDING_GRES_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GRES_1000</td><td>RI-HWA_TRANSPORTLEIDING_GRES_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GRES_500</td><td>RI-HWA_TRANSPORTLEIDING_GRES_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GRES_900</td><td>RI-HWA_TRANSPORTLEIDING_GRES_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GRES_200</td><td>RI-HWA_TRANSPORTLEIDING_GRES_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GRES_250</td><td>RI-HWA_TRANSPORTLEIDING_GRES_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GRES_300</td><td>RI-HWA_TRANSPORTLEIDING_GRES_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_GRES_400</td><td>RI-HWA_TRANSPORTLEIDING_GRES_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PP_600</td><td>RI-HWA_TRANSPORTLEIDING_PP_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PP_300</td><td>RI-HWA_TRANSPORTLEIDING_PP_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PP_250</td><td>RI-HWA_TRANSPORTLEIDING_PP_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PP_200</td><td>RI-HWA_TRANSPORTLEIDING_PP_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PP_400</td><td>RI-HWA_TRANSPORTLEIDING_PP_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PP_500</td><td>RI-HWA_TRANSPORTLEIDING_PP_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PP_800</td><td>RI-HWA_TRANSPORTLEIDING_PP_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PVC_400</td><td>RI-HWA_TRANSPORTLEIDING_PVC_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PVC_630</td><td>RI-HWA_TRANSPORTLEIDING_PVC_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PVC_200</td><td>RI-HWA_TRANSPORTLEIDING_PVC_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PVC_500</td><td>RI-HWA_TRANSPORTLEIDING_PVC_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PVC_125</td><td>RI-HWA_TRANSPORTLEIDING_PVC_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PVC_315</td><td>RI-HWA_TRANSPORTLEIDING_PVC_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PVC_160</td><td>RI-HWA_TRANSPORTLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PVC_250</td><td>RI-HWA_TRANSPORTLEIDING_PVC_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PE_160</td><td>RI-HWA_TRANSPORTLEIDING_PE_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PE_560</td><td>RI-HWA_TRANSPORTLEIDING_PE_560</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PE_355</td><td>RI-HWA_TRANSPORTLEIDING_PE_355</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PE_630</td><td>RI-HWA_TRANSPORTLEIDING_PE_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PE_500</td><td>RI-HWA_TRANSPORTLEIDING_PE_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PE_250</td><td>RI-HWA_TRANSPORTLEIDING_PE_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PE_315</td><td>RI-HWA_TRANSPORTLEIDING_PE_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PE_125</td><td>RI-HWA_TRANSPORTLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PE_400</td><td>RI-HWA_TRANSPORTLEIDING_PE_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_TRANSPORTLEIDING_PE_450</td><td>RI-HWA_TRANSPORTLEIDING_PE_450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PVC_315</td><td>RI-GWA_TRANSPORTLEIDING_PVC_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PVC_250</td><td>RI-GWA_TRANSPORTLEIDING_PVC_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PVC_500</td><td>RI-GWA_TRANSPORTLEIDING_PVC_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PVC_160</td><td>RI-GWA_TRANSPORTLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PVC_400</td><td>RI-GWA_TRANSPORTLEIDING_PVC_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PVC_125</td><td>RI-GWA_TRANSPORTLEIDING_PVC_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PVC_630</td><td>RI-GWA_TRANSPORTLEIDING_PVC_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PVC_200</td><td>RI-GWA_TRANSPORTLEIDING_PVC_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_EI_250375</td><td>RI-GWA_TRANSPORTLEIDING_BETON_EI_250 375</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_EI_200300</td><td>RI-GWA_TRANSPORTLEIDING_BETON_EI_200 300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_EI_600900</td><td>RI-GWA_TRANSPORTLEIDING_BETON_EI_600 900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_EI_500750</td><td>RI-GWA_TRANSPORTLEIDING_BETON_EI_500 750</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_EI_400600</td><td>RI-GWA_TRANSPORTLEIDING_BETON_EI_400 600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_EI_8001200</td><td>RI-GWA_TRANSPORTLEIDING_BETON_EI_800 1200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_EI_9001350</td><td>RI-GWA_TRANSPORTLEIDING_BETON_EI_900 1350</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_EI_300450</td><td>RI-GWA_TRANSPORTLEIDING_BETON_EI_300 450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_EI_10001500</td><td>RI-GWA_TRANSPORTLEIDING_BETON_EI_1000 1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_EI_7001050</td><td>RI-GWA_TRANSPORTLEIDING_BETON_EI_700 1050</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PE_125</td><td>RI-GWA_TRANSPORTLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PE_250</td><td>RI-GWA_TRANSPORTLEIDING_PE_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PE_160</td><td>RI-GWA_TRANSPORTLEIDING_PE_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PE_500</td><td>RI-GWA_TRANSPORTLEIDING_PE_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PE_560</td><td>RI-GWA_TRANSPORTLEIDING_PE_560</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PE_355</td><td>RI-GWA_TRANSPORTLEIDING_PE_355</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PE_630</td><td>RI-GWA_TRANSPORTLEIDING_PE_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PE_315</td><td>RI-GWA_TRANSPORTLEIDING_PE_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PE_450</td><td>RI-GWA_TRANSPORTLEIDING_PE_450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PE_400</td><td>RI-GWA_TRANSPORTLEIDING_PE_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_500</td><td>RI-GWA_TRANSPORTLEIDING_BETON_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_900</td><td>RI-GWA_TRANSPORTLEIDING_BETON_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_1000</td><td>RI-GWA_TRANSPORTLEIDING_BETON_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_400</td><td>RI-GWA_TRANSPORTLEIDING_BETON_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_600</td><td>RI-GWA_TRANSPORTLEIDING_BETON_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_2000</td><td>RI-GWA_TRANSPORTLEIDING_BETON_2000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_1500</td><td>RI-GWA_TRANSPORTLEIDING_BETON_1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_700</td><td>RI-GWA_TRANSPORTLEIDING_BETON_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_300</td><td>RI-GWA_TRANSPORTLEIDING_BETON_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_250</td><td>RI-GWA_TRANSPORTLEIDING_BETON_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_800</td><td>RI-GWA_TRANSPORTLEIDING_BETON_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_BETON_1250</td><td>RI-GWA_TRANSPORTLEIDING_BETON_1250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PP_250</td><td>RI-GWA_TRANSPORTLEIDING_PP_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PP_600</td><td>RI-GWA_TRANSPORTLEIDING_PP_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PP_200</td><td>RI-GWA_TRANSPORTLEIDING_PP_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PP_300</td><td>RI-GWA_TRANSPORTLEIDING_PP_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PP_800</td><td>RI-GWA_TRANSPORTLEIDING_PP_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PP_500</td><td>RI-GWA_TRANSPORTLEIDING_PP_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_PP_400</td><td>RI-GWA_TRANSPORTLEIDING_PP_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_GRES_250</td><td>RI-GWA_TRANSPORTLEIDING_GRES_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_GRES_800</td><td>RI-GWA_TRANSPORTLEIDING_GRES_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_GRES_600</td><td>RI-GWA_TRANSPORTLEIDING_GRES_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_GRES_700</td><td>RI-GWA_TRANSPORTLEIDING_GRES_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_GRES_1000</td><td>RI-GWA_TRANSPORTLEIDING_GRES_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_GRES_300</td><td>RI-GWA_TRANSPORTLEIDING_GRES_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_GRES_500</td><td>RI-GWA_TRANSPORTLEIDING_GRES_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_GRES_200</td><td>RI-GWA_TRANSPORTLEIDING_GRES_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_GRES_900</td><td>RI-GWA_TRANSPORTLEIDING_GRES_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_TRANSPORTLEIDING_GRES_400</td><td>RI-GWA_TRANSPORTLEIDING_GRES_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PE_630</td><td>RI-DWA_TRANSPORTLEIDING_PE_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PE_400</td><td>RI-DWA_TRANSPORTLEIDING_PE_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PE_125</td><td>RI-DWA_TRANSPORTLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PE_250</td><td>RI-DWA_TRANSPORTLEIDING_PE_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PE_315</td><td>RI-DWA_TRANSPORTLEIDING_PE_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PE_355</td><td>RI-DWA_TRANSPORTLEIDING_PE_355</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PE_560</td><td>RI-DWA_TRANSPORTLEIDING_PE_560</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PE_160</td><td>RI-DWA_TRANSPORTLEIDING_PE_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PE_450</td><td>RI-DWA_TRANSPORTLEIDING_PE_450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PE_500</td><td>RI-DWA_TRANSPORTLEIDING_PE_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_EI_250375</td><td>RI-DWA_TRANSPORTLEIDING_BETON_EI_250 375</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_EI_400600</td><td>RI-DWA_TRANSPORTLEIDING_BETON_EI_400 600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_EI_7001050</td><td>RI-DWA_TRANSPORTLEIDING_BETON_EI_700 1050</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_EI_300450</td><td>RI-DWA_TRANSPORTLEIDING_BETON_EI_300 450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_EI_600900</td><td>RI-DWA_TRANSPORTLEIDING_BETON_EI_600 900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_EI_200300</td><td>RI-DWA_TRANSPORTLEIDING_BETON_EI_200 300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_EI_10001500</td><td>RI-DWA_TRANSPORTLEIDING_BETON_EI_1000 1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_EI_8001200</td><td>RI-DWA_TRANSPORTLEIDING_BETON_EI_800 1200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_EI_500750</td><td>RI-DWA_TRANSPORTLEIDING_BETON_EI_500 750</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_EI_9001350</td><td>RI-DWA_TRANSPORTLEIDING_BETON_EI_900 1350</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_1250</td><td>RI-DWA_TRANSPORTLEIDING_BETON_1250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_800</td><td>RI-DWA_TRANSPORTLEIDING_BETON_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_1000</td><td>RI-DWA_TRANSPORTLEIDING_BETON_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_700</td><td>RI-DWA_TRANSPORTLEIDING_BETON_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_250</td><td>RI-DWA_TRANSPORTLEIDING_BETON_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_500</td><td>RI-DWA_TRANSPORTLEIDING_BETON_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_400</td><td>RI-DWA_TRANSPORTLEIDING_BETON_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_2000</td><td>RI-DWA_TRANSPORTLEIDING_BETON_2000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_300</td><td>RI-DWA_TRANSPORTLEIDING_BETON_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_900</td><td>RI-DWA_TRANSPORTLEIDING_BETON_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_600</td><td>RI-DWA_TRANSPORTLEIDING_BETON_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_BETON_1500</td><td>RI-DWA_TRANSPORTLEIDING_BETON_1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PP_300</td><td>RI-DWA_TRANSPORTLEIDING_PP_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PP_200</td><td>RI-DWA_TRANSPORTLEIDING_PP_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PP_500</td><td>RI-DWA_TRANSPORTLEIDING_PP_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PP_400</td><td>RI-DWA_TRANSPORTLEIDING_PP_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PP_600</td><td>RI-DWA_TRANSPORTLEIDING_PP_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PP_250</td><td>RI-DWA_TRANSPORTLEIDING_PP_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PP_800</td><td>RI-DWA_TRANSPORTLEIDING_PP_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_GRES_800</td><td>RI-DWA_TRANSPORTLEIDING_GRES_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_GRES_500</td><td>RI-DWA_TRANSPORTLEIDING_GRES_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_GRES_300</td><td>RI-DWA_TRANSPORTLEIDING_GRES_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_GRES_250</td><td>RI-DWA_TRANSPORTLEIDING_GRES_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_GRES_200</td><td>RI-DWA_TRANSPORTLEIDING_GRES_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_GRES_400</td><td>RI-DWA_TRANSPORTLEIDING_GRES_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_GRES_1000</td><td>RI-DWA_TRANSPORTLEIDING_GRES_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_GRES_700</td><td>RI-DWA_TRANSPORTLEIDING_GRES_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_GRES_900</td><td>RI-DWA_TRANSPORTLEIDING_GRES_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_GRES_600</td><td>RI-DWA_TRANSPORTLEIDING_GRES_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PVC_315</td><td>RI-DWA_TRANSPORTLEIDING_PVC_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PVC_500</td><td>RI-DWA_TRANSPORTLEIDING_PVC_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PVC_400</td><td>RI-DWA_TRANSPORTLEIDING_PVC_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PVC_200</td><td>RI-DWA_TRANSPORTLEIDING_PVC_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PVC_250</td><td>RI-DWA_TRANSPORTLEIDING_PVC_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PVC_630</td><td>RI-DWA_TRANSPORTLEIDING_PVC_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_TRANSPORTLEIDING_PVC_160</td><td>RI-DWA_TRANSPORTLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_1500</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_250</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_400</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_1000</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_600</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_300</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_900</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_700</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_2000</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_2000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_1250</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_1250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_500</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_800</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PVC_160</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PVC_200</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PVC_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PVC_250</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PVC_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PVC_500</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PVC_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PVC_315</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PVC_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PVC_630</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PVC_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PVC_400</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PVC_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_GRES_500</td><td>RI-DRAINAGE_TRANSPORTLEIDING_GRES_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_GRES_1000</td><td>RI-DRAINAGE_TRANSPORTLEIDING_GRES_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_GRES_250</td><td>RI-DRAINAGE_TRANSPORTLEIDING_GRES_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_GRES_200</td><td>RI-DRAINAGE_TRANSPORTLEIDING_GRES_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_GRES_900</td><td>RI-DRAINAGE_TRANSPORTLEIDING_GRES_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_GRES_300</td><td>RI-DRAINAGE_TRANSPORTLEIDING_GRES_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_GRES_800</td><td>RI-DRAINAGE_TRANSPORTLEIDING_GRES_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_GRES_600</td><td>RI-DRAINAGE_TRANSPORTLEIDING_GRES_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_GRES_700</td><td>RI-DRAINAGE_TRANSPORTLEIDING_GRES_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_GRES_400</td><td>RI-DRAINAGE_TRANSPORTLEIDING_GRES_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_10001500</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_1000 1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_500750</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_500 750</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_400600</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_400 600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_250375</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_250 375</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_600900</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_600 900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_200300</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_200 300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_7001050</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_700 1050</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_300450</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_300 450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_9001350</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_900 1350</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_8001200</td><td>RI-DRAINAGE_TRANSPORTLEIDING_BETON_EI_800 1200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PE_450</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PE_450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PE_400</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PE_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PE_160</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PE_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PE_125</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PE_500</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PE_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PE_315</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PE_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PE_355</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PE_355</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PE_630</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PE_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PE_250</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PE_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PE_560</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PE_560</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PP_600</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PP_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PP_400</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PP_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PP_250</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PP_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PP_500</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PP_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PP_300</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PP_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PP_200</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PP_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_TRANSPORTLEIDING_PP_800</td><td>RI-DRAINAGE_TRANSPORTLEIDING_PP_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_KOLKAANSLUITLEIDING_PVC</td><td>RI-DRAINAGE_KOLKAANSLUITLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_KOLKAANSLUITLEIDING_PE</td><td>RI-DRAINAGE_KOLKAANSLUITLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_KOLKAANSLUITLEIDING_PE</td><td>RI-ITR_KOLKAANSLUITLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_KOLKAANSLUITLEIDING_PVC</td><td>RI-ITR_KOLKAANSLUITLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_KOLKAANSLUITLEIDING_PVC</td><td>RI-HWA_KOLKAANSLUITLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_KOLKAANSLUITLEIDING_PE</td><td>RI-HWA_KOLKAANSLUITLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_KOLKAANSLUITLEIDING_PE</td><td>RI-DWA_KOLKAANSLUITLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_KOLKAANSLUITLEIDING_PVC</td><td>RI-DWA_KOLKAANSLUITLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_KOLKAANSLUITLEIDING_PE</td><td>RI-GWA_KOLKAANSLUITLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_KOLKAANSLUITLEIDING_PVC</td><td>RI-GWA_KOLKAANSLUITLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_KOLKAANSLUITLEIDING_PE</td><td>RI-OVERIG_KOLKAANSLUITLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_KOLKAANSLUITLEIDING_PVC</td><td>RI-OVERIG_KOLKAANSLUITLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_PERCEELAANSLUITLEIDING_PE</td><td>RI-ITR_PERCEELAANSLUITLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_PERCEELAANSLUITLEIDING_PVC</td><td>RI-ITR_PERCEELAANSLUITLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_PVC</td><td>RI-HWA_PERCEELAANSLUITLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_PE</td><td>RI-HWA_PERCEELAANSLUITLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_PP</td><td>RI-HWA_PERCEELAANSLUITLEIDING_PP</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_GRES</td><td>RI-HWA_PERCEELAANSLUITLEIDING_GRES</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_PERCEELAANSLUITLEIDING_PP</td><td>RI-OVERIG_PERCEELAANSLUITLEIDING_PP</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_PERCEELAANSLUITLEIDING_PE</td><td>RI-OVERIG_PERCEELAANSLUITLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_PERCEELAANSLUITLEIDING_PVC</td><td>RI-OVERIG_PERCEELAANSLUITLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_PERCEELAANSLUITLEIDING_PVC</td><td>RI-DRAINAGE_PERCEELAANSLUITLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_PERCEELAANSLUITLEIDING_PE</td><td>RI-DRAINAGE_PERCEELAANSLUITLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_PERCEELAANSLUITLEIDING_PP</td><td>RI-DRAINAGE_PERCEELAANSLUITLEIDING_PP</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_PE</td><td>RI-DWA_PERCEELAANSLUITLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_PP</td><td>RI-DWA_PERCEELAANSLUITLEIDING_PP</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_GRES</td><td>RI-DWA_PERCEELAANSLUITLEIDING_GRES</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_PVC</td><td>RI-DWA_PERCEELAANSLUITLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_PERCEELAANSLUITLEIDING_GRES</td><td>RI-GWA_PERCEELAANSLUITLEIDING_GRES</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_PERCEELAANSLUITLEIDING_PVC</td><td>RI-GWA_PERCEELAANSLUITLEIDING_PVC</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_PERCEELAANSLUITLEIDING_PE</td><td>RI-GWA_PERCEELAANSLUITLEIDING_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PP_200</td><td>RI-DWA_RIOOLLEIDING_PP_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PP_300</td><td>RI-DWA_RIOOLLEIDING_PP_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PP_800</td><td>RI-DWA_RIOOLLEIDING_PP_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PP_400</td><td>RI-DWA_RIOOLLEIDING_PP_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PP_500</td><td>RI-DWA_RIOOLLEIDING_PP_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PP_250</td><td>RI-DWA_RIOOLLEIDING_PP_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PP_600</td><td>RI-DWA_RIOOLLEIDING_PP_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_800</td><td>RI-DWA_RIOOLLEIDING_BETON_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_1250</td><td>RI-DWA_RIOOLLEIDING_BETON_1250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_2000</td><td>RI-DWA_RIOOLLEIDING_BETON_2000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_1000</td><td>RI-DWA_RIOOLLEIDING_BETON_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_600</td><td>RI-DWA_RIOOLLEIDING_BETON_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_900</td><td>RI-DWA_RIOOLLEIDING_BETON_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_500</td><td>RI-DWA_RIOOLLEIDING_BETON_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_250</td><td>RI-DWA_RIOOLLEIDING_BETON_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_700</td><td>RI-DWA_RIOOLLEIDING_BETON_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_300</td><td>RI-DWA_RIOOLLEIDING_BETON_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_1500</td><td>RI-DWA_RIOOLLEIDING_BETON_1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_400</td><td>RI-DWA_RIOOLLEIDING_BETON_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PVC_250</td><td>RI-DWA_RIOOLLEIDING_PVC_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PVC_160</td><td>RI-DWA_RIOOLLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PVC_200</td><td>RI-DWA_RIOOLLEIDING_PVC_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PVC_315</td><td>RI-DWA_RIOOLLEIDING_PVC_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PVC_500</td><td>RI-DWA_RIOOLLEIDING_PVC_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PVC_400</td><td>RI-DWA_RIOOLLEIDING_PVC_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PVC_630</td><td>RI-DWA_RIOOLLEIDING_PVC_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_EI_8001200</td><td>RI-DWA_RIOOLLEIDING_BETON_EI_800 1200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_EI_500750</td><td>RI-DWA_RIOOLLEIDING_BETON_EI_500 750</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_EI_250375</td><td>RI-DWA_RIOOLLEIDING_BETON_EI_250 375</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_EI_300450</td><td>RI-DWA_RIOOLLEIDING_BETON_EI_300 450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_EI_9001350</td><td>RI-DWA_RIOOLLEIDING_BETON_EI_900 1350</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_EI_400600</td><td>RI-DWA_RIOOLLEIDING_BETON_EI_400 600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_EI_200300</td><td>RI-DWA_RIOOLLEIDING_BETON_EI_200 300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_EI_600900</td><td>RI-DWA_RIOOLLEIDING_BETON_EI_600 900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_EI_7001050</td><td>RI-DWA_RIOOLLEIDING_BETON_EI_700 1050</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_BETON_EI_10001500</td><td>RI-DWA_RIOOLLEIDING_BETON_EI_1000 1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_GRES_600</td><td>RI-DWA_RIOOLLEIDING_GRES_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_GRES_250</td><td>RI-DWA_RIOOLLEIDING_GRES_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_GRES_400</td><td>RI-DWA_RIOOLLEIDING_GRES_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_GRES_900</td><td>RI-DWA_RIOOLLEIDING_GRES_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_GRES_300</td><td>RI-DWA_RIOOLLEIDING_GRES_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_GRES_200</td><td>RI-DWA_RIOOLLEIDING_GRES_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_GRES_500</td><td>RI-DWA_RIOOLLEIDING_GRES_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_GRES_800</td><td>RI-DWA_RIOOLLEIDING_GRES_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_GRES_700</td><td>RI-DWA_RIOOLLEIDING_GRES_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_GRES_1000</td><td>RI-DWA_RIOOLLEIDING_GRES_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PE_560</td><td>RI-DWA_RIOOLLEIDING_PE_560</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PE_250</td><td>RI-DWA_RIOOLLEIDING_PE_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PE_630</td><td>RI-DWA_RIOOLLEIDING_PE_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PE_400</td><td>RI-DWA_RIOOLLEIDING_PE_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PE_125</td><td>RI-DWA_RIOOLLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PE_160</td><td>RI-DWA_RIOOLLEIDING_PE_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PE_355</td><td>RI-DWA_RIOOLLEIDING_PE_355</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PE_315</td><td>RI-DWA_RIOOLLEIDING_PE_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PE_450</td><td>RI-DWA_RIOOLLEIDING_PE_450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLLEIDING_PE_500</td><td>RI-DWA_RIOOLLEIDING_PE_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_ZINKER</td><td>RI-HWA_ZINKER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_ZINKER</td><td>RI-OVERIG_ZINKER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_ZINKER</td><td>RI-GWA_ZINKER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-PERSLEIDING_ZINKER</td><td>RI-PERSLEIDING_ZINKER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_ZINKER</td><td>RI-ITR_ZINKER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_BLUSRIOOL</td><td>RI-OVERIG_BLUSRIOOL</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_STUWLEIDING</td><td>RI-GWA_STUWLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_STUWLEIDING</td><td>RI-ITR_STUWLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_DUIKER_STUWLEIDING</td><td>RI-OVERIG_DUIKER_STUWLEIDING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_250</td><td>RI-HWA_RIOOLLEIDING_BETON_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_2000</td><td>RI-HWA_RIOOLLEIDING_BETON_2000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_1000</td><td>RI-HWA_RIOOLLEIDING_BETON_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_600</td><td>RI-HWA_RIOOLLEIDING_BETON_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_700</td><td>RI-HWA_RIOOLLEIDING_BETON_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_900</td><td>RI-HWA_RIOOLLEIDING_BETON_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_1250</td><td>RI-HWA_RIOOLLEIDING_BETON_1250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_500</td><td>RI-HWA_RIOOLLEIDING_BETON_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_1500</td><td>RI-HWA_RIOOLLEIDING_BETON_1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_400</td><td>RI-HWA_RIOOLLEIDING_BETON_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_300</td><td>RI-HWA_RIOOLLEIDING_BETON_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_800</td><td>RI-HWA_RIOOLLEIDING_BETON_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_250</td><td>RI-HWA_RIOOLLEIDING_GVK_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_300</td><td>RI-HWA_RIOOLLEIDING_GVK_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_500</td><td>RI-HWA_RIOOLLEIDING_GVK_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_2500</td><td>RI-HWA_RIOOLLEIDING_GVK_2500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_1100</td><td>RI-HWA_RIOOLLEIDING_GVK_1100</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_200</td><td>RI-HWA_RIOOLLEIDING_GVK_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_2400</td><td>RI-HWA_RIOOLLEIDING_GVK_2400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_2200</td><td>RI-HWA_RIOOLLEIDING_GVK_2200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_2700</td><td>RI-HWA_RIOOLLEIDING_GVK_2700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_700</td><td>RI-HWA_RIOOLLEIDING_GVK_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_900</td><td>RI-HWA_RIOOLLEIDING_GVK_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_1000</td><td>RI-HWA_RIOOLLEIDING_GVK_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_800</td><td>RI-HWA_RIOOLLEIDING_GVK_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_350</td><td>RI-HWA_RIOOLLEIDING_GVK_350</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_1700</td><td>RI-HWA_RIOOLLEIDING_GVK_1700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_150</td><td>RI-HWA_RIOOLLEIDING_GVK_150</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_1500</td><td>RI-HWA_RIOOLLEIDING_GVK_1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_1200</td><td>RI-HWA_RIOOLLEIDING_GVK_1200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_400</td><td>RI-HWA_RIOOLLEIDING_GVK_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_1400</td><td>RI-HWA_RIOOLLEIDING_GVK_1400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_2000</td><td>RI-HWA_RIOOLLEIDING_GVK_2000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_1600</td><td>RI-HWA_RIOOLLEIDING_GVK_1600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_2600</td><td>RI-HWA_RIOOLLEIDING_GVK_2600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_1800</td><td>RI-HWA_RIOOLLEIDING_GVK_1800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_600</td><td>RI-HWA_RIOOLLEIDING_GVK_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GVK_2900</td><td>RI-HWA_RIOOLLEIDING_GVK_2900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_EI_9001350</td><td>RI-HWA_RIOOLLEIDING_BETON_EI_900 1350</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_EI_200300</td><td>RI-HWA_RIOOLLEIDING_BETON_EI_200 300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_EI_10001500</td><td>RI-HWA_RIOOLLEIDING_BETON_EI_1000 1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_EI_8001200</td><td>RI-HWA_RIOOLLEIDING_BETON_EI_800 1200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_EI_250375</td><td>RI-HWA_RIOOLLEIDING_BETON_EI_250 375</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_EI_500750</td><td>RI-HWA_RIOOLLEIDING_BETON_EI_500 750</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_EI_400600</td><td>RI-HWA_RIOOLLEIDING_BETON_EI_400 600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_EI_600900</td><td>RI-HWA_RIOOLLEIDING_BETON_EI_600 900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_EI_7001050</td><td>RI-HWA_RIOOLLEIDING_BETON_EI_700 1050</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_BETON_EI_300450</td><td>RI-HWA_RIOOLLEIDING_BETON_EI_300 450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GRES_300</td><td>RI-HWA_RIOOLLEIDING_GRES_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GRES_1000</td><td>RI-HWA_RIOOLLEIDING_GRES_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GRES_400</td><td>RI-HWA_RIOOLLEIDING_GRES_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GRES_900</td><td>RI-HWA_RIOOLLEIDING_GRES_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GRES_500</td><td>RI-HWA_RIOOLLEIDING_GRES_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GRES_800</td><td>RI-HWA_RIOOLLEIDING_GRES_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GRES_250</td><td>RI-HWA_RIOOLLEIDING_GRES_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GRES_700</td><td>RI-HWA_RIOOLLEIDING_GRES_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GRES_600</td><td>RI-HWA_RIOOLLEIDING_GRES_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_GRES_200</td><td>RI-HWA_RIOOLLEIDING_GRES_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PVC_125</td><td>RI-HWA_RIOOLLEIDING_PVC_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PVC_630</td><td>RI-HWA_RIOOLLEIDING_PVC_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PVC_160</td><td>RI-HWA_RIOOLLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PVC_200</td><td>RI-HWA_RIOOLLEIDING_PVC_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PVC_250</td><td>RI-HWA_RIOOLLEIDING_PVC_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PVC_315</td><td>RI-HWA_RIOOLLEIDING_PVC_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PVC_400</td><td>RI-HWA_RIOOLLEIDING_PVC_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PVC_500</td><td>RI-HWA_RIOOLLEIDING_PVC_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PE_450</td><td>RI-HWA_RIOOLLEIDING_PE_450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PE_160</td><td>RI-HWA_RIOOLLEIDING_PE_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PE_250</td><td>RI-HWA_RIOOLLEIDING_PE_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PE_125</td><td>RI-HWA_RIOOLLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PE_315</td><td>RI-HWA_RIOOLLEIDING_PE_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PE_560</td><td>RI-HWA_RIOOLLEIDING_PE_560</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PE_400</td><td>RI-HWA_RIOOLLEIDING_PE_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PE_500</td><td>RI-HWA_RIOOLLEIDING_PE_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PE_630</td><td>RI-HWA_RIOOLLEIDING_PE_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PE_355</td><td>RI-HWA_RIOOLLEIDING_PE_355</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PP_250</td><td>RI-HWA_RIOOLLEIDING_PP_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PP_500</td><td>RI-HWA_RIOOLLEIDING_PP_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PP_200</td><td>RI-HWA_RIOOLLEIDING_PP_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PP_400</td><td>RI-HWA_RIOOLLEIDING_PP_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PP_600</td><td>RI-HWA_RIOOLLEIDING_PP_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PP_300</td><td>RI-HWA_RIOOLLEIDING_PP_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLLEIDING_PP_800</td><td>RI-HWA_RIOOLLEIDING_PP_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_1000</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_700</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_800</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_400</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_1250</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_1250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_900</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_600</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_1500</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_300</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_250</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_2000</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_2000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_500</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PP_200</td><td>RI-DRAINAGE_RIOOLLEIDING_PP_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PP_400</td><td>RI-DRAINAGE_RIOOLLEIDING_PP_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PP_500</td><td>RI-DRAINAGE_RIOOLLEIDING_PP_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PP_800</td><td>RI-DRAINAGE_RIOOLLEIDING_PP_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PP_250</td><td>RI-DRAINAGE_RIOOLLEIDING_PP_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PP_300</td><td>RI-DRAINAGE_RIOOLLEIDING_PP_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PP_600</td><td>RI-DRAINAGE_RIOOLLEIDING_PP_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PVC_250</td><td>RI-DRAINAGE_RIOOLLEIDING_PVC_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PVC_400</td><td>RI-DRAINAGE_RIOOLLEIDING_PVC_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PVC_500</td><td>RI-DRAINAGE_RIOOLLEIDING_PVC_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PVC_160</td><td>RI-DRAINAGE_RIOOLLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PVC_200</td><td>RI-DRAINAGE_RIOOLLEIDING_PVC_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PVC_630</td><td>RI-DRAINAGE_RIOOLLEIDING_PVC_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PVC_315</td><td>RI-DRAINAGE_RIOOLLEIDING_PVC_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_EI_600900</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_EI_600 900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_EI_250375</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_EI_250 375</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_EI_500750</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_EI_500 750</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_EI_8001200</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_EI_800 1200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_EI_9001350</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_EI_900 1350</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_EI_10001500</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_EI_1000 1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_EI_7001050</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_EI_700 1050</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_EI_200300</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_EI_200 300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_EI_300450</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_EI_300 450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_BETON_EI_400600</td><td>RI-DRAINAGE_RIOOLLEIDING_BETON_EI_400 600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PE_355</td><td>RI-DRAINAGE_RIOOLLEIDING_PE_355</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PE_560</td><td>RI-DRAINAGE_RIOOLLEIDING_PE_560</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PE_125</td><td>RI-DRAINAGE_RIOOLLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PE_500</td><td>RI-DRAINAGE_RIOOLLEIDING_PE_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PE_160</td><td>RI-DRAINAGE_RIOOLLEIDING_PE_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PE_450</td><td>RI-DRAINAGE_RIOOLLEIDING_PE_450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PE_400</td><td>RI-DRAINAGE_RIOOLLEIDING_PE_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PE_315</td><td>RI-DRAINAGE_RIOOLLEIDING_PE_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_PE_630</td><td>RI-DRAINAGE_RIOOLLEIDING_PE_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_GRES_600</td><td>RI-DRAINAGE_RIOOLLEIDING_GRES_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_GRES_900</td><td>RI-DRAINAGE_RIOOLLEIDING_GRES_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_GRES_800</td><td>RI-DRAINAGE_RIOOLLEIDING_GRES_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_GRES_300</td><td>RI-DRAINAGE_RIOOLLEIDING_GRES_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_GRES_1000</td><td>RI-DRAINAGE_RIOOLLEIDING_GRES_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_GRES_200</td><td>RI-DRAINAGE_RIOOLLEIDING_GRES_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_GRES_500</td><td>RI-DRAINAGE_RIOOLLEIDING_GRES_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_GRES_400</td><td>RI-DRAINAGE_RIOOLLEIDING_GRES_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_GRES_700</td><td>RI-DRAINAGE_RIOOLLEIDING_GRES_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLLEIDING_GRES_250</td><td>RI-DRAINAGE_RIOOLLEIDING_GRES_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_1500</td><td>RI-GWA_RIOOLLEIDING_BETON_1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_900</td><td>RI-GWA_RIOOLLEIDING_BETON_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_2000</td><td>RI-GWA_RIOOLLEIDING_BETON_2000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_300</td><td>RI-GWA_RIOOLLEIDING_BETON_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_400</td><td>RI-GWA_RIOOLLEIDING_BETON_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_800</td><td>RI-GWA_RIOOLLEIDING_BETON_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_1000</td><td>RI-GWA_RIOOLLEIDING_BETON_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_250</td><td>RI-GWA_RIOOLLEIDING_BETON_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_1250</td><td>RI-GWA_RIOOLLEIDING_BETON_1250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_500</td><td>RI-GWA_RIOOLLEIDING_BETON_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_700</td><td>RI-GWA_RIOOLLEIDING_BETON_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_600</td><td>RI-GWA_RIOOLLEIDING_BETON_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PP_800</td><td>RI-GWA_RIOOLLEIDING_PP_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PP_250</td><td>RI-GWA_RIOOLLEIDING_PP_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PP_200</td><td>RI-GWA_RIOOLLEIDING_PP_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PP_400</td><td>RI-GWA_RIOOLLEIDING_PP_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PP_600</td><td>RI-GWA_RIOOLLEIDING_PP_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PP_500</td><td>RI-GWA_RIOOLLEIDING_PP_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PP_300</td><td>RI-GWA_RIOOLLEIDING_PP_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PVC_500</td><td>RI-GWA_RIOOLLEIDING_PVC_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PVC_630</td><td>RI-GWA_RIOOLLEIDING_PVC_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PVC_160</td><td>RI-GWA_RIOOLLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PVC_400</td><td>RI-GWA_RIOOLLEIDING_PVC_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PVC_315</td><td>RI-GWA_RIOOLLEIDING_PVC_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PVC_250</td><td>RI-GWA_RIOOLLEIDING_PVC_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PVC_200</td><td>RI-GWA_RIOOLLEIDING_PVC_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_GRES_900</td><td>RI-GWA_RIOOLLEIDING_GRES_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_GRES_400</td><td>RI-GWA_RIOOLLEIDING_GRES_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_GRES_300</td><td>RI-GWA_RIOOLLEIDING_GRES_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_GRES_200</td><td>RI-GWA_RIOOLLEIDING_GRES_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_GRES_250</td><td>RI-GWA_RIOOLLEIDING_GRES_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_GRES_600</td><td>RI-GWA_RIOOLLEIDING_GRES_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_GRES_500</td><td>RI-GWA_RIOOLLEIDING_GRES_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_GRES_700</td><td>RI-GWA_RIOOLLEIDING_GRES_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_GRES_800</td><td>RI-GWA_RIOOLLEIDING_GRES_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_GRES_1000</td><td>RI-GWA_RIOOLLEIDING_GRES_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PE_450</td><td>RI-GWA_RIOOLLEIDING_PE_450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PE_630</td><td>RI-GWA_RIOOLLEIDING_PE_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PE_125</td><td>RI-GWA_RIOOLLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PE_560</td><td>RI-GWA_RIOOLLEIDING_PE_560</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PE_315</td><td>RI-GWA_RIOOLLEIDING_PE_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PE_500</td><td>RI-GWA_RIOOLLEIDING_PE_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PE_355</td><td>RI-GWA_RIOOLLEIDING_PE_355</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PE_400</td><td>RI-GWA_RIOOLLEIDING_PE_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_PE_160</td><td>RI-GWA_RIOOLLEIDING_PE_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_EI_400600</td><td>RI-GWA_RIOOLLEIDING_BETON_EI_400 600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_EI_300450</td><td>RI-GWA_RIOOLLEIDING_BETON_EI_300 450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_EI_9001350</td><td>RI-GWA_RIOOLLEIDING_BETON_EI_900 1350</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_EI_250375</td><td>RI-GWA_RIOOLLEIDING_BETON_EI_250 375</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_EI_7001050</td><td>RI-GWA_RIOOLLEIDING_BETON_EI_700 1050</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_EI_600900</td><td>RI-GWA_RIOOLLEIDING_BETON_EI_600 900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_EI_200300</td><td>RI-GWA_RIOOLLEIDING_BETON_EI_200 300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_EI_500750</td><td>RI-GWA_RIOOLLEIDING_BETON_EI_500 750</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_EI_8001200</td><td>RI-GWA_RIOOLLEIDING_BETON_EI_800 1200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLLEIDING_BETON_EI_10001500</td><td>RI-GWA_RIOOLLEIDING_BETON_EI_1000 1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_BETON_900</td><td>RI-ITR_RIOOLLEIDING_BETON_900</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_BETON_250</td><td>RI-ITR_RIOOLLEIDING_BETON_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_BETON_1500</td><td>RI-ITR_RIOOLLEIDING_BETON_1500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_BETON_300</td><td>RI-ITR_RIOOLLEIDING_BETON_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_BETON_400</td><td>RI-ITR_RIOOLLEIDING_BETON_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_BETON_1250</td><td>RI-ITR_RIOOLLEIDING_BETON_1250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_BETON_500</td><td>RI-ITR_RIOOLLEIDING_BETON_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_BETON_1000</td><td>RI-ITR_RIOOLLEIDING_BETON_1000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_BETON_2000</td><td>RI-ITR_RIOOLLEIDING_BETON_2000</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_BETON_600</td><td>RI-ITR_RIOOLLEIDING_BETON_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_BETON_700</td><td>RI-ITR_RIOOLLEIDING_BETON_700</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_BETON_800</td><td>RI-ITR_RIOOLLEIDING_BETON_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PVC_315</td><td>RI-ITR_RIOOLLEIDING_PVC_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PVC_500</td><td>RI-ITR_RIOOLLEIDING_PVC_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PVC_160</td><td>RI-ITR_RIOOLLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PVC_250</td><td>RI-ITR_RIOOLLEIDING_PVC_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PVC_200</td><td>RI-ITR_RIOOLLEIDING_PVC_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PVC_630</td><td>RI-ITR_RIOOLLEIDING_PVC_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PVC_400</td><td>RI-ITR_RIOOLLEIDING_PVC_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PP_300</td><td>RI-ITR_RIOOLLEIDING_PP_300</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PP_400</td><td>RI-ITR_RIOOLLEIDING_PP_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PP_600</td><td>RI-ITR_RIOOLLEIDING_PP_600</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PP_500</td><td>RI-ITR_RIOOLLEIDING_PP_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PP_250</td><td>RI-ITR_RIOOLLEIDING_PP_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PP_200</td><td>RI-ITR_RIOOLLEIDING_PP_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PP_800</td><td>RI-ITR_RIOOLLEIDING_PP_800</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PE_315</td><td>RI-ITR_RIOOLLEIDING_PE_315</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PE_125</td><td>RI-ITR_RIOOLLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PE_560</td><td>RI-ITR_RIOOLLEIDING_PE_560</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PE_355</td><td>RI-ITR_RIOOLLEIDING_PE_355</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PE_450</td><td>RI-ITR_RIOOLLEIDING_PE_450</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PE_160</td><td>RI-ITR_RIOOLLEIDING_PE_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PE_630</td><td>RI-ITR_RIOOLLEIDING_PE_630</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PE_500</td><td>RI-ITR_RIOOLLEIDING_PE_500</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PE_400</td><td>RI-ITR_RIOOLLEIDING_PE_400</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLLEIDING_PE_250</td><td>RI-ITR_RIOOLLEIDING_PE_250</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_DRAIN_PP_125</td><td>RI-DRAINAGE_DRAIN_PP_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_DRAIN_PP_100</td><td>RI-DRAINAGE_DRAIN_PP_100</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_DRAIN_PP_200</td><td>RI-DRAINAGE_DRAIN_PP_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_DRAIN_PP_65</td><td>RI-DRAINAGE_DRAIN_PP_65</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_DRAIN_PP_80</td><td>RI-DRAINAGE_DRAIN_PP_80</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_DRAIN_PP_160</td><td>RI-DRAINAGE_DRAIN_PP_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_DRAIN_PVC_200</td><td>RI-DRAINAGE_DRAIN_PVC_200</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_DRAIN_PVC_100</td><td>RI-DRAINAGE_DRAIN_PVC_100</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_DRAIN_PVC_125</td><td>RI-DRAINAGE_DRAIN_PVC_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_DRAIN_PVC_80</td><td>RI-DRAINAGE_DRAIN_PVC_80</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_DRAIN_PVC_160</td><td>RI-DRAINAGE_DRAIN_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_DRAIN_PVC_65</td><td>RI-DRAINAGE_DRAIN_PVC_65</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_AANSLUITPUT_ONTSTOPPINGSPUT_PE</td><td>RI-HWA_AANSLUITPUT_ONTSTOPPINGSPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_AANSLUITPUT_ONTSTOPPINGSPUT_BETON</td><td>RI-HWA_AANSLUITPUT_ONTSTOPPINGSPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_AANSLUITPUT_ONTSTOPPINGSPUT_PE</td><td>RI-OVERIG_AANSLUITPUT_ONTSTOPPINGSPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_AANSLUITPUT_ONTSTOPPINGSPUT_BETON</td><td>RI-OVERIG_AANSLUITPUT_ONTSTOPPINGSPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_AANSLUITPUT_ONTSTOPPINGSPUT_PE</td><td>RI-GWA_AANSLUITPUT_ONTSTOPPINGSPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_AANSLUITPUT_ONTSTOPPINGSPUT_BETON</td><td>RI-GWA_AANSLUITPUT_ONTSTOPPINGSPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_AANSLUITPUT_ONTSTOPPINGSPUT_BETON</td><td>RI-DRAINAGE_AANSLUITPUT_ONTSTOPPINGSPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_AANSLUITPUT_ONTSTOPPINGSPUT_PE</td><td>RI-DRAINAGE_AANSLUITPUT_ONTSTOPPINGSPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_AANSLUITPUT_ONTSTOPPINGSPUT_PE</td><td>RI-DWA_AANSLUITPUT_ONTSTOPPINGSPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_AANSLUITPUT_ONTSTOPPINGSPUT_BETON</td><td>RI-DWA_AANSLUITPUT_ONTSTOPPINGSPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_AANSLUITPUT_ONTSTOPPINGSPUT_PE</td><td>RI-ITR_AANSLUITPUT_ONTSTOPPINGSPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_AANSLUITPUT_ONTSTOPPINGSPUT_BETON</td><td>RI-ITR_AANSLUITPUT_ONTSTOPPINGSPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLPUT_DOORSPUITPUT_PE</td><td>RI-DRAINAGE_RIOOLPUT_DOORSPUITPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLPUT_DOORSPUITPUT_BETON</td><td>RI-DRAINAGE_RIOOLPUT_DOORSPUITPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_STUWPUT_PE</td><td>RI-HWA_RIOOLPUT_STUWPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_STUWPUT_BETON</td><td>RI-HWA_RIOOLPUT_STUWPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_STUWPUT_PE</td><td>RI-DWA_RIOOLPUT_STUWPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_STUWPUT_BETON</td><td>RI-DWA_RIOOLPUT_STUWPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_STUWPUT_PE</td><td>RI-GWA_RIOOLPUT_STUWPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_STUWPUT_BETON</td><td>RI-GWA_RIOOLPUT_STUWPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_STUWPUT_PE</td><td>RI-ITR_RIOOLPUT_STUWPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_STUWPUT_BETON</td><td>RI-ITR_RIOOLPUT_STUWPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_POMPPUT_BETON</td><td>RI-DWA_RIOOLPUT_POMPPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_POMPPUT_PE</td><td>RI-DWA_RIOOLPUT_POMPPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_POMPPUT_BETON</td><td>RI-GWA_RIOOLPUT_POMPPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_POMPPUT_PE</td><td>RI-GWA_RIOOLPUT_POMPPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_POMPPUT_PE</td><td>RI-HWA_RIOOLPUT_POMPPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_POMPPUT_BETON</td><td>RI-HWA_RIOOLPUT_POMPPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_POMPPUT_BETON</td><td>RI-ITR_RIOOLPUT_POMPPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_POMPPUT_PE</td><td>RI-ITR_RIOOLPUT_POMPPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_INSPECTIEPUT_PE</td><td>RI-ITR_RIOOLPUT_INSPECTIEPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_INSPECTIEPUT_BETON</td><td>RI-ITR_RIOOLPUT_INSPECTIEPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_INSPECTIEPUT_BETON</td><td>RI-DWA_RIOOLPUT_INSPECTIEPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_INSPECTIEPUT_PE</td><td>RI-DWA_RIOOLPUT_INSPECTIEPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_INSPECTIEPUT_PE</td><td>RI-GWA_RIOOLPUT_INSPECTIEPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_INSPECTIEPUT_BETON</td><td>RI-GWA_RIOOLPUT_INSPECTIEPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLPUT_INSPECTIEPUT_BETON</td><td>RI-DRAINAGE_RIOOLPUT_INSPECTIEPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_RIOOLPUT_INSPECTIEPUT_PE</td><td>RI-DRAINAGE_RIOOLPUT_INSPECTIEPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_INSPECTIEPUT_PE</td><td>RI-HWA_RIOOLPUT_INSPECTIEPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_INSPECTIEPUT_BETON</td><td>RI-HWA_RIOOLPUT_INSPECTIEPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_INSPECTIEPUT_REINIGENDEPUT</td><td>RI-DWA_RIOOLPUT_INSPECTIEPUT_REINIGENDEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_INSPECTIEPUT_REINIGENDEPUT</td><td>RI-HWA_RIOOLPUT_INSPECTIEPUT_REINIGENDEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_INSPECTIEPUT_REINIGENDEPUT</td><td>RI-GWA_RIOOLPUT_INSPECTIEPUT_REINIGENDEPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_INSPECTIEPUT_HONDENHOKPUT</td><td>RI-HWA_RIOOLPUT_INSPECTIEPUT_HONDENHOKPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_INSPECTIEPUT_HONDENHOKPUT</td><td>RI-DWA_RIOOLPUT_INSPECTIEPUT_HONDENHOKPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_HONDENHOKPUT</td><td>RI-ITR_RIOOLPUT_HONDENHOKPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_INSPECTIEPUT_HONDENHOKPUT</td><td>RI-GWA_RIOOLPUT_INSPECTIEPUT_HONDENHOKPUT</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_OVERSTORTPUT_BETON</td><td>RI-ITR_RIOOLPUT_OVERSTORTPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_OVERSTORTPUT_PE</td><td>RI-ITR_RIOOLPUT_OVERSTORTPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_OVERSTORTPUT_PE</td><td>RI-DWA_RIOOLPUT_OVERSTORTPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_OVERSTORTPUT_BETON</td><td>RI-DWA_RIOOLPUT_OVERSTORTPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_OVERSTORTPUT_BETON</td><td>RI-HWA_RIOOLPUT_OVERSTORTPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_OVERSTORTPUT_PE</td><td>RI-HWA_RIOOLPUT_OVERSTORTPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_OVERSTORTPUT_BETON</td><td>RI-GWA_RIOOLPUT_OVERSTORTPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_OVERSTORTPUT_PE</td><td>RI-GWA_RIOOLPUT_OVERSTORTPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_VALPUT_PE</td><td>RI-HWA_RIOOLPUT_VALPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_VALPUT_BETON</td><td>RI-HWA_RIOOLPUT_VALPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_VALPUT_BETON</td><td>RI-ITR_RIOOLPUT_VALPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_VALPUT_PE</td><td>RI-ITR_RIOOLPUT_VALPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_VALPUT_BETON</td><td>RI-DWA_RIOOLPUT_VALPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_VALPUT_PE</td><td>RI-DWA_RIOOLPUT_VALPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_VALPUT_PE</td><td>RI-GWA_RIOOLPUT_VALPUT_PE</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_VALPUT_BETON</td><td>RI-GWA_RIOOLPUT_VALPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RETENTIE_WADI_CULTUURLIJK</td><td>RI-ITR_RETENTIE_WADI_CULTUURLIJK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RETENTIE_WADI_NATUURLIJK</td><td>RI-ITR_RETENTIE_WADI_NATUURLIJK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_LOZINGSPUNT_BODEM</td><td>RI-GWA_LOZINGSPUNT_BODEM</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_LOZINGSPUNT_OPPERVLAKTEWATER</td><td>RI-GWA_LOZINGSPUNT_OPPERVLAKTEWATER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_KOLKAANSLUITLEIDING_PVC_160</td><td>RI-DRAINAGE_KOLKAANSLUITLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_KOLKAANSLUITLEIDING_PVC_125</td><td>RI-DRAINAGE_KOLKAANSLUITLEIDING_PVC_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_KOLKAANSLUITLEIDING_PVC_110</td><td>RI-DRAINAGE_KOLKAANSLUITLEIDING_PVC_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_KOLKAANSLUITLEIDING_PE_110</td><td>RI-DRAINAGE_KOLKAANSLUITLEIDING_PE_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_KOLKAANSLUITLEIDING_PE_160</td><td>RI-DRAINAGE_KOLKAANSLUITLEIDING_PE_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_KOLKAANSLUITLEIDING_PE_125</td><td>RI-DRAINAGE_KOLKAANSLUITLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_KOLKAANSLUITLEIDING_PE_125</td><td>RI-ITR_KOLKAANSLUITLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_KOLKAANSLUITLEIDING_PE_160</td><td>RI-ITR_KOLKAANSLUITLEIDING_PE_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_KOLKAANSLUITLEIDING_PE_110</td><td>RI-ITR_KOLKAANSLUITLEIDING_PE_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_KOLKAANSLUITLEIDING_PVC_110</td><td>RI-ITR_KOLKAANSLUITLEIDING_PVC_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_KOLKAANSLUITLEIDING_PVC_160</td><td>RI-ITR_KOLKAANSLUITLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_KOLKAANSLUITLEIDING_PVC_125</td><td>RI-ITR_KOLKAANSLUITLEIDING_PVC_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_KOLKAANSLUITLEIDING_PVC_125</td><td>RI-HWA_KOLKAANSLUITLEIDING_PVC_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_KOLKAANSLUITLEIDING_PVC_160</td><td>RI-HWA_KOLKAANSLUITLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_KOLKAANSLUITLEIDING_PVC_110</td><td>RI-HWA_KOLKAANSLUITLEIDING_PVC_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_KOLKAANSLUITLEIDING_PE_125</td><td>RI-HWA_KOLKAANSLUITLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_KOLKAANSLUITLEIDING_PE_160</td><td>RI-HWA_KOLKAANSLUITLEIDING_PE_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_KOLKAANSLUITLEIDING_PE_110</td><td>RI-HWA_KOLKAANSLUITLEIDING_PE_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_KOLKAANSLUITLEIDING_PE_125</td><td>RI-DWA_KOLKAANSLUITLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_KOLKAANSLUITLEIDING_PE_160</td><td>RI-DWA_KOLKAANSLUITLEIDING_PE_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_KOLKAANSLUITLEIDING_PE_110</td><td>RI-DWA_KOLKAANSLUITLEIDING_PE_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_KOLKAANSLUITLEIDING_PVC_110</td><td>RI-DWA_KOLKAANSLUITLEIDING_PVC_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_KOLKAANSLUITLEIDING_PVC_160</td><td>RI-DWA_KOLKAANSLUITLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_KOLKAANSLUITLEIDING_PVC_125</td><td>RI-DWA_KOLKAANSLUITLEIDING_PVC_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_KOLKAANSLUITLEIDING_PE_125</td><td>RI-GWA_KOLKAANSLUITLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_KOLKAANSLUITLEIDING_PE_160</td><td>RI-GWA_KOLKAANSLUITLEIDING_PE_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_KOLKAANSLUITLEIDING_PE_110</td><td>RI-GWA_KOLKAANSLUITLEIDING_PE_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_KOLKAANSLUITLEIDING_PVC_160</td><td>RI-GWA_KOLKAANSLUITLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_KOLKAANSLUITLEIDING_PVC_125</td><td>RI-GWA_KOLKAANSLUITLEIDING_PVC_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_KOLKAANSLUITLEIDING_PVC_110</td><td>RI-GWA_KOLKAANSLUITLEIDING_PVC_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_KOLKAANSLUITLEIDING_PE_160</td><td>RI-OVERIG_KOLKAANSLUITLEIDING_PE_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_KOLKAANSLUITLEIDING_PE_125</td><td>RI-OVERIG_KOLKAANSLUITLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_KOLKAANSLUITLEIDING_PE_110</td><td>RI-OVERIG_KOLKAANSLUITLEIDING_PE_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_KOLKAANSLUITLEIDING_PVC_110</td><td>RI-OVERIG_KOLKAANSLUITLEIDING_PVC_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_KOLKAANSLUITLEIDING_PVC_125</td><td>RI-OVERIG_KOLKAANSLUITLEIDING_PVC_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_KOLKAANSLUITLEIDING_PVC_160</td><td>RI-OVERIG_KOLKAANSLUITLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_PERCEELAANSLUITLEIDING_PE_90</td><td>RI-ITR_PERCEELAANSLUITLEIDING_PE_90</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_PERCEELAANSLUITLEIDING_PE_110</td><td>RI-ITR_PERCEELAANSLUITLEIDING_PE_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_PERCEELAANSLUITLEIDING_PE_75</td><td>RI-ITR_PERCEELAANSLUITLEIDING_PE_75</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_PERCEELAANSLUITLEIDING_PE_63</td><td>RI-ITR_PERCEELAANSLUITLEIDING_PE_63</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_PERCEELAANSLUITLEIDING_PE_125</td><td>RI-ITR_PERCEELAANSLUITLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_PERCEELAANSLUITLEIDING_PVC_110</td><td>RI-ITR_PERCEELAANSLUITLEIDING_PVC_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_PERCEELAANSLUITLEIDING_PVC_160</td><td>RI-ITR_PERCEELAANSLUITLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_PERCEELAANSLUITLEIDING_PVC_125</td><td>RI-ITR_PERCEELAANSLUITLEIDING_PVC_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_PVC_110</td><td>RI-HWA_PERCEELAANSLUITLEIDING_PVC_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_PVC_125</td><td>RI-HWA_PERCEELAANSLUITLEIDING_PVC_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_PVC_160</td><td>RI-HWA_PERCEELAANSLUITLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_PE_125</td><td>RI-HWA_PERCEELAANSLUITLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_PE_75</td><td>RI-HWA_PERCEELAANSLUITLEIDING_PE_75</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_PE_110</td><td>RI-HWA_PERCEELAANSLUITLEIDING_PE_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_PE_90</td><td>RI-HWA_PERCEELAANSLUITLEIDING_PE_90</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_PE_63</td><td>RI-HWA_PERCEELAANSLUITLEIDING_PE_63</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_PP_160</td><td>RI-HWA_PERCEELAANSLUITLEIDING_PP_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_PP_125</td><td>RI-HWA_PERCEELAANSLUITLEIDING_PP_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_GRES_125</td><td>RI-HWA_PERCEELAANSLUITLEIDING_GRES_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_GRES_100</td><td>RI-HWA_PERCEELAANSLUITLEIDING_GRES_100</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_PERCEELAANSLUITLEIDING_GRES_150</td><td>RI-HWA_PERCEELAANSLUITLEIDING_GRES_150</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_PERCEELAANSLUITLEIDING_PP_125</td><td>RI-OVERIG_PERCEELAANSLUITLEIDING_PP_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_PERCEELAANSLUITLEIDING_PP_160</td><td>RI-OVERIG_PERCEELAANSLUITLEIDING_PP_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_PERCEELAANSLUITLEIDING_PE_90</td><td>RI-OVERIG_PERCEELAANSLUITLEIDING_PE_90</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_PERCEELAANSLUITLEIDING_PE_63</td><td>RI-OVERIG_PERCEELAANSLUITLEIDING_PE_63</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_PERCEELAANSLUITLEIDING_PE_75</td><td>RI-OVERIG_PERCEELAANSLUITLEIDING_PE_75</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_PERCEELAANSLUITLEIDING_PE_110</td><td>RI-OVERIG_PERCEELAANSLUITLEIDING_PE_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_PERCEELAANSLUITLEIDING_PE_125</td><td>RI-OVERIG_PERCEELAANSLUITLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_PERCEELAANSLUITLEIDING_PVC_125</td><td>RI-OVERIG_PERCEELAANSLUITLEIDING_PVC_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_PERCEELAANSLUITLEIDING_PVC_160</td><td>RI-OVERIG_PERCEELAANSLUITLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-OVERIG_PERCEELAANSLUITLEIDING_PVC_110</td><td>RI-OVERIG_PERCEELAANSLUITLEIDING_PVC_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_PERCEELAANSLUITLEIDING_PVC_125</td><td>RI-DRAINAGE_PERCEELAANSLUITLEIDING_PVC_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_PERCEELAANSLUITLEIDING_PVC_160</td><td>RI-DRAINAGE_PERCEELAANSLUITLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_PERCEELAANSLUITLEIDING_PVC_110</td><td>RI-DRAINAGE_PERCEELAANSLUITLEIDING_PVC_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_PERCEELAANSLUITLEIDING_PE_63</td><td>RI-DRAINAGE_PERCEELAANSLUITLEIDING_PE_63</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_PERCEELAANSLUITLEIDING_PE_75</td><td>RI-DRAINAGE_PERCEELAANSLUITLEIDING_PE_75</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_PERCEELAANSLUITLEIDING_PE_90</td><td>RI-DRAINAGE_PERCEELAANSLUITLEIDING_PE_90</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_PERCEELAANSLUITLEIDING_PE_110</td><td>RI-DRAINAGE_PERCEELAANSLUITLEIDING_PE_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_PERCEELAANSLUITLEIDING_PE_125</td><td>RI-DRAINAGE_PERCEELAANSLUITLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_PERCEELAANSLUITLEIDING_PP_160</td><td>RI-DRAINAGE_PERCEELAANSLUITLEIDING_PP_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DRAINAGE_PERCEELAANSLUITLEIDING_PP_125</td><td>RI-DRAINAGE_PERCEELAANSLUITLEIDING_PP_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_PE_90</td><td>RI-DWA_PERCEELAANSLUITLEIDING_PE_90</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_PE_125</td><td>RI-DWA_PERCEELAANSLUITLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_PE_75</td><td>RI-DWA_PERCEELAANSLUITLEIDING_PE_75</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_PE_110</td><td>RI-DWA_PERCEELAANSLUITLEIDING_PE_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_PE_63</td><td>RI-DWA_PERCEELAANSLUITLEIDING_PE_63</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_PP_160</td><td>RI-DWA_PERCEELAANSLUITLEIDING_PP_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_PP_125</td><td>RI-DWA_PERCEELAANSLUITLEIDING_PP_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_GRES_150</td><td>RI-DWA_PERCEELAANSLUITLEIDING_GRES_150</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_GRES_125</td><td>RI-DWA_PERCEELAANSLUITLEIDING_GRES_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_GRES_100</td><td>RI-DWA_PERCEELAANSLUITLEIDING_GRES_100</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_PVC_110</td><td>RI-DWA_PERCEELAANSLUITLEIDING_PVC_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_PVC_125</td><td>RI-DWA_PERCEELAANSLUITLEIDING_PVC_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_PERCEELAANSLUITLEIDING_PVC_160</td><td>RI-DWA_PERCEELAANSLUITLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_PERCEELAANSLUITLEIDING_GRES_125</td><td>RI-GWA_PERCEELAANSLUITLEIDING_GRES_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_PERCEELAANSLUITLEIDING_GRES_150</td><td>RI-GWA_PERCEELAANSLUITLEIDING_GRES_150</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_PERCEELAANSLUITLEIDING_GRES_100</td><td>RI-GWA_PERCEELAANSLUITLEIDING_GRES_100</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_PERCEELAANSLUITLEIDING_PVC_110</td><td>RI-GWA_PERCEELAANSLUITLEIDING_PVC_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_PERCEELAANSLUITLEIDING_PVC_125</td><td>RI-GWA_PERCEELAANSLUITLEIDING_PVC_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_PERCEELAANSLUITLEIDING_PVC_160</td><td>RI-GWA_PERCEELAANSLUITLEIDING_PVC_160</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_PERCEELAANSLUITLEIDING_PE_75</td><td>RI-GWA_PERCEELAANSLUITLEIDING_PE_75</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_PERCEELAANSLUITLEIDING_PE_63</td><td>RI-GWA_PERCEELAANSLUITLEIDING_PE_63</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_PERCEELAANSLUITLEIDING_PE_110</td><td>RI-GWA_PERCEELAANSLUITLEIDING_PE_110</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_PERCEELAANSLUITLEIDING_PE_125</td><td>RI-GWA_PERCEELAANSLUITLEIDING_PE_125</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_PERCEELAANSLUITLEIDING_PE_90</td><td>RI-GWA_PERCEELAANSLUITLEIDING_PE_90</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-HWA_RIOOLPUT_INSPECTIEPUT_HONDENHOKPUT_BETON</td><td>RI-HWA_RIOOLPUT_INSPECTIEPUT_HONDENHOKPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-DWA_RIOOLPUT_INSPECTIEPUT_HONDENHOKPUT_BETON</td><td>RI-DWA_RIOOLPUT_INSPECTIEPUT_HONDENHOKPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-ITR_RIOOLPUT_HONDENHOKPUT_BETON</td><td>RI-ITR_RIOOLPUT_HONDENHOKPUT_BETON</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs-class/def/RI-GWA_RIOOLPUT_INSPECTIEPUT_HONDENHOKPUT_BETON</td><td>RI-GWA_RIOOLPUT_INSPECTIEPUT_HONDENHOKPUT_BETON</td></tr>
+</tbody></table>
+</div>
+</section>
+<section class='controle ' id='c1'>
+<h2>Dezelfde naam (dubbele namen)<span class='hg-chip'>RI &middot; Ontologie: Concepten</span></h2>
+<p class='uitleg'>Concepten die dezelfde naam (skos:prefLabel) delen.</p>
+<p class='geen'>Geen bevindingen.</p>
+</section>
+<section class='controle warn' id='c2'>
+<h2><span class='soort warn'>Waarschuwing</span> Laagnamen zonder objectlink<span class='hg-chip'>RI &middot; Ontologie: Concepten</span></h2>
+<p class='uitleg'>NLCS-objecten (laagnamen) uit de tekenstandaard die geen gekoppeld object in de objectstandaard hebben (geen nen2660:isDescribedBy).</p>
+<p class='uitleg'>96 bevinding(en).</p>
+<div class='tbl-wrap'><table class='data'><thead><tr>
+<th>objectURI</th>
+<th>omschrijving</th>
+</tr></thead><tbody>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/afcea6b1-bec1-4f8b-a1ff-2fe4278f6b9f</td><td>BOB</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/8223e5e9-e3c1-41ec-a698-292077e37fa2</td><td>DRAINAGE_BOB</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/aa777dab-1b9b-468f-a19a-7b46d9cd6edc</td><td>DRAINAGE_DRAIN-DOORSPOELEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/bcf1c475-a8ed-43d6-9952-b8b708331869</td><td>DRAINAGE_DRAIN-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/463511d4-0ec5-4593-bf90-d233ee26d965</td><td>DRAINAGE_PUTDEKSELNIVEAU</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/2e33b099-89e5-4507-b19f-6cf6bf710c2f</td><td>DRAINAGE_PUTNUMMER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/91561c9d-5fe1-4e18-89f4-47f4128e44df</td><td>DWA_BOB</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/ecef0c76-be57-4802-b05a-0762981751a4</td><td>DWA_PUTDEKSELNIVEAU</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/238c17a1-a891-42f9-9b1f-2c112d3e25aa</td><td>DWA_PUTNUMMER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/4587a0d9-a9a0-4c23-980d-af2db62763c0</td><td>DWA_RIOOLLEIDING-LINING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/50452a80-0b63-4229-a9d1-34534b6aa101</td><td>DWA_RIOOLLEIDING-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/e64eaeb4-631d-45f2-91f6-56a68dc46ee1</td><td>DWA_RIOOLLEIDING-VOLSCHUIMEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/e5ab09ab-c10e-49a6-a132-bbf4a7ae5804</td><td>DWA_RIOOLLEIDING-VOLZANDEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/321758d6-f42d-4a1d-989d-6217e19ff03e</td><td>DWA_RIOOLPUT-LINING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/7e4c2e92-ff86-4472-b1ec-5da79e1ed93c</td><td>DWA_RIOOLPUT-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/bf0fad5b-9f7d-46b6-9daf-ff2a88136f21</td><td>DWA_RIOOLPUT-VOLSCHUIMEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/4086e58d-13d9-4821-9355-5e4eafc889c4</td><td>DWA_RIOOLPUT-VOLZANDEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/2befd5cf-e146-42e8-b018-7957f07d135e</td><td>DWA_STROMINGSRICHTING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/6054b573-4c55-4c3f-a65c-9ae38b357768</td><td>DWA_TRANSPORTLEIDING-LINING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/017e8be5-777d-4b1b-9c8d-06e8ca9a183c</td><td>DWA_TRANSPORTLEIDING-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/2a01f236-0cd4-4479-9baa-9dabf28d854d</td><td>DWA_TRANSPORTLEIDING-VOLSCHUIMEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/4cde8866-84d1-4c67-a900-9edd971beffc</td><td>DWA_TRANSPORTLEIDING-VOLZANDEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/edd4ebec-d6ff-4d0e-bbc3-c5c4052c2aa3</td><td>GWA_BOB</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/f273de7f-8242-483d-85f3-d024e7b00a0e</td><td>GWA_KOLK-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/803aeba9-9b8f-46c1-896f-08c62d85d2b9</td><td>GWA_PUTDEKSELNIVEAU</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/a8d8725c-9783-488d-b5e4-53162f8b0b5d</td><td>GWA_PUTNUMMER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/6f68b1f8-3af2-48f4-b794-5b7c254cb388</td><td>GWA_RIOOLLEIDING-LINING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/07ab7c5b-e839-42f6-ae40-9f84c7d72b2c</td><td>GWA_RIOOLLEIDING-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/8596e53a-accf-4b71-bddc-87283661cd78</td><td>GWA_RIOOLLEIDING-VOLSCHUIMEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/1636b8fa-33c4-47d5-870f-007562646ed8</td><td>GWA_RIOOLLEIDING-VOLZANDEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/3cc55996-378e-4245-94bd-dec80f85515c</td><td>GWA_RIOOLPUT-LINING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/a2e0806b-8af6-437c-b7ac-1012f420c9f0</td><td>GWA_RIOOLPUT-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/51f125e4-e400-4156-8a69-62ef67ba3d6e</td><td>GWA_RIOOLPUT-VOLSCHUIMEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/7b7a2fe6-6bc4-45f2-9987-bd9908e8da81</td><td>GWA_RIOOLPUT-VOLZANDEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/cd1c6746-3820-401a-85bb-032e00cc9319</td><td>GWA_STROMINGSRICHTING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/083d04d2-3788-4cc8-b738-eb58dce6915c</td><td>HWA_BOB</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/50abcd80-a921-40ff-99e0-6f2a521870b9</td><td>HWA_KOLK-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/6cb24738-2a3d-4436-a00f-1edc6073bc34</td><td>HWA_PUTDEKSELNIVEAU</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/cc1113a6-9e89-4e4a-9a69-935b2444f68e</td><td>HWA_PUTNUMMER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/138ba2ee-d4bc-4d21-813b-d523dae00d52</td><td>HWA_RIOOLPUT-LINING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/7f5cf232-f7f1-4163-8760-d05e4a99b1aa</td><td>HWA_RIOOLPUT-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/53c877db-8719-4b70-b237-5525f78aef41</td><td>HWA_RIOOLPUT-VOLSCHUIMEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/43672377-a2a1-459d-a784-68d95a9ff435</td><td>HWA_RIOOLPUT-VOLZANDEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/1c8185ad-f3e1-43fb-b2a6-d654500c937f</td><td>HWA_STROMINGSRICHTING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/f7eed059-ab88-401e-8446-6214ad8c55b6</td><td>HWA_TRANSPORTLEIDING-LINING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/214865c0-3ffc-4c3c-b02c-b3af3a22c4bc</td><td>HWA_TRANSPORTLEIDING-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/eb43ae6f-9375-4d6e-be01-966f29d9f469</td><td>HWA_TRANSPORTLEIDING-VOLSCHUIMEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/e779eb97-511b-419a-a76c-332c1fd80e46</td><td>HWA_TRANSPORTLEIDING-VOLZANDEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/f45fe606-8c1b-459e-bce6-2ad324dcf4da</td><td>ITR_BOB</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/99fce340-1ad8-4d32-9632-01b59bf5c207</td><td>ITR_KOLK-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/dd979ccc-db8c-4f4b-ab99-444aabea234e</td><td>ITR_PUTDEKSELNIVEAU</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/c141a2ca-15e1-45b1-a854-658dce12c193</td><td>ITR_PUTNUMMER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/4ec211e1-0926-4967-8c20-a287d010ecb6</td><td>ITR_RIOOLPUT-LINING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/587aea64-cff3-4277-8f03-0248aebba74e</td><td>ITR_RIOOLPUT-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/881fd9e1-106f-4054-a00b-eb636f25513d</td><td>ITR_RIOOLPUT-VOLSCHUIMEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/e2948da6-9697-44de-9ea8-42df4eadad1e</td><td>ITR_RIOOLPUT-VOLZANDEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/b7971a72-b00d-4a0b-8d2d-cd16d489940e</td><td>ITR_STROMINGSRICHTING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/cad0d445-f3a8-400f-ad92-5a7e31504b79</td><td>MATERIAAL</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/12e48f58-0207-45f0-a419-5558df9d148f</td><td>OVERIG_PUTDEKSELNIVEAU</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/d29de4f8-1246-4ac1-b3b5-679afef49116</td><td>OVERIG_PUTNUMMER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/1fd41ea6-741b-41bf-9f71-6ea445b9b90a</td><td>OVERIG_RIOOLLEIDING-LINING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/4140ab9b-c76c-4195-a151-0ed1829726a2</td><td>OVERIG_RIOOLLEIDING-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/d7439652-d354-42ca-9389-1f6e639a411c</td><td>OVERIG_RIOOLLEIDING-VOLSCHUIMEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/556cf2f0-7269-4c9a-a238-1cc93897e108</td><td>OVERIG_RIOOLLEIDING-VOLZANDEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/32ac9fd4-d20a-4e27-a59f-bf4748551bc3</td><td>OVERIG_RIOOLPUT-LINING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/cc760403-6943-487e-9c71-a4aea3a58d23</td><td>OVERIG_RIOOLPUT-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/1b984331-8013-4a0b-8c0d-f3aa5c1681cb</td><td>OVERIG_RIOOLPUT-VOLSCHUIMEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/27de7d14-939e-4616-b5d8-c001e742e8ac</td><td>OVERIG_RIOOLPUT-VOLZANDEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/ddbcc417-8903-4861-80d7-9721be225dde</td><td>OVERIG_STROMINGSRICHTING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/6b665b51-9f38-4feb-a7b6-2861d20ed0bb</td><td>OVERIG_TANK</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/b608a5d1-5093-4065-acde-a921589ce34a</td><td>OVERIG_TANK_AARDGAS</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/a108b9e9-9568-4de0-b0d6-161de1857cd3</td><td>OVERIG_TANK_PROPAAN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/7d143e0c-66d5-400a-9110-aee5c7c72325</td><td>OVERIG_TRANSPORTLEIDING-LINING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/27d6a3f1-a276-4fdc-9254-f43e29cf2723</td><td>OVERIG_TRANSPORTLEIDING-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/0795b3fe-1a3d-4db6-b510-470a96f02ff1</td><td>OVERIG_TRANSPORTLEIDING-VOLSCHUIMEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/ca621ed5-bd14-4308-aea7-5be2b4bff14d</td><td>OVERIG_TRANSPORTLEIDING-VOLZANDEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/0dff4aa4-e904-424c-b322-134d55cc94c0</td><td>PERSLEIDING_BOB</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/a49cc6c2-b42d-490c-9f4f-955b2a7552e7</td><td>PERSLEIDING_PUTDEKSELNIVEAU</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/71935f52-4663-40de-a2f0-8916516f8515</td><td>PERSLEIDING_PUTNUMMER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/3fd50b9a-474c-4476-b505-956b5fb322f4</td><td>PERSLEIDING_RIOOLPUT-LINING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/f3348166-b955-46bd-866d-9101627ada89</td><td>PERSLEIDING_RIOOLPUT-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/80f86763-932a-4f81-b016-5d3a98e5941a</td><td>PERSLEIDING_RIOOLPUT-VOLSCHUIMEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/9bf402b0-dcb8-41b1-aef7-29447712f97b</td><td>PERSLEIDING_RIOOLPUT-VOLZANDEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/66c5ca45-6e36-445b-805c-5d896ce3591b</td><td>PERSLEIDING_STROMINGSRICHTING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/5aece138-1c78-40a2-8821-aaab656bfdd7</td><td>VACUUMLEIDING-LINING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/4c37211f-eab8-4f25-b17a-432ecc837ee7</td><td>VACUUMLEIDING-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/07aeafac-01bb-49e5-bddb-acd93afb0986</td><td>VACUUMLEIDING-VOLSCHUIMEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/1ad12c01-bf07-4470-8e90-ed778dec9e22</td><td>VACUUMLEIDING-VOLZANDEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/af879b64-f18b-4ad1-8d01-71c9ad6b2e77</td><td>VACUUMLEIDING_BOB</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/a3e01641-5f84-4387-a5fc-b7cb48fd03cd</td><td>VACUUMLEIDING_PUTDEKSELNIVEAU</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/ce844901-f6b6-4396-a25c-4e9027634ca5</td><td>VACUUMLEIDING_PUTNUMMER</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/cf75c2af-4dce-4405-95ca-baef1ce64173</td><td>VACUUMLEIDING_RIOOLPUT-LINING</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/23302043-55de-49bb-a773-15c1b00b5ea2</td><td>VACUUMLEIDING_RIOOLPUT-OPHOOGTEBRENGEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/6a636cfa-6e64-4ed2-b654-06968467a539</td><td>VACUUMLEIDING_RIOOLPUT-VOLSCHUIMEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/d26f8f9f-7146-4682-8223-448d5e3871b2</td><td>VACUUMLEIDING_RIOOLPUT-VOLZANDEN</td></tr>
+<tr><td>http://digitalbuildingdata.tech/nlcs/def/331316dc-3c73-446f-ab11-f79eab87ca33</td><td>VACUUMLEIDING_STROMINGSRICHTING</td></tr>
+</tbody></table>
+</div>
+</section>
+</main></html>

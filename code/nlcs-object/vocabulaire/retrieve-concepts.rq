@@ -1,0 +1,23 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+# Vocabulaire-publicatie (NLCS Objectgericht). De vocabulaire is een SKOS-
+# vocabulaire: concepten zijn skos:Concept, de hiërarchie loopt via skos:broader
+# en koppelingen naar IMBOR/GWSW via skos:exactMatch. (De oudere kern-publicatie
+# gebruikte owl:Class + rdfs:seeAlso + rdfs:subClassOf; die velden bestaan hier niet.)
+SELECT DISTINCT ?uri ?name ?parentUri ?parentName ?sameAs
+WHERE {
+  ?uri a skos:Concept .
+  ?uri skos:prefLabel ?name .
+  OPTIONAL {
+    ?uri skos:broader ?parentUri .
+    OPTIONAL { ?parentUri skos:prefLabel ?parentName . }
+  }
+  OPTIONAL { ?uri skos:exactMatch ?sameAs . }
+}
+ORDER BY ?name

@@ -1,0 +1,29 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX nen2660: <https://w3id.org/nen2660/def#>
+
+# NOTE: Haalt alle aspecten (kenmerken) met hun bijbehorende waardelijst zoals die bij
+# concepten worden toegepast (via sh:path / sh:class op de property-shapes).
+#
+# Let op: in de kern-publicatie (nlcs-objectstandaard-ri-kern-test) zijn de aspecten
+# kwantitatief: hun sh:class/rdfs:range wijst naar nen2660:QuantityValue (een meetwaarde
+# met eenheid, bv. 'binnenonderkant buis', 'putdekselniveau'); ze zijn (nog) NIET aan een
+# enumeratie-domeinwaardelijst gekoppeld. De waardelijsten die wél enumeraties zijn
+# (Vormen, ...) zijn verhuisd naar de aparte Domeinwaarden-publicatie en worden hier nog
+# niet aan aspecten gehangen. Daarom is de eis dat ?waardelijst een nlcs-class-waardelijst
+# (owl:Class / EnumerationType) is losgelaten: we filteren nu op het ASPECT (het kenmerk,
+# in nlcs-class/) en laten ?waardelijst vrij (nu nen2660:QuantityValue, later evt. een
+# domeinwaardelijst).
+
+SELECT DISTINCT ?aspect ?aspectName ?waardelijst
+WHERE {
+  ?bnodeAspect sh:path ?aspect .
+  ?bnodeAspect sh:class ?waardelijst .
+  ?aspect skos:prefLabel ?aspectName .
+  FILTER (CONTAINS(STR(?aspect),"http://digitalbuildingdata.tech/nlcs-class/"))
+}

@@ -186,7 +186,7 @@ RUN: dict[int, dict] = {
     3:  dict(rq=None, handmatig=False, changelog="controle Lijndikte gevuld"),
     4:  dict(rq=None, handmatig=False, changelog="controle Lijntype gevuld"),
     5:  dict(rq=None, handmatig=True,  changelog="tabblad ID's"),
-    6:  dict(rq=_rq("identiekenamen"), handmatig=False, changelog="tabblad Dubbele namen"),
+    6:  dict(rq=_rq("controle_identiekenamen"), handmatig=False, changelog="tabblad Dubbele namen"),
     7:  dict(rq=None, handmatig=False, changelog="controle Naam ↔ URI"),
     8:  dict(rq=None, handmatig=True,  changelog="tabblad Element-koppeling"),
     9:  dict(rq=None, handmatig=True,  changelog="controle Element gevuld"),
@@ -196,13 +196,13 @@ RUN: dict[int, dict] = {
     13: dict(rq=None, handmatig=True,  changelog="tabblad Zoekterm-treffers"),
     14: dict(rq=None, handmatig=True,  changelog="tabblad Speciale tekens"),
     15: dict(rq=None, handmatig=False, changelog="tabblad Optie-fase-check"),
-    16: dict(rq=_rq("controle_arceringsymbool_zonder_objectRelatie"), handmatig=False, changelog="tabblad Zoekterm-controle"),
-    17: dict(rq=_rq("controle_arceringsymbool_zonder_objectRelatie"), handmatig=False, changelog="tabblad Zoekterm-controle"),
+    16: dict(rq=_rq("laces-controle_arceringsymbool_zonder_objectRelatie"), handmatig=False, changelog="tabblad Zoekterm-controle"),
+    17: dict(rq=_rq("laces-controle_arceringsymbool_zonder_objectRelatie"), handmatig=False, changelog="tabblad Zoekterm-controle"),
     18: dict(rq=None, handmatig=True,  changelog="symbolen-changelog: .dwg aanwezig (regel-zonder-dwg / dwg-zonder-tabelregel)"),
     19: dict(rq=None, handmatig=True,  changelog="tabblad Verklaring"),
     20: dict(rq=None, handmatig=True,  changelog="controle Naamlengte"),
     21: dict(rq=None, handmatig=True,  changelog="controle Korte verklaring"),
-    22: dict(rq=_rq("controle_lijntypes_zonder_objectRelatie"), handmatig=False, changelog="tabblad Lijntype-gebruik"),
+    22: dict(rq=_rq("laces-controle_lijntypes_zonder_objectRelatie"), handmatig=False, changelog="tabblad Lijntype-gebruik"),
     23: dict(rq=None, handmatig=True,  changelog="tabblad AutoCAD-definitie"),
     24: dict(rq=None, handmatig=False, changelog="controle Vervallen lijntype (lt_v) — waarschuwing"),
     25: dict(rq=None, handmatig=True,  changelog="controle VERWIJDEREN-scrap"),
@@ -246,7 +246,7 @@ EXTRA: dict[str, list] = {
     "Lijntypes": [
         dict(naam="Niet-bestaand lijntype in object",
              desc="Controleer of er naar een niet-bestaand lijntype wordt verwezen.",
-             rq=_rq("controle_nietBestaande_lijntype_in_object"), handmatig=False,
+             rq=_rq("laces-controle_nietBestaande_lijntype_in_object"), handmatig=False,
              changelog="deels (intern berekend, niet in de interface getoond)"),
         dict(naam="SHAPES in NLCS.SHX",
              desc="Alle SHAPES die bij een lijntype genoemd worden, komen voor in <code>NLCS.SHX</code>.",
@@ -276,7 +276,7 @@ OVERIG = [
          rq=None, handmatig=True, changelog="per-hoofdgroep changelogs ondersteunen dit nalopen"),
     dict(naam="Afwijkende URI's",
          desc="Alle URI's moeten binnen de namespace <code>http://digitalbuildingdata.tech/nlcs/def/</code> passen.",
-         rq=_rq("afwijkendeURIs"), handmatig=False, changelog=None),
+         rq=_rq("controle_property_afwijkendeURIs"), handmatig=False, changelog=None),
     dict(naam="Publicatie-overzicht",
          desc="Welke tabellen en changelogs per hoofdgroep gepubliceerd zijn (HTML-kaart + Markdown voor issues).",
          rq=None, handmatig=False, changelog="tabblad Overzicht"),
@@ -304,7 +304,7 @@ def _waar_cell(nr: int) -> str:
     parts = []
     rq = info.get("rq")
     if rq:
-        parts.append(f'<a href="{rq[1]}">Script (.rq)</a>')
+        parts.append(f'Script <a href="{rq[1]}"><code>{_esc(rq[0])}.rq</code></a>')
     if info.get("handmatig"):
         parts.append("Handmatig")
     cl = info.get("changelog")
@@ -320,7 +320,7 @@ def _extra_li(e: dict) -> str:
     waar = []
     rq = e.get("rq")
     if rq:
-        waar.append(f'<a href="{rq[1]}">Script (.rq)</a>')
+        waar.append(f'Script <a href="{rq[1]}"><code>{_esc(rq[0])}.rq</code></a>')
     if e.get("handmatig"):
         waar.append("Handmatig")
     cl = e.get("changelog")

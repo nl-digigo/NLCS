@@ -1,0 +1,23 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+# Controle (deel 1 van 2) — draait tegen de TEKENSTANDAARD-publicatie.
+# Levert per hoofdgroep alle NLCS-object-concepten (de laagnamen) met hun concept-URI.
+# De controle 'laagnamen zonder objectlink' vergelijkt deze lijst met de NLCS-object-
+# URI's waarnaar de objectstandaard verwijst (retrieveObjectstandaardLaaglinks.rq):
+# een URI die hier wel staat maar daar niet, is een laagnaam zonder gekoppeld object.
+# ##HG## wordt door de tool vervangen door de hoofdgroepcode (bv. RI).
+
+SELECT DISTINCT ?objectURI ?omschrijving
+WHERE {
+  ?NLCSObjectTopConcept a owl:Class .
+  ?NLCSObjectTopConcept skos:prefLabel "NLCS-object" .
+  ?hoofdgroepURI rdfs:subClassOf ?NLCSObjectTopConcept .
+  ?hoofdgroepURI skos:prefLabel ?hoofdgroep .
+  ?objectURI rdfs:subClassOf+ ?hoofdgroepURI .
+  ?objectURI skos:prefLabel ?omschrijving .
+  FILTER (?hoofdgroep = "##HG##") .
+}
+ORDER BY ?omschrijving

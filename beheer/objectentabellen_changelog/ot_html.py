@@ -983,8 +983,8 @@ def build_index_html(groups, general, title: str = "NLCS publicatie-overzicht",
     # mapping-mappen splitsen: RI-object/VH-objectgericht -> Objectgericht, rest
     # -> Mappingen. Weergavenaam van de kaart evt. hernoemd (VH-objectgericht ->
     # VH-Object).
-    obj_folders = {"RI-object", "VH-objectgericht"}
-    obj_label = {"VH-objectgericht": "VH-Object"}
+    obj_folders = {"RI-objectgericht", "VH-objectgericht"}
+    obj_label = {"RI-objectgericht": "RI-Object", "VH-objectgericht": "VH-Object"}
     teken_maps = [(f, e) for f, e in maps if f not in obj_folders]
     obj_maps = [(f, e) for f, e in maps if f in obj_folders]
 
@@ -1770,8 +1770,8 @@ def build_index_markdown(groups, general,
     if base:
         lines += [f"Basis-URL: {base}", ""]
 
-    obj_folders = {"RI-object", "VH-objectgericht"}
-    obj_label = {"VH-objectgericht": "VH-Object"}
+    obj_folders = {"RI-objectgericht", "VH-objectgericht"}
+    obj_label = {"RI-objectgericht": "RI-Object", "VH-objectgericht": "VH-Object"}
     teken_maps = [(f, e) for f, e in maps if f not in obj_folders]
     obj_maps = [(f, e) for f, e in maps if f in obj_folders]
 

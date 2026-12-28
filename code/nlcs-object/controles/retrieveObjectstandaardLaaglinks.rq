@@ -1,0 +1,28 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX nen2660: <https://w3id.org/nen2660/def#>
+
+# Controle (deel 2 van 2) — draait tegen de OBJECTSTANDAARD-publicatie (Concepten).
+# Levert de tekenstandaard-URI's (nlcs/def/...) waarnaar de physical objects verwijzen
+# via nen2660:isDescribedBy. Dit is de verzameling laagnamen (en symbolen) die WEL een
+# koppeling vanuit de objectstandaard hebben; het verschil met de tekenstandaard-lijst
+# (retrieveTekenstandaardLaagnamen.rq) zijn de laagnamen zonder objectlink.
+#
+# LET OP: hier bewust GEEN `?objectURI rdfs:subClassOf+/skos:prefLabel "NLCS-object"`.
+# De NLCS-object-klassenhiërarchie zit in de TEKENSTANDAARD-publicatie, niet in deze
+# kern-publicatie, dus die filter zou altijd 0 teruggeven (de kern bevat alleen de
+# isDescribedBy-triples naar externe tekenstandaard-URI's).
+#
+# We verzamelen ALLE isDescribedBy-targets, dus zowel laagnaam- als symbool-links.
+# De symbool-links worden NIET apart gecontroleerd (een symbool is niet altijd een
+# ander object dan de laagnaam); ze zitten gewoon in de gelinkte set en matchen in de
+# set-diff hooguit een laagnaam-URI die toevallig ook als symbool gekoppeld is. De
+# controle rapporteert alleen tekenstandaard-laagnamen die in geen enkele link voorkomen.
+
+SELECT DISTINCT ?objectURI
+WHERE {
+  ?physicalObject nen2660:isDescribedBy ?objectURI .
+  FILTER (CONTAINS(STR(?objectURI), "http://digitalbuildingdata.tech/nlcs/def/")) .
+}

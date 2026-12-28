@@ -1,0 +1,28 @@
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX nen2660: <https://w3id.org/nen2660/def#>
+
+# Domeinwaarden: per waardelijst de waarden met hun label.
+#
+# Let op: in de publicatie "Domeinwaarden" (nlcs-objectstandaard-ri-domeinwaarden-test)
+# zijn de waardelijsten SHACL-NodeShapes (bv. domeinwaarden/Vormen, domeinwaarden/
+# Afmetingen_*) met owl:oneOf / sh:in. De waarden zijn instanties in diezelfde
+# namespace domeinwaarden/<naam> (bv. domeinwaarden/Ei) die via rdf:type aan hun
+# waardelijst(en) hangen; het label staat als skos:prefLabel op de waarde (bv. "Ei",
+# "900"). Zowel waardelijst als waarde staan onder
+# http://digitalbuildingdata.tech/nlcs-class/domeinwaarden/. Een waarde kan in
+# meerdere waardelijsten voorkomen -> een rij per (waardelijst, waarde).
+
+SELECT DISTINCT ?waardelijst ?waarde ?waardeName
+WHERE {
+  ?waarde a ?waardelijst .
+  FILTER (CONTAINS(STR(?waardelijst), "http://digitalbuildingdata.tech/nlcs-class/domeinwaarden/"))
+  FILTER (CONTAINS(STR(?waarde), "http://digitalbuildingdata.tech/nlcs-class/domeinwaarden/"))
+  OPTIONAL { ?waarde skos:prefLabel ?waardeName . }
+}
+ORDER BY ?waardelijst ?waarde

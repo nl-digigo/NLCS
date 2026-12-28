@@ -6,9 +6,9 @@ Leest de IMBOR-kern-2025-TTL (rdflib) en bepaalt de GWSW-concepten die in de ker
 opgenomen, plus de IMBOR-concepten die zelf (via rdfs:subClassOf) een GWSW-concept als
 bovenliggend type hebben. Uitvoer:
 
-* een CSV (gwsw-in-imbor.csv) met per concept soort, URI, naam, definitie, bovenliggend
-  concept, gekoppeld GWSW-concept en of het concept ook in de NLCS-rioleringsclassificatie
-  zit;
+* een CSV (tabellen/objectgericht/hulpmiddelen/gwsw-in-imbor.csv) met per concept soort,
+  URI, naam, definitie, bovenliggend concept, gekoppeld GWSW-concept en of het concept ook
+  in de NLCS-rioleringsclassificatie zit;
 * een zelfstandige HTML-taxonomie (verweven IMBOR/GWSW-boom): GWSW-concepten blauw, de
   IMBOR-concepten met een directe GWSW-koppeling gemarkeerd, de overige (bovenliggende)
   IMBOR-concepten grijs, en een badge NLCS bij de GWSW-concepten die ook in de
@@ -459,7 +459,8 @@ def main(argv=None) -> int:
                     help="uitvoer-fragment: alleen het <figure>-blok voor opname in een "
                          "ReSpec-/Markdown-doc (default: naast de HTML, "
                          "...-fragment.html)")
-    ap.add_argument("--out-csv", default="", help="uitvoer-CSV (default docs/changelog/...)")
+    ap.add_argument("--out-csv", default="",
+                    help="uitvoer-CSV (default tabellen/objectgericht/hulpmiddelen/gwsw-in-imbor.csv)")
     ap.add_argument("--title", default="", help="paginatitel")
     ap.add_argument("--no-nlcs", action="store_true",
                     help="sla de NLCS-overlap-query over (geen login/endpoint nodig)")
@@ -475,8 +476,8 @@ def main(argv=None) -> int:
     root = default_repo_root()
     out_html = args.out_html or os.path.join(root, "docs", "changelog",
                                              "taxonomie-gwsw-in-imbor.html")
-    out_csv = args.out_csv or os.path.join(root, "docs", "changelog",
-                                           "gwsw-in-imbor.csv")
+    out_csv = args.out_csv or os.path.join(root, "tabellen", "objectgericht",
+                                           "hulpmiddelen", "gwsw-in-imbor.csv")
     base, _ext = os.path.splitext(out_html)
     out_frag = args.out_fragment or (base + "-fragment.html")
     title = args.title or "GWSW-concepten in IMBOR-kern 2025"
